@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Java Data Structures & Algorithms revision — Big O notation, searching, sorting algorithms, stacks, queues, linked lists, and recursion with code examples.">
+  <title>Data Structures & Algorithms | JavaRevise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">☕</div>
+        <span class="gradient-text">JavaRevise</span>
+      </a>
+      <input type="checkbox" id="nav-check">
+      <label for="nav-check" class="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html" class="active">DSA</a></li>
+        <li><a href="interview-prep.html">Interview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span class="current">Data Structures &amp; Algorithms</span>
+      </nav>
+
+      <!-- PAGE HERO -->
+      <section class="page-hero animate-in">
+        <div class="page-icon">⚡</div>
+        <h1 class="gradient-text">Data Structures &amp; Algorithms</h1>
+        <p class="page-description">Master the essentials for every coding round. From Big O analysis to sorting algorithms, stacks, queues, linked lists, and recursion &mdash; this page covers everything you need to crack technical interviews and write efficient Java code.</p>
+      </section>
+
+      <!-- QUICK NAV -->
+      <div class="quick-nav animate-in animate-in-delay-1">
+        <p class="quick-nav-title">📑 Quick Navigation</p>
+        <div class="tag-list">
+          <a href="#complexity" class="tag">Time &amp; Space Complexity</a>
+          <a href="#linear-search" class="tag">Linear Search</a>
+          <a href="#binary-search" class="tag">Binary Search</a>
+          <a href="#bubble-sort" class="tag">Bubble Sort</a>
+          <a href="#selection-sort" class="tag">Selection Sort</a>
+          <a href="#insertion-sort" class="tag">Insertion Sort</a>
+          <a href="#merge-sort" class="tag">Merge Sort</a>
+          <a href="#quick-sort" class="tag">Quick Sort</a>
+          <a href="#sorting-comparison" class="tag">Sorting Comparison</a>
+          <a href="#stack" class="tag">Stack</a>
+          <a href="#queue" class="tag">Queue</a>
+          <a href="#linked-list" class="tag">Linked List</a>
+          <a href="#recursion" class="tag">Recursion</a>
+        </div>
+      </div>
+
+      <!-- ============================== -->
+      <!-- SECTION 1: TIME & SPACE COMPLEXITY -->
+      <!-- ============================== -->
+      <section class="section animate-in animate-in-delay-2" id="complexity">
+        <div class="section-header">
+          <h2>📐 Time &amp; Space Complexity</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>What is Big O Notation?</h3>
+          <p>Big O notation describes the <strong>upper bound</strong> of an algorithm's growth rate. It tells us how the runtime or memory usage scales as the input size <code>n</code> grows. We always consider the <strong>worst-case</strong> scenario and drop constants and lower-order terms.</p>
+
+          <div class="key-point">
+            <h4>🔑 Rules for Big O Analysis</h4>
+            <ul>
+              <li><strong>Drop constants:</strong> O(2n) → O(n)</li>
+              <li><strong>Drop lower-order terms:</strong> O(n² + n) → O(n²)</li>
+              <li><strong>Different inputs = different variables:</strong> O(a + b), not O(n)</li>
+              <li><strong>Sequential steps add:</strong> O(a) + O(b) = O(a + b)</li>
+              <li><strong>Nested steps multiply:</strong> O(a) × O(b) = O(a × b)</li>
+            </ul>
+          </div>
+
+          <h3>Common Complexity Classes</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Big O</th>
+                  <th>Name</th>
+                  <th>Example</th>
+                  <th>n=1000</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>O(1)</code></td>
+                  <td>Constant</td>
+                  <td>Array access by index, HashMap get</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td><code>O(log n)</code></td>
+                  <td>Logarithmic</td>
+                  <td>Binary Search, balanced BST lookup</td>
+                  <td>~10</td>
+                </tr>
+                <tr>
+                  <td><code>O(n)</code></td>
+                  <td>Linear</td>
+                  <td>Linear Search, single loop</td>
+                  <td>1,000</td>
+                </tr>
+                <tr>
+                  <td><code>O(n log n)</code></td>
+                  <td>Linearithmic</td>
+                  <td>Merge Sort, Quick Sort (avg), Arrays.sort()</td>
+                  <td>~10,000</td>
+                </tr>
+                <tr>
+                  <td><code>O(n²)</code></td>
+                  <td>Quadratic</td>
+                  <td>Bubble Sort, Selection Sort, nested loops</td>
+                  <td>1,000,000</td>
+                </tr>
+                <tr>
+                  <td><code>O(2ⁿ)</code></td>
+                  <td>Exponential</td>
+                  <td>Recursive Fibonacci (naive), subsets</td>
+                  <td>~10³⁰⁰</td>
+                </tr>
+                <tr>
+                  <td><code>O(n!)</code></td>
+                  <td>Factorial</td>
+                  <td>Permutations, brute-force TSP</td>
+                  <td>Unimaginable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>How to Analyze Complexity</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// O(1) — Constant time</span>
+<span class="kw">int</span> first = arr[<span class="num">0</span>];
+
+<span class="cm">// O(n) — Single loop</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+    System.out.<span class="fn">println</span>(arr[i]);
+}
+
+<span class="cm">// O(n²) — Nested loops</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; n; j++) {
+        System.out.<span class="fn">println</span>(i + <span class="str">","</span> + j);
+    }
+}
+
+<span class="cm">// O(log n) — Halving the input each iteration</span>
+<span class="kw">int</span> i = n;
+<span class="kw">while</span> (i &gt; <span class="num">1</span>) {
+    i = i / <span class="num">2</span>;
+}
+
+<span class="cm">// O(n log n) — Linear loop × logarithmic inner</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {          <span class="cm">// O(n)</span>
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">1</span>; j &lt; n; j *= <span class="num">2</span>) {  <span class="cm">// O(log n)</span>
+        System.out.<span class="fn">println</span>(i + j);
+    }
+}</pre>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Space Complexity</h4>
+            <p><strong>Space complexity</strong> measures extra memory used by the algorithm (excluding input). An in-place algorithm like Bubble Sort uses O(1) extra space. Merge Sort uses O(n) extra space for temporary arrays.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 2: LINEAR SEARCH -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="linear-search">
+        <div class="section-header">
+          <h2>🔍 Linear Search</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Algorithm</h3>
+          <p>Linear search (or sequential search) checks <strong>every element</strong> in the array one by one from the beginning until the target is found or the array ends. It works on both sorted and unsorted arrays.</p>
+
+          <div class="key-point">
+            <h4>🔑 Complexity</h4>
+            <ul>
+              <li><strong>Best Case:</strong> O(1) — element found at index 0</li>
+              <li><strong>Average Case:</strong> O(n) — element found somewhere in the middle</li>
+              <li><strong>Worst Case:</strong> O(n) — element not found or at last position</li>
+              <li><strong>Space:</strong> O(1) — no extra memory needed</li>
+            </ul>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">LinearSearch</span> {
+
+    <span class="kw">public static int</span> <span class="fn">linearSearch</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> target) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; arr.length; i++) {
+            <span class="kw">if</span> (arr[i] == target) {
+                <span class="kw">return</span> i;  <span class="cm">// Found! Return index</span>
+            }
+        }
+        <span class="kw">return</span> -<span class="num">1</span>;  <span class="cm">// Not found</span>
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">int</span>[] numbers = {<span class="num">45</span>, <span class="num">12</span>, <span class="num">78</span>, <span class="num">34</span>, <span class="num">56</span>, <span class="num">90</span>};
+        <span class="kw">int</span> result = <span class="fn">linearSearch</span>(numbers, <span class="num">34</span>);
+
+        <span class="kw">if</span> (result != -<span class="num">1</span>) {
+            System.out.<span class="fn">println</span>(<span class="str">"Found at index: "</span> + result);
+        } <span class="kw">else</span> {
+            System.out.<span class="fn">println</span>(<span class="str">"Element not found"</span>);
+        }
+    }
+}
+<span class="cm">// Output: Found at index: 3</span></pre>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 When to Use Linear Search</h4>
+            <p>Use linear search when the array is <strong>unsorted</strong>, <strong>small</strong>, or you need to search only once. For repeated searches on sorted data, prefer Binary Search.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 3: BINARY SEARCH -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="binary-search">
+        <div class="section-header">
+          <h2>🎯 Binary Search</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Algorithm</h3>
+          <p>Binary search works on a <strong>sorted array</strong> by repeatedly dividing the search interval in half. Compare the target with the middle element — if they match, we're done. If the target is smaller, search the left half; if larger, search the right half.</p>
+
+          <div class="warning-box">
+            <h4>⚠️ Prerequisite</h4>
+            <p>Binary search <strong>only works on sorted arrays</strong>. If the array is unsorted, you must sort it first (which costs O(n log n)) or use linear search instead.</p>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Complexity</h4>
+            <ul>
+              <li><strong>Best Case:</strong> O(1) — target is the middle element</li>
+              <li><strong>Worst/Average Case:</strong> O(log n) — halving each time</li>
+              <li><strong>Space:</strong> O(1) iterative, O(log n) recursive (call stack)</li>
+            </ul>
+          </div>
+
+          <h3>Iterative Approach</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java — Iterative</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public static int</span> <span class="fn">binarySearch</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> target) {
+    <span class="kw">int</span> low = <span class="num">0</span>, high = arr.length - <span class="num">1</span>;
+
+    <span class="kw">while</span> (low &lt;= high) {
+        <span class="kw">int</span> mid = low + (high - low) / <span class="num">2</span>;  <span class="cm">// Avoids overflow</span>
+
+        <span class="kw">if</span> (arr[mid] == target) {
+            <span class="kw">return</span> mid;            <span class="cm">// Found!</span>
+        } <span class="kw">else if</span> (arr[mid] &lt; target) {
+            low = mid + <span class="num">1</span>;        <span class="cm">// Search right half</span>
+        } <span class="kw">else</span> {
+            high = mid - <span class="num">1</span>;       <span class="cm">// Search left half</span>
+        }
+    }
+    <span class="kw">return</span> -<span class="num">1</span>;  <span class="cm">// Not found</span>
+}</pre>
+          </div>
+
+          <h3>Recursive Approach</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java — Recursive</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public static int</span> <span class="fn">binarySearchRecursive</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> target,
+                                         <span class="kw">int</span> low, <span class="kw">int</span> high) {
+    <span class="kw">if</span> (low &gt; high) {
+        <span class="kw">return</span> -<span class="num">1</span>;  <span class="cm">// Base case: not found</span>
+    }
+
+    <span class="kw">int</span> mid = low + (high - low) / <span class="num">2</span>;
+
+    <span class="kw">if</span> (arr[mid] == target) {
+        <span class="kw">return</span> mid;
+    } <span class="kw">else if</span> (arr[mid] &lt; target) {
+        <span class="kw">return</span> <span class="fn">binarySearchRecursive</span>(arr, target, mid + <span class="num">1</span>, high);
+    } <span class="kw">else</span> {
+        <span class="kw">return</span> <span class="fn">binarySearchRecursive</span>(arr, target, low, mid - <span class="num">1</span>);
+    }
+}
+
+<span class="cm">// Usage:</span>
+<span class="kw">int</span>[] sorted = {<span class="num">2</span>, <span class="num">5</span>, <span class="num">8</span>, <span class="num">12</span>, <span class="num">16</span>, <span class="num">23</span>, <span class="num">38</span>, <span class="num">56</span>, <span class="num">72</span>, <span class="num">91</span>};
+<span class="kw">int</span> index = <span class="fn">binarySearchRecursive</span>(sorted, <span class="num">23</span>, <span class="num">0</span>, sorted.length - <span class="num">1</span>);
+System.out.<span class="fn">println</span>(<span class="str">"Found at index: "</span> + index);  <span class="cm">// Output: 5</span></pre>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Java Built-in Binary Search</h4>
+            <p>Java provides <code>Arrays.binarySearch(arr, key)</code> in <code>java.util.Arrays</code> and <code>Collections.binarySearch(list, key)</code> for Lists. Both require the collection to be sorted first.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 4: BUBBLE SORT -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="bubble-sort">
+        <div class="section-header">
+          <h2>🫧 Bubble Sort</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Algorithm</h3>
+          <p>Bubble sort repeatedly steps through the list, compares adjacent elements, and <strong>swaps them if they are in the wrong order</strong>. After each pass, the largest unsorted element "bubbles up" to its correct position at the end.</p>
+
+          <h3>Step-by-Step Walkthrough</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Walkthrough</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">Array: [5, 3, 8, 4, 2]</span>
+
+<span class="cm">Pass 1: Compare adjacent pairs</span>
+  [<span class="num">5</span>, <span class="num">3</span>, 8, 4, 2] → swap 5 &amp; 3 → [<span class="num">3</span>, <span class="num">5</span>, 8, 4, 2]
+  [3, <span class="num">5</span>, <span class="num">8</span>, 4, 2] → no swap    → [3, 5, 8, 4, 2]
+  [3, 5, <span class="num">8</span>, <span class="num">4</span>, 2] → swap 8 &amp; 4 → [3, 5, <span class="num">4</span>, <span class="num">8</span>, 2]
+  [3, 5, 4, <span class="num">8</span>, <span class="num">2</span>] → swap 8 &amp; 2 → [3, 5, 4, <span class="num">2</span>, <span class="num">8</span>]
+  ✅ 8 is now in place
+
+<span class="cm">Pass 2:</span>
+  [3, 5, 4, 2, 8] → ... → [3, 4, 2, <span class="num">5</span>, 8]
+  ✅ 5 is now in place
+
+<span class="cm">Pass 3:</span>
+  [3, 4, 2, 5, 8] → ... → [3, 2, <span class="num">4</span>, 5, 8]
+
+<span class="cm">Pass 4:</span>
+  [3, 2, 4, 5, 8] → ... → [<span class="num">2</span>, <span class="num">3</span>, 4, 5, 8] ✅ Sorted!</span></pre>
+          </div>
+
+          <h3>Java Implementation (Optimized)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public static void</span> <span class="fn">bubbleSort</span>(<span class="kw">int</span>[] arr) {
+    <span class="kw">int</span> n = arr.length;
+    <span class="kw">boolean</span> swapped;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {
+        swapped = <span class="kw">false</span>;
+
+        <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; n - <span class="num">1</span> - i; j++) {
+            <span class="kw">if</span> (arr[j] &gt; arr[j + <span class="num">1</span>]) {
+                <span class="cm">// Swap</span>
+                <span class="kw">int</span> temp = arr[j];
+                arr[j] = arr[j + <span class="num">1</span>];
+                arr[j + <span class="num">1</span>] = temp;
+                swapped = <span class="kw">true</span>;
+            }
+        }
+
+        <span class="cm">// Optimization: If no swaps, array is already sorted</span>
+        <span class="kw">if</span> (!swapped) <span class="kw">break</span>;
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Bubble Sort Complexity</h4>
+            <ul>
+              <li><strong>Best Case:</strong> O(n) — already sorted (with optimization flag)</li>
+              <li><strong>Average/Worst Case:</strong> O(n²)</li>
+              <li><strong>Space:</strong> O(1) — in-place</li>
+              <li><strong>Stable:</strong> Yes — equal elements maintain relative order</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 5: SELECTION SORT -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="selection-sort">
+        <div class="section-header">
+          <h2>👆 Selection Sort</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Algorithm</h3>
+          <p>Selection sort divides the array into a <strong>sorted part</strong> (left) and an <strong>unsorted part</strong> (right). In each pass, it finds the <strong>minimum element</strong> from the unsorted part and swaps it with the first unsorted element.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public static void</span> <span class="fn">selectionSort</span>(<span class="kw">int</span>[] arr) {
+    <span class="kw">int</span> n = arr.length;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {
+        <span class="cm">// Find minimum element in unsorted portion</span>
+        <span class="kw">int</span> minIndex = i;
+        <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="num">1</span>; j &lt; n; j++) {
+            <span class="kw">if</span> (arr[j] &lt; arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        <span class="cm">// Swap minimum with first unsorted element</span>
+        <span class="kw">if</span> (minIndex != i) {
+            <span class="kw">int</span> temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+}
+
+<span class="cm">// Example usage:</span>
+<span class="kw">int</span>[] data = {<span class="num">64</span>, <span class="num">25</span>, <span class="num">12</span>, <span class="num">22</span>, <span class="num">11</span>};
+<span class="fn">selectionSort</span>(data);
+<span class="cm">// Result: [11, 12, 22, 25, 64]</span></pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Selection Sort vs Bubble Sort</h4>
+            <ul>
+              <li><strong>Swaps:</strong> Selection sort does at most O(n) swaps; Bubble sort does O(n²) swaps</li>
+              <li><strong>Comparisons:</strong> Both do O(n²) comparisons</li>
+              <li><strong>Stability:</strong> Selection sort is <strong>NOT stable</strong>; Bubble sort IS stable</li>
+              <li><strong>Best case:</strong> Selection sort is always O(n²); Bubble sort can be O(n) if optimized</li>
+              <li>Selection sort is better when <strong>memory writes are expensive</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 6: INSERTION SORT -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="insertion-sort">
+        <div class="section-header">
+          <h2>📥 Insertion Sort</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Algorithm</h3>
+          <p>Insertion sort builds the sorted array one element at a time. It picks each element and <strong>inserts it into its correct position</strong> in the already-sorted portion by shifting elements to the right. Think of it like sorting playing cards in your hand.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public static void</span> <span class="fn">insertionSort</span>(<span class="kw">int</span>[] arr) {
+    <span class="kw">int</span> n = arr.length;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; n; i++) {
+        <span class="kw">int</span> key = arr[i];      <span class="cm">// Element to insert</span>
+        <span class="kw">int</span> j = i - <span class="num">1</span>;
+
+        <span class="cm">// Shift elements greater than key to the right</span>
+        <span class="kw">while</span> (j &gt;= <span class="num">0</span> &amp;&amp; arr[j] &gt; key) {
+            arr[j + <span class="num">1</span>] = arr[j];
+            j--;
+        }
+        arr[j + <span class="num">1</span>] = key;    <span class="cm">// Place key in correct position</span>
+    }
+}
+
+<span class="cm">// Step-by-step for [5, 2, 4, 6, 1, 3]:</span>
+<span class="cm">// i=1: key=2 → [2, 5, 4, 6, 1, 3]</span>
+<span class="cm">// i=2: key=4 → [2, 4, 5, 6, 1, 3]</span>
+<span class="cm">// i=3: key=6 → [2, 4, 5, 6, 1, 3]  (no shift)</span>
+<span class="cm">// i=4: key=1 → [1, 2, 4, 5, 6, 3]</span>
+<span class="cm">// i=5: key=3 → [1, 2, 3, 4, 5, 6]  ✅ Sorted!</span></pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Insertion Sort Complexity</h4>
+            <ul>
+              <li><strong>Best Case:</strong> O(n) — array is already sorted (no shifts needed)</li>
+              <li><strong>Average/Worst Case:</strong> O(n²) — array is reverse sorted</li>
+              <li><strong>Space:</strong> O(1) — in-place</li>
+              <li><strong>Stable:</strong> Yes</li>
+            </ul>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 When to Use Insertion Sort</h4>
+            <p>Insertion sort is excellent for <strong>small arrays</strong> (n &lt; 20) and <strong>nearly sorted data</strong>. Java's <code>Arrays.sort()</code> internally switches to insertion sort for small sub-arrays. It's also the best choice for <strong>online sorting</strong> (sorting data as it arrives).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 7: MERGE SORT -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="merge-sort">
+        <div class="section-header">
+          <h2>🔀 Merge Sort</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Divide &amp; Conquer Strategy</h3>
+          <p>Merge sort uses the <strong>divide and conquer</strong> paradigm:</p>
+          <ol>
+            <li><strong>Divide:</strong> Split the array into two halves</li>
+            <li><strong>Conquer:</strong> Recursively sort each half</li>
+            <li><strong>Merge:</strong> Combine the two sorted halves into one sorted array</li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">MergeSort</span> {
+
+    <span class="kw">public static void</span> <span class="fn">mergeSort</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> left, <span class="kw">int</span> right) {
+        <span class="kw">if</span> (left &lt; right) {
+            <span class="kw">int</span> mid = left + (right - left) / <span class="num">2</span>;
+
+            <span class="cm">// Sort first and second halves</span>
+            <span class="fn">mergeSort</span>(arr, left, mid);
+            <span class="fn">mergeSort</span>(arr, mid + <span class="num">1</span>, right);
+
+            <span class="cm">// Merge the sorted halves</span>
+            <span class="fn">merge</span>(arr, left, mid, right);
+        }
+    }
+
+    <span class="kw">private static void</span> <span class="fn">merge</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> left, <span class="kw">int</span> mid, <span class="kw">int</span> right) {
+        <span class="cm">// Create temp arrays</span>
+        <span class="kw">int</span> n1 = mid - left + <span class="num">1</span>;
+        <span class="kw">int</span> n2 = right - mid;
+        <span class="kw">int</span>[] L = <span class="kw">new int</span>[n1];
+        <span class="kw">int</span>[] R = <span class="kw">new int</span>[n2];
+
+        <span class="cm">// Copy data to temp arrays</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n1; i++)
+            L[i] = arr[left + i];
+        <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; n2; j++)
+            R[j] = arr[mid + <span class="num">1</span> + j];
+
+        <span class="cm">// Merge back into original array</span>
+        <span class="kw">int</span> i = <span class="num">0</span>, j = <span class="num">0</span>, k = left;
+
+        <span class="kw">while</span> (i &lt; n1 &amp;&amp; j &lt; n2) {
+            <span class="kw">if</span> (L[i] &lt;= R[j]) {
+                arr[k++] = L[i++];
+            } <span class="kw">else</span> {
+                arr[k++] = R[j++];
+            }
+        }
+
+        <span class="cm">// Copy remaining elements</span>
+        <span class="kw">while</span> (i &lt; n1) arr[k++] = L[i++];
+        <span class="kw">while</span> (j &lt; n2) arr[k++] = R[j++];
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">int</span>[] arr = {<span class="num">38</span>, <span class="num">27</span>, <span class="num">43</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">82</span>, <span class="num">10</span>};
+        <span class="fn">mergeSort</span>(arr, <span class="num">0</span>, arr.length - <span class="num">1</span>);
+        <span class="cm">// Result: [3, 9, 10, 27, 38, 43, 82]</span>
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Merge Sort Complexity</h4>
+            <ul>
+              <li><strong>All Cases:</strong> O(n log n) — always divides and merges</li>
+              <li><strong>Space:</strong> O(n) — requires temporary arrays for merging</li>
+              <li><strong>Stable:</strong> Yes — equal elements keep their relative order</li>
+            </ul>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Why O(n log n)?</h4>
+            <p>The array is divided in half <strong>log n times</strong> (creating a recursion tree of depth log n). At each level, all n elements are processed during the merge step. Total: <strong>n × log n = O(n log n)</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 8: QUICK SORT -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="quick-sort">
+        <div class="section-header">
+          <h2>⚡ Quick Sort</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Algorithm — Partition &amp; Conquer</h3>
+          <p>Quick sort picks a <strong>pivot</strong> element and <strong>partitions</strong> the array so that all elements smaller than the pivot go to its left, and all larger elements go to its right. Then it recursively sorts the sub-arrays.</p>
+
+          <h3>Pivot Selection Strategies</h3>
+          <ul>
+            <li><strong>Last element</strong> (Lomuto partition — shown below)</li>
+            <li><strong>First element</strong></li>
+            <li><strong>Random element</strong> (best for avoiding worst case)</li>
+            <li><strong>Median of three</strong> (first, middle, last)</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java — Lomuto Partition</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">QuickSort</span> {
+
+    <span class="kw">public static void</span> <span class="fn">quickSort</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> low, <span class="kw">int</span> high) {
+        <span class="kw">if</span> (low &lt; high) {
+            <span class="kw">int</span> pivotIndex = <span class="fn">partition</span>(arr, low, high);
+            <span class="fn">quickSort</span>(arr, low, pivotIndex - <span class="num">1</span>);   <span class="cm">// Left of pivot</span>
+            <span class="fn">quickSort</span>(arr, pivotIndex + <span class="num">1</span>, high);  <span class="cm">// Right of pivot</span>
+        }
+    }
+
+    <span class="kw">private static int</span> <span class="fn">partition</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> low, <span class="kw">int</span> high) {
+        <span class="kw">int</span> pivot = arr[high];  <span class="cm">// Choose last element as pivot</span>
+        <span class="kw">int</span> i = low - <span class="num">1</span>;       <span class="cm">// Index of smaller element boundary</span>
+
+        <span class="kw">for</span> (<span class="kw">int</span> j = low; j &lt; high; j++) {
+            <span class="kw">if</span> (arr[j] &lt;= pivot) {
+                i++;
+                <span class="cm">// Swap arr[i] and arr[j]</span>
+                <span class="kw">int</span> temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        <span class="cm">// Place pivot in correct position</span>
+        <span class="kw">int</span> temp = arr[i + <span class="num">1</span>];
+        arr[i + <span class="num">1</span>] = arr[high];
+        arr[high] = temp;
+
+        <span class="kw">return</span> i + <span class="num">1</span>;  <span class="cm">// Return pivot index</span>
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">int</span>[] arr = {<span class="num">10</span>, <span class="num">80</span>, <span class="num">30</span>, <span class="num">90</span>, <span class="num">40</span>, <span class="num">50</span>, <span class="num">70</span>};
+        <span class="fn">quickSort</span>(arr, <span class="num">0</span>, arr.length - <span class="num">1</span>);
+        <span class="cm">// Result: [10, 30, 40, 50, 70, 80, 90]</span>
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Quick Sort Complexity</h4>
+            <ul>
+              <li><strong>Best/Average Case:</strong> O(n log n) — pivot divides array roughly in half</li>
+              <li><strong>Worst Case:</strong> O(n²) — pivot is always the smallest or largest element (already sorted array with last-element pivot)</li>
+              <li><strong>Space:</strong> O(log n) — recursion stack (in-place partitioning)</li>
+              <li><strong>Stable:</strong> No</li>
+            </ul>
+          </div>
+
+          <div class="warning-box">
+            <h4>⚠️ Worst Case Pitfall</h4>
+            <p>Quick sort degrades to O(n²) when the array is <strong>already sorted</strong> and you pick the first or last element as pivot. Use <strong>random pivot</strong> or <strong>median-of-three</strong> to avoid this. Java's <code>Arrays.sort()</code> for primitives uses a dual-pivot Quicksort with fallback mechanisms.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SORTING COMPARISON TABLE -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="sorting-comparison">
+        <div class="section-header">
+          <h2>📊 Sorting Algorithm Comparison</h2>
+        </div>
+
+        <div class="content-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Best</th>
+                  <th>Average</th>
+                  <th>Worst</th>
+                  <th>Space</th>
+                  <th>Stable?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bubble Sort</strong></td>
+                  <td>O(n)</td>
+                  <td>O(n²)</td>
+                  <td>O(n²)</td>
+                  <td>O(1)</td>
+                  <td>✅ Yes</td>
+                </tr>
+                <tr>
+                  <td><strong>Selection Sort</strong></td>
+                  <td>O(n²)</td>
+                  <td>O(n²)</td>
+                  <td>O(n²)</td>
+                  <td>O(1)</td>
+                  <td>❌ No</td>
+                </tr>
+                <tr>
+                  <td><strong>Insertion Sort</strong></td>
+                  <td>O(n)</td>
+                  <td>O(n²)</td>
+                  <td>O(n²)</td>
+                  <td>O(1)</td>
+                  <td>✅ Yes</td>
+                </tr>
+                <tr>
+                  <td><strong>Merge Sort</strong></td>
+                  <td>O(n log n)</td>
+                  <td>O(n log n)</td>
+                  <td>O(n log n)</td>
+                  <td>O(n)</td>
+                  <td>✅ Yes</td>
+                </tr>
+                <tr>
+                  <td><strong>Quick Sort</strong></td>
+                  <td>O(n log n)</td>
+                  <td>O(n log n)</td>
+                  <td>O(n²)</td>
+                  <td>O(log n)</td>
+                  <td>❌ No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Which Sort to Choose?</h4>
+            <ul>
+              <li><strong>Small arrays (&lt;20 elements):</strong> Insertion Sort</li>
+              <li><strong>Need guaranteed O(n log n):</strong> Merge Sort</li>
+              <li><strong>Average-case performance, less memory:</strong> Quick Sort</li>
+              <li><strong>Need stability:</strong> Merge Sort or Insertion Sort</li>
+              <li><strong>Nearly sorted data:</strong> Insertion Sort (O(n) best case)</li>
+              <li><strong>In practice:</strong> Use <code>Arrays.sort()</code> — Java optimizes internally!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 9: STACK -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="stack">
+        <div class="section-header">
+          <h2>📚 Stack</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>LIFO — Last In, First Out</h3>
+          <p>A stack is a linear data structure that follows the <strong>LIFO (Last In, First Out)</strong> principle. The element added last is the first one to be removed — like a stack of plates.</p>
+
+          <h3>Core Operations</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operation</th>
+                  <th>Description</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>push(item)</code></td>
+                  <td>Add element to the top</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>pop()</code></td>
+                  <td>Remove and return top element</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>peek()</code></td>
+                  <td>View top element without removing</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>isEmpty()</code></td>
+                  <td>Check if stack is empty</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>size()</code></td>
+                  <td>Return number of elements</td>
+                  <td>O(1)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Implementation Using Array</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">Stack</span> {
+    <span class="kw">private int</span>[] arr;
+    <span class="kw">private int</span> top;
+    <span class="kw">private int</span> capacity;
+
+    <span class="cm">// Constructor</span>
+    <span class="kw">public</span> <span class="fn">Stack</span>(<span class="kw">int</span> size) {
+        arr = <span class="kw">new int</span>[size];
+        capacity = size;
+        top = -<span class="num">1</span>;
+    }
+
+    <span class="cm">// Push element onto stack</span>
+    <span class="kw">public void</span> <span class="fn">push</span>(<span class="kw">int</span> item) {
+        <span class="kw">if</span> (top == capacity - <span class="num">1</span>) {
+            <span class="kw">throw new</span> <span class="type">StackOverflowError</span>(<span class="str">"Stack is full!"</span>);
+        }
+        arr[++top] = item;
+    }
+
+    <span class="cm">// Pop element from stack</span>
+    <span class="kw">public int</span> <span class="fn">pop</span>() {
+        <span class="kw">if</span> (<span class="fn">isEmpty</span>()) {
+            <span class="kw">throw new</span> <span class="type">RuntimeException</span>(<span class="str">"Stack is empty!"</span>);
+        }
+        <span class="kw">return</span> arr[top--];
+    }
+
+    <span class="cm">// Peek at top element</span>
+    <span class="kw">public int</span> <span class="fn">peek</span>() {
+        <span class="kw">if</span> (<span class="fn">isEmpty</span>()) {
+            <span class="kw">throw new</span> <span class="type">RuntimeException</span>(<span class="str">"Stack is empty!"</span>);
+        }
+        <span class="kw">return</span> arr[top];
+    }
+
+    <span class="cm">// Check if empty</span>
+    <span class="kw">public boolean</span> <span class="fn">isEmpty</span>() {
+        <span class="kw">return</span> top == -<span class="num">1</span>;
+    }
+
+    <span class="cm">// Get size</span>
+    <span class="kw">public int</span> <span class="fn">size</span>() {
+        <span class="kw">return</span> top + <span class="num">1</span>;
+    }
+}</pre>
+          </div>
+
+          <h3>Using Java's Built-in Stack</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">import</span> java.util.<span class="type">Stack</span>;
+<span class="kw">import</span> java.util.<span class="type">Deque</span>;
+<span class="kw">import</span> java.util.<span class="type">ArrayDeque</span>;
+
+<span class="cm">// Using Stack class (legacy, synchronized)</span>
+<span class="type">Stack</span>&lt;<span class="type">Integer</span>&gt; stack = <span class="kw">new</span> <span class="type">Stack</span>&lt;&gt;();
+stack.<span class="fn">push</span>(<span class="num">10</span>);
+stack.<span class="fn">push</span>(<span class="num">20</span>);
+stack.<span class="fn">push</span>(<span class="num">30</span>);
+System.out.<span class="fn">println</span>(stack.<span class="fn">pop</span>());   <span class="cm">// 30</span>
+System.out.<span class="fn">println</span>(stack.<span class="fn">peek</span>());  <span class="cm">// 20</span>
+
+<span class="cm">// Preferred: Using Deque as a Stack</span>
+<span class="type">Deque</span>&lt;<span class="type">String</span>&gt; betterStack = <span class="kw">new</span> <span class="type">ArrayDeque</span>&lt;&gt;();
+betterStack.<span class="fn">push</span>(<span class="str">"A"</span>);
+betterStack.<span class="fn">push</span>(<span class="str">"B"</span>);
+betterStack.<span class="fn">push</span>(<span class="str">"C"</span>);
+System.out.<span class="fn">println</span>(betterStack.<span class="fn">pop</span>());  <span class="cm">// C</span></pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Real-World Uses of Stack</h4>
+            <ul>
+              <li><strong>Undo/Redo:</strong> Text editors push actions onto a stack</li>
+              <li><strong>Browser History:</strong> Back button pops from navigation stack</li>
+              <li><strong>Expression Evaluation:</strong> Infix to postfix conversion, evaluating postfix</li>
+              <li><strong>Parenthesis Matching:</strong> Check balanced brackets <code>({[]})</code></li>
+              <li><strong>Function Call Stack:</strong> JVM uses a stack for method invocations</li>
+              <li><strong>DFS (Depth-First Search):</strong> Graph/tree traversal</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 10: QUEUE -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="queue">
+        <div class="section-header">
+          <h2>🚶‍♂️ Queue</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>FIFO — First In, First Out</h3>
+          <p>A queue is a linear data structure that follows the <strong>FIFO (First In, First Out)</strong> principle. Elements are added at the <strong>rear</strong> and removed from the <strong>front</strong> — like a line at a ticket counter.</p>
+
+          <h3>Core Operations</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operation</th>
+                  <th>Description</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>enqueue(item)</code></td>
+                  <td>Add element to the rear</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>dequeue()</code></td>
+                  <td>Remove and return front element</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>front()</code> / <code>peek()</code></td>
+                  <td>View front element without removing</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>isEmpty()</code></td>
+                  <td>Check if queue is empty</td>
+                  <td>O(1)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Implementation Using Array (Circular Queue)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">CircularQueue</span> {
+    <span class="kw">private int</span>[] arr;
+    <span class="kw">private int</span> front, rear, size, capacity;
+
+    <span class="kw">public</span> <span class="fn">CircularQueue</span>(<span class="kw">int</span> capacity) {
+        <span class="kw">this</span>.capacity = capacity;
+        arr = <span class="kw">new int</span>[capacity];
+        front = <span class="num">0</span>;
+        rear = -<span class="num">1</span>;
+        size = <span class="num">0</span>;
+    }
+
+    <span class="kw">public void</span> <span class="fn">enqueue</span>(<span class="kw">int</span> item) {
+        <span class="kw">if</span> (size == capacity) {
+            <span class="kw">throw new</span> <span class="type">RuntimeException</span>(<span class="str">"Queue is full!"</span>);
+        }
+        rear = (rear + <span class="num">1</span>) % capacity;  <span class="cm">// Circular wrap-around</span>
+        arr[rear] = item;
+        size++;
+    }
+
+    <span class="kw">public int</span> <span class="fn">dequeue</span>() {
+        <span class="kw">if</span> (<span class="fn">isEmpty</span>()) {
+            <span class="kw">throw new</span> <span class="type">RuntimeException</span>(<span class="str">"Queue is empty!"</span>);
+        }
+        <span class="kw">int</span> item = arr[front];
+        front = (front + <span class="num">1</span>) % capacity;  <span class="cm">// Circular wrap-around</span>
+        size--;
+        <span class="kw">return</span> item;
+    }
+
+    <span class="kw">public int</span> <span class="fn">peek</span>() {
+        <span class="kw">if</span> (<span class="fn">isEmpty</span>()) {
+            <span class="kw">throw new</span> <span class="type">RuntimeException</span>(<span class="str">"Queue is empty!"</span>);
+        }
+        <span class="kw">return</span> arr[front];
+    }
+
+    <span class="kw">public boolean</span> <span class="fn">isEmpty</span>() {
+        <span class="kw">return</span> size == <span class="num">0</span>;
+    }
+}</pre>
+          </div>
+
+          <h3>Using Java's Built-in Queue</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">import</span> java.util.<span class="type">Queue</span>;
+<span class="kw">import</span> java.util.<span class="type">LinkedList</span>;
+<span class="kw">import</span> java.util.<span class="type">ArrayDeque</span>;
+
+<span class="cm">// Using LinkedList as Queue</span>
+<span class="type">Queue</span>&lt;<span class="type">String</span>&gt; queue = <span class="kw">new</span> <span class="type">LinkedList</span>&lt;&gt;();
+queue.<span class="fn">offer</span>(<span class="str">"Alice"</span>);    <span class="cm">// enqueue</span>
+queue.<span class="fn">offer</span>(<span class="str">"Bob"</span>);
+queue.<span class="fn">offer</span>(<span class="str">"Charlie"</span>);
+
+System.out.<span class="fn">println</span>(queue.<span class="fn">poll</span>());   <span class="cm">// dequeue → "Alice"</span>
+System.out.<span class="fn">println</span>(queue.<span class="fn">peek</span>());   <span class="cm">// front  → "Bob"</span>
+System.out.<span class="fn">println</span>(queue.<span class="fn">size</span>());   <span class="cm">// 2</span>
+
+<span class="cm">// Preferred: ArrayDeque (faster)</span>
+<span class="type">Queue</span>&lt;<span class="type">Integer</span>&gt; fastQueue = <span class="kw">new</span> <span class="type">ArrayDeque</span>&lt;&gt;();
+fastQueue.<span class="fn">offer</span>(<span class="num">100</span>);
+fastQueue.<span class="fn">offer</span>(<span class="num">200</span>);
+fastQueue.<span class="fn">poll</span>();  <span class="cm">// removes 100</span></pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Real-World Uses of Queue</h4>
+            <ul>
+              <li><strong>Print Queue:</strong> Documents printed in order they were sent</li>
+              <li><strong>Task Scheduling:</strong> OS process scheduling (FCFS)</li>
+              <li><strong>BFS (Breadth-First Search):</strong> Graph/tree level-order traversal</li>
+              <li><strong>Message Queues:</strong> RabbitMQ, Kafka for distributed systems</li>
+              <li><strong>Buffer:</strong> Keyboard buffer, IO buffers</li>
+              <li><strong>Ticket Systems:</strong> Customer service waiting lines</li>
+            </ul>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 offer/poll vs add/remove</h4>
+            <p><code>offer()</code> and <code>poll()</code> return <code>null</code> or <code>false</code> on failure. <code>add()</code> and <code>remove()</code> throw exceptions. In most cases, prefer <code>offer()</code>/<code>poll()</code>/<code>peek()</code> to handle edge cases gracefully.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 11: LINKED LIST -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="linked-list">
+        <div class="section-header">
+          <h2>🔗 Linked List</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Singly Linked List</h3>
+          <p>A linked list is a linear data structure where each element (<strong>node</strong>) contains a <strong>data value</strong> and a <strong>reference (pointer) to the next node</strong>. Unlike arrays, linked list elements are not stored in contiguous memory.</p>
+
+          <h3>Node Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// A node has data + pointer to the next node</span>
+<span class="cm">//  [data|next] → [data|next] → [data|null]</span>
+<span class="cm">//     HEAD                        TAIL</span>
+
+<span class="kw">class</span> <span class="type">Node</span> {
+    <span class="kw">int</span> data;
+    <span class="type">Node</span> next;
+
+    <span class="kw">public</span> <span class="fn">Node</span>(<span class="kw">int</span> data) {
+        <span class="kw">this</span>.data = data;
+        <span class="kw">this</span>.next = <span class="kw">null</span>;
+    }
+}</pre>
+          </div>
+
+          <h3>Full Implementation — Insertion, Deletion, Traversal</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">SinglyLinkedList</span> {
+    <span class="type">Node</span> head;
+
+    <span class="cm">// ---- INSERT AT BEGINNING ---- O(1)</span>
+    <span class="kw">public void</span> <span class="fn">insertAtBeginning</span>(<span class="kw">int</span> data) {
+        <span class="type">Node</span> newNode = <span class="kw">new</span> <span class="type">Node</span>(data);
+        newNode.next = head;
+        head = newNode;
+    }
+
+    <span class="cm">// ---- INSERT AT END ---- O(n)</span>
+    <span class="kw">public void</span> <span class="fn">insertAtEnd</span>(<span class="kw">int</span> data) {
+        <span class="type">Node</span> newNode = <span class="kw">new</span> <span class="type">Node</span>(data);
+        <span class="kw">if</span> (head == <span class="kw">null</span>) {
+            head = newNode;
+            <span class="kw">return</span>;
+        }
+        <span class="type">Node</span> current = head;
+        <span class="kw">while</span> (current.next != <span class="kw">null</span>) {
+            current = current.next;
+        }
+        current.next = newNode;
+    }
+
+    <span class="cm">// ---- INSERT AT POSITION ---- O(n)</span>
+    <span class="kw">public void</span> <span class="fn">insertAtPosition</span>(<span class="kw">int</span> data, <span class="kw">int</span> position) {
+        <span class="kw">if</span> (position == <span class="num">0</span>) {
+            <span class="fn">insertAtBeginning</span>(data);
+            <span class="kw">return</span>;
+        }
+        <span class="type">Node</span> newNode = <span class="kw">new</span> <span class="type">Node</span>(data);
+        <span class="type">Node</span> current = head;
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; position - <span class="num">1</span> &amp;&amp; current != <span class="kw">null</span>; i++) {
+            current = current.next;
+        }
+        <span class="kw">if</span> (current == <span class="kw">null</span>) <span class="kw">return</span>;
+        newNode.next = current.next;
+        current.next = newNode;
+    }
+
+    <span class="cm">// ---- DELETE BY VALUE ---- O(n)</span>
+    <span class="kw">public void</span> <span class="fn">delete</span>(<span class="kw">int</span> key) {
+        <span class="kw">if</span> (head == <span class="kw">null</span>) <span class="kw">return</span>;
+
+        <span class="cm">// If head holds the key</span>
+        <span class="kw">if</span> (head.data == key) {
+            head = head.next;
+            <span class="kw">return</span>;
+        }
+
+        <span class="type">Node</span> current = head;
+        <span class="kw">while</span> (current.next != <span class="kw">null</span> &amp;&amp; current.next.data != key) {
+            current = current.next;
+        }
+        <span class="kw">if</span> (current.next != <span class="kw">null</span>) {
+            current.next = current.next.next;  <span class="cm">// Skip the node</span>
+        }
+    }
+
+    <span class="cm">// ---- TRAVERSAL ---- O(n)</span>
+    <span class="kw">public void</span> <span class="fn">display</span>() {
+        <span class="type">Node</span> current = head;
+        <span class="kw">while</span> (current != <span class="kw">null</span>) {
+            System.out.<span class="fn">print</span>(current.data + <span class="str">" → "</span>);
+            current = current.next;
+        }
+        System.out.<span class="fn">println</span>(<span class="str">"null"</span>);
+    }
+
+    <span class="cm">// ---- SEARCH ---- O(n)</span>
+    <span class="kw">public boolean</span> <span class="fn">search</span>(<span class="kw">int</span> key) {
+        <span class="type">Node</span> current = head;
+        <span class="kw">while</span> (current != <span class="kw">null</span>) {
+            <span class="kw">if</span> (current.data == key) <span class="kw">return true</span>;
+            current = current.next;
+        }
+        <span class="kw">return false</span>;
+    }
+
+    <span class="cm">// ---- LENGTH ---- O(n)</span>
+    <span class="kw">public int</span> <span class="fn">length</span>() {
+        <span class="kw">int</span> count = <span class="num">0</span>;
+        <span class="type">Node</span> current = head;
+        <span class="kw">while</span> (current != <span class="kw">null</span>) {
+            count++;
+            current = current.next;
+        }
+        <span class="kw">return</span> count;
+    }
+}
+
+<span class="cm">// Usage:</span>
+<span class="type">SinglyLinkedList</span> list = <span class="kw">new</span> <span class="type">SinglyLinkedList</span>();
+list.<span class="fn">insertAtEnd</span>(<span class="num">10</span>);
+list.<span class="fn">insertAtEnd</span>(<span class="num">20</span>);
+list.<span class="fn">insertAtEnd</span>(<span class="num">30</span>);
+list.<span class="fn">insertAtBeginning</span>(<span class="num">5</span>);
+list.<span class="fn">display</span>();  <span class="cm">// 5 → 10 → 20 → 30 → null</span>
+
+list.<span class="fn">delete</span>(<span class="num">20</span>);
+list.<span class="fn">display</span>();  <span class="cm">// 5 → 10 → 30 → null</span></pre>
+          </div>
+
+          <h3>Array vs Linked List</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Array</th>
+                  <th>Linked List</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Access by index</td>
+                  <td>O(1) ✅</td>
+                  <td>O(n)</td>
+                </tr>
+                <tr>
+                  <td>Insert at beginning</td>
+                  <td>O(n)</td>
+                  <td>O(1) ✅</td>
+                </tr>
+                <tr>
+                  <td>Insert at end</td>
+                  <td>O(1) amortized</td>
+                  <td>O(n) or O(1) with tail</td>
+                </tr>
+                <tr>
+                  <td>Delete element</td>
+                  <td>O(n)</td>
+                  <td>O(1) if node known</td>
+                </tr>
+                <tr>
+                  <td>Memory</td>
+                  <td>Contiguous, less overhead</td>
+                  <td>Scattered, extra pointer</td>
+                </tr>
+                <tr>
+                  <td>Size</td>
+                  <td>Fixed (or resize)</td>
+                  <td>Dynamic ✅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 12: RECURSION -->
+      <!-- ============================== -->
+      <section class="section animate-in" id="recursion">
+        <div class="section-header">
+          <h2>🔁 Recursion</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>What is Recursion?</h3>
+          <p>Recursion is when a method <strong>calls itself</strong> to solve a smaller sub-problem. Every recursive function needs two parts:</p>
+          <ul>
+            <li><strong>Base Case:</strong> The stopping condition that prevents infinite recursion</li>
+            <li><strong>Recursive Case:</strong> The part where the function calls itself with a smaller input</li>
+          </ul>
+
+          <div class="warning-box">
+            <h4>⚠️ Common Mistake</h4>
+            <p>Forgetting the base case leads to <strong>infinite recursion</strong> and a <code>StackOverflowError</code>. Always define your base case first!</p>
+          </div>
+
+          <h3>Example 1: Factorial</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// factorial(5) = 5 × 4 × 3 × 2 × 1 = 120</span>
+<span class="cm">// factorial(n) = n × factorial(n-1)</span>
+<span class="cm">// factorial(0) = 1  ← Base case</span>
+
+<span class="kw">public static int</span> <span class="fn">factorial</span>(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == <span class="num">0</span> || n == <span class="num">1</span>) {
+        <span class="kw">return</span> <span class="num">1</span>;    <span class="cm">// Base case</span>
+    }
+    <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="num">1</span>);  <span class="cm">// Recursive case</span>
+}
+
+<span class="cm">// Call trace for factorial(4):</span>
+<span class="cm">// factorial(4) → 4 × factorial(3)</span>
+<span class="cm">//                    3 × factorial(2)</span>
+<span class="cm">//                        2 × factorial(1)</span>
+<span class="cm">//                            return 1  ← base</span>
+<span class="cm">//                        return 2 × 1 = 2</span>
+<span class="cm">//                    return 3 × 2 = 6</span>
+<span class="cm">//                return 4 × 6 = 24  ✅</span></pre>
+          </div>
+
+          <h3>Example 2: Fibonacci</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13, 21, ...</span>
+<span class="cm">// fib(n) = fib(n-1) + fib(n-2)</span>
+
+<span class="cm">// ❌ Naive Recursive — O(2ⁿ) time, very slow!</span>
+<span class="kw">public static int</span> <span class="fn">fibNaive</span>(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> n;  <span class="cm">// Base case</span>
+    <span class="kw">return</span> <span class="fn">fibNaive</span>(n - <span class="num">1</span>) + <span class="fn">fibNaive</span>(n - <span class="num">2</span>);
+}
+
+<span class="cm">// ✅ Optimized with Memoization — O(n) time</span>
+<span class="kw">public static int</span> <span class="fn">fibMemo</span>(<span class="kw">int</span> n, <span class="kw">int</span>[] memo) {
+    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> n;
+    <span class="kw">if</span> (memo[n] != <span class="num">0</span>) <span class="kw">return</span> memo[n];  <span class="cm">// Return cached result</span>
+    memo[n] = <span class="fn">fibMemo</span>(n - <span class="num">1</span>, memo) + <span class="fn">fibMemo</span>(n - <span class="num">2</span>, memo);
+    <span class="kw">return</span> memo[n];
+}
+
+<span class="cm">// ✅ Iterative — O(n) time, O(1) space</span>
+<span class="kw">public static int</span> <span class="fn">fibIterative</span>(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> n;
+    <span class="kw">int</span> a = <span class="num">0</span>, b = <span class="num">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">2</span>; i &lt;= n; i++) {
+        <span class="kw">int</span> temp = a + b;
+        a = b;
+        b = temp;
+    }
+    <span class="kw">return</span> b;
+}</pre>
+          </div>
+
+          <h3>Example 3: Tower of Hanoi</h3>
+          <p>Move <code>n</code> disks from source peg to destination peg using an auxiliary peg. Rules: move one disk at a time; never place a larger disk on a smaller one.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public static void</span> <span class="fn">towerOfHanoi</span>(<span class="kw">int</span> n, <span class="kw">char</span> source,
+                                  <span class="kw">char</span> destination, <span class="kw">char</span> auxiliary) {
+    <span class="kw">if</span> (n == <span class="num">1</span>) {
+        System.out.<span class="fn">println</span>(<span class="str">"Move disk 1 from "</span> + source
+                           + <span class="str">" to "</span> + destination);
+        <span class="kw">return</span>;
+    }
+
+    <span class="cm">// Move n-1 disks from source to auxiliary</span>
+    <span class="fn">towerOfHanoi</span>(n - <span class="num">1</span>, source, auxiliary, destination);
+
+    <span class="cm">// Move nth disk from source to destination</span>
+    System.out.<span class="fn">println</span>(<span class="str">"Move disk "</span> + n + <span class="str">" from "</span>
+                       + source + <span class="str">" to "</span> + destination);
+
+    <span class="cm">// Move n-1 disks from auxiliary to destination</span>
+    <span class="fn">towerOfHanoi</span>(n - <span class="num">1</span>, auxiliary, destination, source);
+}
+
+<span class="cm">// Usage: towerOfHanoi(3, 'A', 'C', 'B');</span>
+<span class="cm">// Total moves for n disks = 2ⁿ - 1</span>
+<span class="cm">// For 3 disks = 7 moves</span></pre>
+          </div>
+
+          <h3>Recursion vs Iteration</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Recursion</th>
+                  <th>Iteration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Approach</td>
+                  <td>Function calls itself</td>
+                  <td>Uses loops (for/while)</td>
+                </tr>
+                <tr>
+                  <td>Termination</td>
+                  <td>Base case</td>
+                  <td>Loop condition</td>
+                </tr>
+                <tr>
+                  <td>Memory</td>
+                  <td>Uses call stack (O(n) or more)</td>
+                  <td>Usually O(1)</td>
+                </tr>
+                <tr>
+                  <td>Risk</td>
+                  <td>StackOverflowError</td>
+                  <td>Infinite loop</td>
+                </tr>
+                <tr>
+                  <td>Code</td>
+                  <td>Often cleaner/elegant</td>
+                  <td>Can be more verbose</td>
+                </tr>
+                <tr>
+                  <td>Speed</td>
+                  <td>Overhead from function calls</td>
+                  <td>Generally faster</td>
+                </tr>
+                <tr>
+                  <td>Best for</td>
+                  <td>Trees, divide &amp; conquer, backtracking</td>
+                  <td>Simple loops, performance-critical code</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Takeaways on Recursion</h4>
+            <ul>
+              <li>Every recursive problem can be solved iteratively (and vice versa)</li>
+              <li>Recursion is natural for <strong>trees</strong>, <strong>graphs</strong>, <strong>divide &amp; conquer</strong>, and <strong>backtracking</strong></li>
+              <li>Always define the <strong>base case</strong> before the recursive case</li>
+              <li>Use <strong>memoization</strong> to avoid redundant calculations (Dynamic Programming)</li>
+              <li>Java has a limited call stack (~5,000–10,000 frames by default)</li>
+            </ul>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tail Recursion</h4>
+            <p>A recursive call is <strong>tail-recursive</strong> if it's the very last operation in the function. Some languages optimize tail recursion to avoid stack overflow, but <strong>Java does NOT optimize tail calls</strong>. In Java, convert tail-recursive functions to iterative loops for performance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE NAV -->
+      <div class="page-nav animate-in">
+        <a href="exception-handling.html" class="prev">
+          <span class="nav-direction">← Previous</span>
+          <span class="nav-title">Exception Handling</span>
+        </a>
+        <a href="interview-prep.html" class="next">
+          <span class="nav-direction">Next →</span>
+          <span class="nav-title">Interview Prep</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">☕ <span class="gradient-text">JavaRevise</span> — TAP Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings &amp; Collections</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+      <p>&copy; 2025 JavaRevise — Built for revision purposes. TAP Academy Notes.</p>
+    </div>
+  </footer>
+
+  <script src="typewriter.js"></script>
+</body>
+</html>

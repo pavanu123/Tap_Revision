@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interview Preparation guide for IT placements — aptitude, technical MCQs, coding rounds, resume building, communication, HR round tips, and daily practice checklists. TAP Academy notes.">
+  <title>Interview Preparation | JavaRevise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">☕</div>
+        <span class="gradient-text">JavaRevise</span>
+      </a>
+      <input type="checkbox" id="nav-check">
+      <label for="nav-check" class="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html" class="active">Interview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="separator">›</span>
+        <span class="current">Interview Preparation</span>
+      </div>
+
+      <!-- Page Hero -->
+      <section class="page-hero animate-in animate-in-delay-1">
+        <div class="page-icon">🎯</div>
+        <h1><span class="gradient-text">Interview Preparation</span></h1>
+        <p class="page-description">
+          Your complete guide to cracking IT placements — from aptitude rounds to HR interviews. 
+          Master every stage of the hiring process and land your dream role with confidence.
+        </p>
+      </section>
+
+      <!-- Quick Navigation -->
+      <nav class="quick-nav animate-in animate-in-delay-2">
+        <div class="quick-nav-title">Quick Navigation</div>
+        <a href="#hiring-process">Hiring Process</a>
+        <a href="#aptitude">Aptitude Prep</a>
+        <a href="#technical-mcq">Technical MCQ</a>
+        <a href="#coding-round">Coding Round</a>
+        <a href="#resume">Resume Building</a>
+        <a href="#communication">Communication</a>
+        <a href="#hr-round">HR Round</a>
+        <a href="#success-stories">Success Stories</a>
+        <a href="#ai-tools">AI Tools</a>
+        <a href="#daily-checklist">Daily Checklist</a>
+        <a href="#mindset">Mindset &amp; Motivation</a>
+      </nav>
+
+
+      <!-- ============================================================
+           SECTION 1: Understanding the IT Hiring Process
+           ============================================================ -->
+      <section class="content-section animate-in animate-in-delay-3" id="hiring-process">
+        <h2><span class="icon">🏢</span> Understanding the IT Hiring Process</h2>
+
+        <div class="content-card">
+          <h3>The Typical IT Placement Pipeline</h3>
+          <p>
+            Most IT companies in India follow a multi-round hiring process. Understanding each stage 
+            helps you prepare strategically. The number of rounds varies by company, but the core 
+            structure remains similar across Accenture, TCS, Infosys, Wipro, Cognizant, and others.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Round</th>
+                  <th>What's Tested</th>
+                  <th>Duration</th>
+                  <th>Elimination Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Aptitude Test</strong></td>
+                  <td>Quantitative, Logical Reasoning, Verbal</td>
+                  <td>60–90 min</td>
+                  <td>~50% eliminated</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Technical MCQ</strong></td>
+                  <td>CS Fundamentals, DBMS, OS, Networking, OOP</td>
+                  <td>30–45 min</td>
+                  <td>~30% eliminated</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Coding Round</strong></td>
+                  <td>Problem Solving, SQL, HTML/CSS</td>
+                  <td>45–90 min</td>
+                  <td>~40% eliminated</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Communication</strong></td>
+                  <td>Verbal Fluency, Email Writing, Pronunciation</td>
+                  <td>15–30 min</td>
+                  <td>~20% eliminated</td>
+                </tr>
+                <tr>
+                  <td><strong>5. HR / Face-to-Face</strong></td>
+                  <td>Behavioral, Cultural Fit, Project Discussion</td>
+                  <td>15–30 min</td>
+                  <td>Final selection</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Real Example: Accenture 5-Round Process</h3>
+          <p>
+            From our class notes — the Accenture hiring process (as experienced by TAP Academy students) 
+            follows a structured 5-round pattern. This is one of the most common placement drives 
+            for freshers in India.
+          </p>
+
+          <h4>Round 1: Cognitive &amp; Technical Assessment</h4>
+          <p>
+            Combination of aptitude (quantitative, logical, verbal) and technical MCQs covering 
+            DBMS, OS, networking, and basic programming concepts. This is an online proctored test.
+          </p>
+
+          <h4>Round 2: Coding Assessment</h4>
+          <p>
+            Typically includes 2–3 coding problems. In recent drives, candidates faced:
+          </p>
+          <ul>
+            <li>A <strong>string/grid manipulation problem</strong> — requiring careful parsing and logic</li>
+            <li>An <strong>SQL query</strong> — usually involving JOINs, GROUP BY, and aggregate functions on an employee table</li>
+            <li>An <strong>HTML/CSS task</strong> — like building a login page with specific styling requirements</li>
+          </ul>
+
+          <h4>Round 3: Communication Assessment</h4>
+          <p>
+            Tests English proficiency — includes sentence completion, email composition, 
+            and sometimes a short audio/video recording for pronunciation evaluation.
+          </p>
+
+          <h4>Round 4: Technical Interview</h4>
+          <p>
+            Deep dive into your projects, OOP concepts, Java basics, and problem-solving approach. 
+            Interviewers assess how well you understand what you've built.
+          </p>
+
+          <h4>Round 5: HR Interview</h4>
+          <p>
+            Behavioral questions, "Tell me about yourself," salary expectations, relocation preferences, 
+            and willingness to work in shifts. This is the final decision round.
+          </p>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> Out of 15 lakh applicants in a typical Accenture drive, 
+            only about 2 lakh get selected. That's roughly a 13% selection rate — preparation is 
+            everything!
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 2: Aptitude Preparation
+           ============================================================ -->
+      <section class="content-section animate-in" id="aptitude">
+        <h2><span class="icon">🧮</span> Aptitude Preparation</h2>
+
+        <div class="content-card">
+          <h3>Quantitative Aptitude — Core Topics</h3>
+          <p>
+            These are the most frequently tested quantitative topics across all IT placement exams. 
+            Focus on understanding the formulas and practicing shortcut methods.
+          </p>
+
+          <div class="accordion">
+            <details>
+              <summary>📊 Percentages &amp; Profit/Loss</summary>
+              <div class="accordion-content">
+                <p>Percentages form the base of many aptitude problems. Key formulas:</p>
+                <ul>
+                  <li><strong>Percentage Change</strong> = ((New - Old) / Old) × 100</li>
+                  <li><strong>Profit %</strong> = ((SP - CP) / CP) × 100</li>
+                  <li><strong>Loss %</strong> = ((CP - SP) / CP) × 100</li>
+                  <li><strong>Discount</strong> = Marked Price - Selling Price</li>
+                  <li>Successive discounts of a% and b% = (a + b - ab/100)%</li>
+                </ul>
+                <p><em>Practice Tip:</em> Convert fractions to percentages mentally — 1/3 = 33.33%, 1/8 = 12.5%, 1/6 = 16.67%</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>⏰ Time &amp; Work</summary>
+              <div class="accordion-content">
+                <p>Key concepts for Time &amp; Work problems:</p>
+                <ul>
+                  <li>If A can do work in <code>n</code> days, A's 1-day work = <code>1/n</code></li>
+                  <li>Combined work: 1/A + 1/B = 1/Total days together</li>
+                  <li><strong>LCM Method</strong>: Take LCM of individual days as total work units — fastest approach</li>
+                  <li>If A is twice as efficient as B, A takes half the time</li>
+                  <li>Pipes &amp; Cisterns: inlet fills (+), outlet empties (−)</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>🚗 Time, Speed &amp; Distance</summary>
+              <div class="accordion-content">
+                <ul>
+                  <li><strong>Speed</strong> = Distance / Time</li>
+                  <li><strong>Average Speed</strong> (same distance) = 2ab / (a + b)</li>
+                  <li>Relative Speed — same direction: |a − b|, opposite direction: a + b</li>
+                  <li>Train crossing a pole: time = length of train / speed</li>
+                  <li>Train crossing a platform: time = (length of train + platform) / speed</li>
+                  <li>Convert km/h to m/s: multiply by 5/18</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>🎲 Probability &amp; Permutations</summary>
+              <div class="accordion-content">
+                <ul>
+                  <li><strong>Probability</strong> = Favorable outcomes / Total outcomes</li>
+                  <li>P(A or B) = P(A) + P(B) − P(A and B)</li>
+                  <li>P(A and B) = P(A) × P(B) — if independent</li>
+                  <li>nCr = n! / (r! × (n−r)!)</li>
+                  <li>nPr = n! / (n−r)!</li>
+                  <li>Cards: 52 total, 4 suits × 13 cards each</li>
+                  <li>Dice: 6 faces, two dice = 36 outcomes</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>📐 Ratios, Averages &amp; Mixtures</summary>
+              <div class="accordion-content">
+                <ul>
+                  <li><strong>Average</strong> = Sum of all values / Number of values</li>
+                  <li>Weighted Average = Σ(value × weight) / Σ(weight)</li>
+                  <li><strong>Alligation</strong>: For mixture problems, use the cross method</li>
+                  <li>If average of n numbers is A, sum = n × A</li>
+                  <li>Ratio a:b means a/(a+b) and b/(a+b) of total</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Logical Reasoning — Key Areas</h3>
+          <p>Logical reasoning tests your analytical thinking. These are the most common types:</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>What to Learn</th>
+                  <th>Difficulty</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Blood Relations</td>
+                  <td>Family tree diagrams, generational mapping</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td>Seating Arrangement</td>
+                  <td>Linear, circular, rectangular arrangements</td>
+                  <td>Hard</td>
+                </tr>
+                <tr>
+                  <td>Coding-Decoding</td>
+                  <td>Letter shifting, number coding, symbol substitution</td>
+                  <td>Easy</td>
+                </tr>
+                <tr>
+                  <td>Syllogisms</td>
+                  <td>All/Some/No statements, Venn diagrams</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td>Data Interpretation</td>
+                  <td>Bar graphs, pie charts, tables</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td>Series &amp; Patterns</td>
+                  <td>Number series, letter series, missing terms</td>
+                  <td>Easy-Medium</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Verbal Ability</h3>
+          <p>
+            English verbal ability is often underestimated but can make or break your score. Focus on:
+          </p>
+          <ul>
+            <li><strong>Sentence Correction</strong> — subject-verb agreement, tense consistency, modifiers</li>
+            <li><strong>Reading Comprehension</strong> — practice with passages from tech articles and editorials</li>
+            <li><strong>Para Jumbles</strong> — identify the opening statement, look for logical connectors</li>
+            <li><strong>Vocabulary</strong> — synonyms, antonyms, fill in the blanks</li>
+            <li><strong>Error Spotting</strong> — articles (a/an/the), prepositions, pronoun reference</li>
+          </ul>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> Practice at least 5 aptitude MCQs daily — consistency matters more than 
+            cramming. Use platforms like IndiaBix, PrepInsta, or the Aptitude section on GeeksforGeeks. 
+            Set a timer and solve under exam conditions!
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 3: Technical MCQ Round
+           ============================================================ -->
+      <section class="content-section animate-in" id="technical-mcq">
+        <h2><span class="icon">💻</span> Technical MCQ Round</h2>
+
+        <div class="content-card">
+          <h3>CS Fundamentals You Must Revise</h3>
+          <p>
+            Technical MCQs test your core computer science knowledge. You don't need to be an expert 
+            in everything — but you must have a solid understanding of these fundamentals.
+          </p>
+
+          <h4>1. DBMS (Database Management Systems)</h4>
+          <ul>
+            <li>ACID properties — Atomicity, Consistency, Isolation, Durability</li>
+            <li>Normal forms — 1NF, 2NF, 3NF, BCNF</li>
+            <li>Keys — Primary, Foreign, Candidate, Super, Composite</li>
+            <li>Joins — INNER, LEFT, RIGHT, FULL OUTER, CROSS</li>
+            <li>SQL vs NoSQL — when to use each</li>
+            <li>Indexing — how it improves query performance</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">SQL</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">-- Common MCQ: What does this query return?</span>
+<span class="kw">SELECT</span> department, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> emp_count, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary <span class="op">></span> <span class="num">25000</span>
+<span class="kw">GROUP BY</span> department
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) <span class="op">></span> <span class="num">5</span>
+<span class="kw">ORDER BY</span> avg_salary <span class="kw">DESC</span>;
+
+<span class="cm">-- Answer: Departments with more than 5 employees earning > 25000,</span>
+<span class="cm">-- sorted by average salary in descending order</span></pre>
+          </div>
+
+          <h4>2. Operating Systems</h4>
+          <ul>
+            <li><strong>Process vs Thread</strong> — process has own memory space; threads share memory within a process</li>
+            <li><strong>Scheduling Algorithms</strong> — FCFS, SJF, Round Robin, Priority Scheduling</li>
+            <li><strong>Deadlock</strong> — conditions (Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait)</li>
+            <li><strong>Memory Management</strong> — Paging, Segmentation, Virtual Memory</li>
+            <li><strong>Process States</strong> — New → Ready → Running → Waiting → Terminated</li>
+          </ul>
+
+          <h4>3. Computer Networking</h4>
+          <ul>
+            <li><strong>TCP vs UDP</strong> — TCP is reliable/connection-oriented; UDP is fast/connectionless</li>
+            <li><strong>HTTP Methods</strong> — GET, POST, PUT, DELETE, PATCH</li>
+            <li><strong>DNS</strong> — translates domain names to IP addresses</li>
+            <li><strong>OSI Model</strong> — 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application</li>
+            <li><strong>IP Addressing</strong> — IPv4 (32-bit) vs IPv6 (128-bit), subnetting basics</li>
+            <li><strong>Port Numbers</strong> — HTTP (80), HTTPS (443), FTP (21), SSH (22), DNS (53)</li>
+          </ul>
+
+          <h4>4. OOP Concepts</h4>
+          <ul>
+            <li><strong>4 Pillars</strong> — Encapsulation, Inheritance, Polymorphism, Abstraction</li>
+            <li><strong>Abstract Class vs Interface</strong> — abstract class can have constructors and state; interface is pure contract</li>
+            <li><strong>Method Overloading vs Overriding</strong> — compile-time vs runtime polymorphism</li>
+            <li><strong>SOLID Principles</strong> — Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// MCQ: What is the output?</span>
+<span class="kw">class</span> <span class="type">Animal</span> {
+    <span class="kw">void</span> <span class="fn">sound</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Animal makes a sound"</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="type">Dog</span> <span class="kw">extends</span> <span class="type">Animal</span> {
+    <span class="ann">@Override</span>
+    <span class="kw">void</span> <span class="fn">sound</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Dog barks"</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="type">Test</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">Animal</span> a <span class="op">=</span> <span class="kw">new</span> <span class="type">Dog</span>();  <span class="cm">// Upcasting</span>
+        a.<span class="fn">sound</span>();             <span class="cm">// Runtime polymorphism!</span>
+    }
+}
+<span class="cm">// Output: "Dog barks"</span>
+<span class="cm">// The JVM calls the overridden method in Dog at runtime</span></pre>
+          </div>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> For technical MCQs, focus on conceptual clarity over rote memorization. 
+            Interviewers design questions to test whether you truly understand the "why" behind each concept. 
+            Practice output-based questions — they are the most common trap!
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 4: Coding Round Tips
+           ============================================================ -->
+      <section class="content-section animate-in" id="coding-round">
+        <h2><span class="icon">⌨️</span> Coding Round Tips</h2>
+
+        <div class="content-card">
+          <h3>Common Coding Patterns to Master</h3>
+          <p>
+            The coding round tests your problem-solving ability. You don't need to solve competitive 
+            programming level problems — focus on writing clean, correct, and efficient solutions.
+          </p>
+
+          <h4>Most Tested Patterns</h4>
+          <ul>
+            <li><strong>Array Manipulation</strong> — sorting, searching, two-pointer technique, sliding window</li>
+            <li><strong>String Processing</strong> — reversal, palindrome check, substring operations, character frequency</li>
+            <li><strong>SQL Queries</strong> — JOINs, subqueries, GROUP BY, aggregate functions</li>
+            <li><strong>Basic Data Structures</strong> — HashMap for frequency counting, Stack for balanced brackets</li>
+            <li><strong>Sorting &amp; Searching</strong> — Binary search, merge sort, understanding time complexity</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// Pattern: Two-pointer technique for pair sum</span>
+<span class="kw">public static</span> <span class="type">int</span>[] <span class="fn">findPairWithSum</span>(<span class="type">int</span>[] arr, <span class="type">int</span> target) {
+    <span class="type">Arrays</span>.<span class="fn">sort</span>(arr);
+    <span class="type">int</span> left <span class="op">=</span> <span class="num">0</span>, right <span class="op">=</span> arr.length <span class="op">-</span> <span class="num">1</span>;
+
+    <span class="kw">while</span> (left <span class="op"><</span> right) {
+        <span class="type">int</span> sum <span class="op">=</span> arr[left] <span class="op">+</span> arr[right];
+        <span class="kw">if</span> (sum <span class="op">==</span> target) {
+            <span class="kw">return new</span> <span class="type">int</span>[]{arr[left], arr[right]};
+        } <span class="kw">else if</span> (sum <span class="op"><</span> target) {
+            left<span class="op">++</span>;
+        } <span class="kw">else</span> {
+            right<span class="op">--</span>;
+        }
+    }
+    <span class="kw">return new</span> <span class="type">int</span>[]{};  <span class="cm">// No pair found</span>
+}</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Accenture Coding Round — Real Examples</h3>
+          <p>
+            Based on TAP Academy students' experiences, here are the types of problems that appeared 
+            in recent Accenture coding assessments:
+          </p>
+
+          <h4>Problem 1: String Grid Manipulation</h4>
+          <p>
+            Given a grid of characters, find specific patterns or perform operations like rotation, 
+            transposition, or searching for words. Approach: break the grid into rows/columns, 
+            use nested loops, and think about boundary conditions.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// Example: Search for a word in a character grid (row-wise)</span>
+<span class="kw">public static</span> <span class="type">boolean</span> <span class="fn">searchInGrid</span>(<span class="type">char</span>[][] grid, <span class="type">String</span> word) {
+    <span class="kw">for</span> (<span class="type">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op"><</span> grid.length; i<span class="op">++</span>) {
+        <span class="type">StringBuilder</span> row <span class="op">=</span> <span class="kw">new</span> <span class="type">StringBuilder</span>();
+        <span class="kw">for</span> (<span class="type">int</span> j <span class="op">=</span> <span class="num">0</span>; j <span class="op"><</span> grid[i].length; j<span class="op">++</span>) {
+            row.<span class="fn">append</span>(grid[i][j]);
+        }
+        <span class="kw">if</span> (row.<span class="fn">toString</span>().<span class="fn">contains</span>(word)) {
+            <span class="kw">return true</span>;
+        }
+    }
+    <span class="kw">return false</span>;
+}</pre>
+          </div>
+
+          <h4>Problem 2: SQL Employee Query</h4>
+          <p>
+            Write SQL queries on an employee table — finding second highest salary, department-wise 
+            counts, employees who joined in a specific year, etc.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">SQL</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">-- Find the second highest salary</span>
+<span class="kw">SELECT</span> <span class="fn">MAX</span>(salary) <span class="kw">AS</span> second_highest
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary <span class="op"><</span> (<span class="kw">SELECT</span> <span class="fn">MAX</span>(salary) <span class="kw">FROM</span> employees);
+
+<span class="cm">-- Department-wise employee count with average salary</span>
+<span class="kw">SELECT</span> dept_name, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total_emp, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(salary), <span class="num">2</span>) <span class="kw">AS</span> avg_sal
+<span class="kw">FROM</span> employees e
+<span class="kw">JOIN</span> departments d <span class="kw">ON</span> e.dept_id <span class="op">=</span> d.dept_id
+<span class="kw">GROUP BY</span> dept_name
+<span class="kw">ORDER BY</span> total_emp <span class="kw">DESC</span>;</pre>
+          </div>
+
+          <h4>Problem 3: HTML Login Page</h4>
+          <p>
+            Build a basic login page with HTML and CSS — form with username, password, submit button, 
+            and basic styling. This tests front-end fundamentals.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">HTML</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="op">&lt;</span><span class="kw">form</span> <span class="type">class</span><span class="op">=</span><span class="str">"login-form"</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="kw">h2</span><span class="op">&gt;</span>Login<span class="op">&lt;/</span><span class="kw">h2</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="kw">label</span> <span class="type">for</span><span class="op">=</span><span class="str">"username"</span><span class="op">&gt;</span>Username<span class="op">&lt;/</span><span class="kw">label</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="kw">input</span> <span class="type">type</span><span class="op">=</span><span class="str">"text"</span> <span class="type">id</span><span class="op">=</span><span class="str">"username"</span> <span class="type">required</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="kw">label</span> <span class="type">for</span><span class="op">=</span><span class="str">"password"</span><span class="op">&gt;</span>Password<span class="op">&lt;/</span><span class="kw">label</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="kw">input</span> <span class="type">type</span><span class="op">=</span><span class="str">"password"</span> <span class="type">id</span><span class="op">=</span><span class="str">"password"</span> <span class="type">required</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="kw">button</span> <span class="type">type</span><span class="op">=</span><span class="str">"submit"</span><span class="op">&gt;</span>Sign In<span class="op">&lt;/</span><span class="kw">button</span><span class="op">&gt;</span>
+<span class="op">&lt;/</span><span class="kw">form</span><span class="op">&gt;</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Coding Round Strategy</h3>
+
+          <h4>Time Management</h4>
+          <ul>
+            <li>Read ALL problems first — start with the easiest one</li>
+            <li>Allocate time proportionally: if you have 90 min and 3 problems, aim for 25-30 min each</li>
+            <li>Don't spend more than 40% of time on any single problem</li>
+            <li>A partial solution (passing some test cases) is better than no solution</li>
+          </ul>
+
+          <h4>Edge Cases to Always Check</h4>
+          <ul>
+            <li>Empty input — empty string, empty array, null</li>
+            <li>Single element — array with 1 item</li>
+            <li>Maximum/minimum values — Integer.MAX_VALUE, negative numbers</li>
+            <li>Duplicates — repeated elements in arrays</li>
+            <li>Already sorted / reverse sorted input</li>
+          </ul>
+
+          <div class="warning-box">
+            <strong>⚠️ Warning:</strong> Always test your solution with the sample test cases before submitting. 
+            Many candidates lose marks by submitting code with silly syntax errors or off-by-one bugs. 
+            Take 2 minutes to dry-run your code mentally!
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Practice Platforms:</strong> LeetCode (Easy/Medium), HackerRank, 
+            GeeksforGeeks Practice, CodeChef (Beginner), CodingNinjas. 
+            Start with Easy problems and build confidence before moving to Medium.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 5: Resume Building
+           ============================================================ -->
+      <section class="content-section animate-in" id="resume">
+        <h2><span class="icon">📄</span> Resume Building</h2>
+
+        <div class="content-card">
+          <h3>What to Include — The Must-Haves</h3>
+          <p>
+            Your resume is your first impression. It needs to be concise, clean, and impactful. 
+            Recruiters spend an average of 6–10 seconds scanning a resume — make every word count.
+          </p>
+
+          <ul class="checklist">
+            <li><strong>Contact Information</strong> — Full name, phone, professional email, LinkedIn, GitHub</li>
+            <li><strong>Professional Summary</strong> — 2-3 lines about your strengths and career objective (tailor for each role)</li>
+            <li><strong>Education</strong> — Degree, college name, graduation year, CGPA/percentage (only if above 7.0/70%)</li>
+            <li><strong>Technical Skills</strong> — Programming languages, frameworks, databases, tools (be honest — list only what you can defend in an interview)</li>
+            <li><strong>Projects (2-3)</strong> — Title, tech stack, brief description, your specific contribution, and impact/outcome</li>
+            <li><strong>Certifications</strong> — Relevant ones only (Java, AWS, SQL, etc.) — include issuing organization and date</li>
+            <li><strong>Internships / Experience</strong> — Even short-term internships count; describe what you built or contributed</li>
+            <li><strong>Achievements</strong> — Hackathon wins, coding contest ranks, academic awards — quantify with numbers</li>
+            <li><strong>Extra-Curricular</strong> — Leadership roles, volunteering, clubs — shows you're well-rounded</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>What NOT to Include</h3>
+
+          <div class="warning-box">
+            <strong>⚠️ Avoid These Resume Mistakes:</strong>
+            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+              <li>❌ Photograph (unless specifically asked — most IT companies don't need it)</li>
+              <li>❌ Date of birth, marital status, religion, or father's name</li>
+              <li>❌ "Hobbies: Listening to music, watching movies" — these add no value</li>
+              <li>❌ Generic objective: "Seeking a challenging role..." — be specific!</li>
+              <li>❌ Skills you can't explain — if you list "Machine Learning" you better know what a neural network is</li>
+              <li>❌ References: "Available upon request" — this is understood, don't waste space</li>
+              <li>❌ Multiple pages — freshers should keep it to 1 page MAX</li>
+              <li>❌ Fancy fonts, colors, or graphics — keep it professional and ATS-friendly</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Resume Pro Tips</h3>
+
+          <ul class="checklist">
+            <li><strong>Keep it to 1 page</strong> — recruiters won't read page 2 for freshers</li>
+            <li><strong>Quantify achievements</strong> — "Reduced API response time by 40%" &gt; "Improved performance"</li>
+            <li><strong>Use action verbs</strong> — Built, Designed, Implemented, Optimized, Deployed, Automated</li>
+            <li><strong>Tailor for each role</strong> — highlight skills mentioned in the job description</li>
+            <li><strong>ATS-friendly format</strong> — use simple layouts, avoid tables/columns, save as PDF</li>
+            <li><strong>Proofread</strong> — zero typos, consistent formatting, proper alignment</li>
+            <li><strong>GitHub link</strong> — make sure your projects are well-documented with README files</li>
+          </ul>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> Your resume should tell a story — "I learned X, built Y using Z, 
+            and achieved W." Every bullet point should connect your skills to tangible outcomes. 
+            If you can't explain something on your resume in an interview, remove it.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 6: Communication Round
+           ============================================================ -->
+      <section class="content-section animate-in" id="communication">
+        <h2><span class="icon">🗣️</span> Communication Round</h2>
+
+        <div class="content-card">
+          <h3>Verbal Fluency &amp; Pronunciation</h3>
+          <p>
+            The communication round evaluates your ability to express ideas clearly in English. 
+            It's not about having a perfect accent — it's about clarity, confidence, and coherence.
+          </p>
+
+          <h4>Key Areas Tested</h4>
+          <ul>
+            <li><strong>Sentence Construction</strong> — forming grammatically correct sentences under pressure</li>
+            <li><strong>Pronunciation</strong> — commonly mispronounced tech words:
+              <ul>
+                <li><code>Cache</code> → "kash" (not "kah-chay")</li>
+                <li><code>SQL</code> → "S-Q-L" or "sequel" (both acceptable)</li>
+                <li><code>Linux</code> → "lih-nux" (not "lie-nux")</li>
+                <li><code>GUI</code> → "goo-ee" (not "G-U-I" letter by letter)</li>
+                <li><code>Nginx</code> → "engine-x"</li>
+              </ul>
+            </li>
+            <li><strong>Listening Comprehension</strong> — understanding spoken instructions and responding appropriately</li>
+            <li><strong>Vocabulary Usage</strong> — using professional terminology naturally</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>Email Composition</h3>
+          <p>
+            Many communication rounds include writing a professional email. Follow this structure:
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Email Template</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">Subject:</span> <span class="str">Request for Project Deadline Extension — [Project Name]</span>
+
+<span class="type">Dear</span> [Manager's Name],
+
+I hope this email finds you well.
+
+<span class="cm">// State the purpose clearly in the first paragraph</span>
+I am writing to request a 3-day extension for the [Project Name] 
+deadline, currently set for [Date].
+
+<span class="cm">// Provide the reason</span>
+Due to [specific reason — e.g., an unexpected API integration issue], 
+the testing phase requires additional time to ensure quality delivery.
+
+<span class="cm">// Propose a solution / next steps</span>
+I have already completed 80% of the deliverables and am confident 
+that the remaining work can be finished by [New Date].
+
+<span class="cm">// Professional closing</span>
+I appreciate your understanding and look forward to your response.
+
+<span class="type">Best regards,</span>
+[Your Name]
+[Your Designation]
+[Contact Information]</pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Email Tips:</strong> Keep emails concise (under 150 words), use formal language, 
+            avoid abbreviations (don't write "u" instead of "you"), and always proofread before sending. 
+            A clear subject line is crucial — it should summarize the email's purpose.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>The STAR Method for Behavioral Questions</h3>
+          <p>
+            When asked behavioral questions like "Tell me about a time when...", use the STAR method 
+            to structure your answer:
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>What to Say</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>S — Situation</strong></td>
+                  <td>Set the context: where, when, what project</td>
+                  <td>~15 sec</td>
+                </tr>
+                <tr>
+                  <td><strong>T — Task</strong></td>
+                  <td>What was your specific responsibility or challenge?</td>
+                  <td>~15 sec</td>
+                </tr>
+                <tr>
+                  <td><strong>A — Action</strong></td>
+                  <td>What did YOU do? (Use "I", not "we")</td>
+                  <td>~30 sec</td>
+                </tr>
+                <tr>
+                  <td><strong>R — Result</strong></td>
+                  <td>What was the outcome? Quantify if possible</td>
+                  <td>~15 sec</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Common Behavioral Questions</h4>
+          <ul>
+            <li>"Tell me about a challenge you faced in a team project"</li>
+            <li>"Describe a situation where you had to learn something quickly"</li>
+            <li>"Give an example of when you showed leadership"</li>
+            <li>"How do you handle disagreements with teammates?"</li>
+            <li>"Tell me about a time you failed and what you learned"</li>
+          </ul>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> Prepare 3-4 STAR stories from your projects, internships, 
+            or college experiences. The same story can often be adapted for different questions. 
+            Practice telling them in under 90 seconds — concise answers are more impactful.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 7: Face-to-Face / HR Round
+           ============================================================ -->
+      <section class="content-section animate-in" id="hr-round">
+        <h2><span class="icon">🤝</span> Face-to-Face / HR Round</h2>
+
+        <div class="content-card">
+          <h3>"Tell Me About Yourself" — The Perfect Structure</h3>
+          <p>
+            This is the most common opening question — and the most important. A well-structured 
+            answer sets the tone for the entire interview. Use this framework:
+          </p>
+
+          <h4>The Past → Present → Future Formula</h4>
+          <ol>
+            <li><strong>Present (Who you are now)</strong> — Current role/education, what you're studying, your focus area</li>
+            <li><strong>Past (What got you here)</strong> — Key experiences, projects, or achievements that shaped you</li>
+            <li><strong>Future (Where you're headed)</strong> — Why this company, what you want to contribute</li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Example Answer</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="str">"Good morning! I'm [Name], a B.Tech graduate in Computer Science 
+from [College]. During my final year, I developed a strong interest 
+in full-stack development and built [Project Name] — a web application 
+using Java, Spring Boot, and MySQL that [brief impact].</span>
+
+<span class="str">I've been training at TAP Academy, where I deepened my understanding 
+of Java, OOP concepts, DSA, and database management. I also earned 
+my [Certification] which strengthened my fundamentals.</span>
+
+<span class="str">I'm excited about this opportunity at [Company] because [specific 
+reason — e.g., your focus on innovation, the role aligns with my 
+skills]. I'm eager to contribute as a developer and grow alongside 
+a talented team."</span>
+
+<span class="cm">// Keep it under 90 seconds. Practice until it feels natural.</span></pre>
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ Don't Say:</strong> "I was born in [city], I did my schooling at [school], 
+            my father is [occupation]..." — The interviewer wants your professional story, 
+            not your biography. Start with your education/current status and move forward.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Project Explanation Framework: WHAT → WHY → HOW → CHALLENGES</h3>
+          <p>
+            When asked about your projects, structure your explanation using this framework. 
+            Interviewers want to see that you genuinely built and understood the project.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>What to Cover</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>WHAT</strong></td>
+                  <td>What does the project do? (1-2 sentences)</td>
+                  <td>"A task management app that helps teams track project progress in real-time"</td>
+                </tr>
+                <tr>
+                  <td><strong>WHY</strong></td>
+                  <td>What problem does it solve?</td>
+                  <td>"Existing tools were too complex for small teams — we needed something simpler"</td>
+                </tr>
+                <tr>
+                  <td><strong>HOW</strong></td>
+                  <td>Tech stack and architecture</td>
+                  <td>"Java backend with Spring Boot REST APIs, MySQL database, React frontend"</td>
+                </tr>
+                <tr>
+                  <td><strong>CHALLENGES</strong></td>
+                  <td>What was hard? How did you solve it?</td>
+                  <td>"Real-time updates were tricky — I used WebSockets and optimized DB queries"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Pro Tip:</strong> Draw a simple architecture diagram of your project before the interview 
+            and practice explaining it. If asked "Why did you choose MySQL over MongoDB?", you should have a 
+            clear reason — "Our data was structured and relational, so an RDBMS was the better fit."
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Salary Negotiation Basics</h3>
+          <p>
+            For freshers, there's usually limited room for negotiation, but here are the guidelines:
+          </p>
+          <ul>
+            <li>Research the company's typical fresher salary on Glassdoor, AmbitionBox, or LinkedIn</li>
+            <li>Know your worth — if you have certifications, strong projects, or internship experience, mention it</li>
+            <li>Never state a number first — ask "What is the compensation structure for this role?"</li>
+            <li>If asked directly, give a range: "Based on my research and skills, I'm looking at X to Y LPA"</li>
+            <li>Focus on the total package — base salary + bonuses + benefits + learning opportunities</li>
+          </ul>
+
+          <h4>Questions to Ask the Interviewer</h4>
+          <p>Always have 2-3 questions ready — it shows genuine interest:</p>
+          <ul>
+            <li>"What does a typical day look like for this role?"</li>
+            <li>"What technologies does the team currently work with?"</li>
+            <li>"How is the onboarding process for new graduates?"</li>
+            <li>"What are the growth opportunities within the first 2 years?"</li>
+            <li>"What's one thing you enjoy most about working here?"</li>
+          </ul>
+
+          <div class="warning-box">
+            <strong>⚠️ Never Ask:</strong> "What's the leave policy?", "Can I work from home?", 
+            or "When is the first salary credited?" — these are valid questions, but asking them in 
+            the interview signals wrong priorities. Save these for after you receive the offer.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 8: Success Stories from TAP Academy
+           ============================================================ -->
+      <section class="content-section animate-in" id="success-stories">
+        <h2><span class="icon">🌟</span> Success Stories from TAP Academy</h2>
+
+        <div class="interview-card">
+          <div class="person-info">
+            <div class="avatar">SS</div>
+            <div class="person-details">
+              <h4>Sharat Shara</h4>
+              <span>Placed at Accenture — ₹6.7 LPA | Advanced App Engineering Associate</span>
+            </div>
+          </div>
+          <blockquote>
+            "The journey wasn't easy, but TAP Academy gave me the structured preparation I needed. 
+            The Accenture hiring process had 5 rounds — aptitude, coding, communication, technical 
+            interview, and HR. Each round tested something different, and the consistent practice 
+            at TAP Academy helped me clear all of them.
+            <br><br>
+            My biggest advice to juniors: <strong>Practice consistently. Dedicate at least 4 hours 
+            daily to preparation.</strong> Split it between aptitude, coding, and project work. 
+            Don't just watch tutorials — actually write code, solve problems, and build things.
+            <br><br>
+            <strong>Believe in yourself.</strong> There will be days when you feel like giving up. 
+            I failed in my first two placement drives. But I kept going, improved my weak areas, 
+            and finally cracked Accenture. The key is to never stop learning."
+          </blockquote>
+        </div>
+
+        <div class="content-card">
+          <h3>Key Takeaways from Sharat's Journey</h3>
+          <ul>
+            <li><strong>5-round process</strong> — requires diverse preparation across aptitude, coding, and soft skills</li>
+            <li><strong>4 hours daily</strong> — consistent daily practice is more effective than weekend cramming</li>
+            <li><strong>Failed twice before succeeding</strong> — rejection is part of the process, learn from each attempt</li>
+            <li><strong>Build real projects</strong> — interviewers want to see what you've built, not just what you know</li>
+            <li><strong>TAP Academy structure</strong> — following a guided curriculum beats random YouTube learning</li>
+          </ul>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> Success in placements is not about being the smartest person in the room. 
+            It's about being the most prepared. Sharat's story proves that consistency, resilience, and 
+            structured learning can take you from zero to a 6.7 LPA offer.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 9: AI Tools for Preparation
+           ============================================================ -->
+      <section class="content-section animate-in" id="ai-tools">
+        <h2><span class="icon">🤖</span> AI Tools for Preparation</h2>
+
+        <div class="content-card">
+          <h3>Using AI as a Learning Aid — Not a Crutch</h3>
+          <p>
+            From class: <em>"We should utilize AI, not be afraid of it."</em> AI tools can dramatically 
+            speed up your learning — but only if you use them correctly. The goal is to understand 
+            concepts deeply, not just copy-paste answers.
+          </p>
+
+          <h4>ChatGPT for Doubt Clearing</h4>
+          <ul>
+            <li><strong>Explain concepts</strong> — "Explain HashMap internal working in Java like I'm a beginner"</li>
+            <li><strong>Debug your code</strong> — paste your code and ask "Why does this give a NullPointerException?"</li>
+            <li><strong>Practice questions</strong> — "Give me 5 MCQs on Java inheritance with explanations"</li>
+            <li><strong>Mock interviews</strong> — "Act as an interviewer and ask me Java OOP questions"</li>
+            <li><strong>Compare concepts</strong> — "What's the difference between ArrayList and LinkedList? When to use each?"</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Example Prompt</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// Good prompt (specific and contextual):</span>
+<span class="str">"I'm preparing for Accenture's coding round. Give me a medium-
+difficulty Java problem involving strings and arrays. Include
+the problem statement, sample input/output, and a step-by-step
+approach to solve it. Don't give me the code yet — I want to
+try solving it myself first."</span>
+
+<span class="cm">// Bad prompt (too vague):</span>
+<span class="str">"Give me coding problems"</span></pre>
+          </div>
+
+          <h4>Cursor / AI-Powered IDEs for Building Projects</h4>
+          <ul>
+            <li>Use AI to <strong>scaffold project structure</strong> — boilerplate code, folder organization</li>
+            <li>Get <strong>code suggestions</strong> as you type — but always review and understand what it generates</li>
+            <li>Use it for <strong>writing tests</strong> — "Generate unit tests for my UserService class"</li>
+            <li><strong>Refactor code</strong> — "How can I make this method more efficient?"</li>
+            <li><strong>Learn by reading</strong> — ask it to explain the generated code line by line</li>
+          </ul>
+
+          <div class="warning-box">
+            <strong>⚠️ The AI Trap:</strong> Don't become dependent on AI for writing every line of code. 
+            In the actual coding round, you won't have access to ChatGPT or Copilot. If you've been 
+            copy-pasting solutions instead of understanding them, you'll freeze under pressure. 
+            Use AI to learn, then practice without it.
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 The 70-30 Rule:</strong> Spend 70% of your time coding independently (without AI), 
+            and 30% using AI to clear doubts, learn new concepts, and review your solutions. 
+            This builds both competence and confidence.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 10: Daily Practice Checklist
+           ============================================================ -->
+      <section class="content-section animate-in" id="daily-checklist">
+        <h2><span class="icon">✅</span> Daily Practice Checklist</h2>
+
+        <div class="content-card">
+          <h3>Your Daily Preparation Routine</h3>
+          <p>
+            Consistency is the single most important factor in placement preparation. Follow this 
+            daily checklist to build a solid foundation over 60-90 days. Aim for at least 4 hours 
+            of focused preparation daily.
+          </p>
+
+          <ul class="checklist">
+            <li><strong>Solve 5 Aptitude MCQs</strong> — cover Quant, Logical Reasoning, and Verbal (rotate daily). Use IndiaBix or PrepInsta. Time yourself.</li>
+            <li><strong>Revise 1 Java Concept</strong> — pick a topic from your syllabus (e.g., today: Collections, tomorrow: Exception Handling). Write code examples, don't just read.</li>
+            <li><strong>Solve 2 Coding Problems</strong> — 1 Easy + 1 Medium on LeetCode or HackerRank. Focus on arrays, strings, and HashMap problems first.</li>
+            <li><strong>Work on Projects for 1 Hour</strong> — build something real. Even small features count — add a new API endpoint, implement a UI component, write database queries.</li>
+            <li><strong>Practice 1 Mock Interview Question</strong> — stand in front of a mirror or record yourself answering "Tell me about yourself" or a behavioral question. Review and improve.</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>Weekly Goals</h3>
+          <ul class="checklist">
+            <li><strong>Complete 1 full mock test</strong> — simulate an actual placement test (aptitude + technical + coding) under timed conditions</li>
+            <li><strong>Review and fix mistakes</strong> — maintain an error log. Write down every question you got wrong and why</li>
+            <li><strong>Learn 1 new topic</strong> — DBMS normalization, OS scheduling, networking protocols — one new CS concept per week</li>
+            <li><strong>Update your resume</strong> — add new projects, skills, or certifications as you complete them</li>
+            <li><strong>Read 1 tech article</strong> — stay updated on industry trends (AI, cloud computing, microservices)</li>
+            <li><strong>Practice group discussion</strong> — discuss a tech topic with friends or batchmates for 15 minutes</li>
+          </ul>
+
+          <div class="tip-box">
+            <strong>💡 Track Your Progress:</strong> Maintain a simple spreadsheet or notebook where you log 
+            what you practiced each day. After 30 days, you'll see clear improvement patterns and know 
+            exactly which areas need more work. Small daily wins compound into massive results.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 11: Mindset & Motivation
+           ============================================================ -->
+      <section class="content-section animate-in" id="mindset">
+        <h2><span class="icon">💪</span> Mindset &amp; Motivation</h2>
+
+        <div class="content-card">
+          <h3>The Reality of Competition in India</h3>
+          <p>
+            Let's talk numbers — because understanding the competition helps you prepare with the 
+            right intensity.
+          </p>
+
+          <div class="interview-card">
+            <div class="person-info">
+              <div class="avatar">H</div>
+              <div class="person-details">
+                <h4>Harshett — TAP Academy Mentor</h4>
+                <span>Insights from class sessions</span>
+              </div>
+            </div>
+            <blockquote>
+              "India has a population of 140 crore. Every year, lakhs of engineering graduates compete 
+              for the same positions. In a typical Accenture drive, <strong>15 lakh people apply, 
+              and only 2 lakh get selected</strong>. That's the funnel you're competing in.
+              <br><br>
+              But here's the thing — most of those 15 lakh don't prepare seriously. They apply, 
+              hope for the best, and move on. If you dedicate 4 hours daily for 3 months with 
+              focused preparation, you're already in the top 20%.
+              <br><br>
+              <strong>Change your mindset first. The skills will follow.</strong> Stop thinking 
+              'Can I do this?' and start thinking 'How do I do this?' That shift in perspective 
+              changes everything."
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>The Confidence Factor</h3>
+          <p>
+            Technical skills get you through the door, but confidence keeps you in the room. 
+            Here's how to build genuine confidence (not fake bravado):
+          </p>
+
+          <h4>1. Confidence Comes from Preparation</h4>
+          <p>
+            You can't fake confidence in a technical interview. When you've solved 200 coding 
+            problems, you walk into the coding round knowing you can handle whatever comes. 
+            When you've practiced your "Tell me about yourself" 50 times, it flows naturally. 
+            <strong>Preparation IS confidence.</strong>
+          </p>
+
+          <h4>2. Embrace Failure as Feedback</h4>
+          <p>
+            Every rejection is data. Did you fail the aptitude round? Your quant skills need work. 
+            Failed the coding round? Practice more problems. Failed HR? Work on communication. 
+            Don't take it personally — treat it like debugging your code. Find the bug, fix it, 
+            run again.
+          </p>
+
+          <h4>3. Compare with Yourself, Not Others</h4>
+          <p>
+            Your batchmate might have cracked a job on their first attempt. That's their journey. 
+            Focus on whether YOU are better today than you were yesterday. Track your own progress 
+            and celebrate your own milestones.
+          </p>
+
+          <h4>4. The Power of "Yet"</h4>
+          <p>
+            Instead of saying "I can't solve dynamic programming problems," say "I can't solve DP 
+            problems <em>yet</em>." This small word change shifts your brain from a fixed mindset 
+            to a growth mindset. Everything is learnable with time and effort.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h3>Words to Remember</h3>
+
+          <div class="key-point">
+            <strong>🎯 From Harshett:</strong> "The difference between someone who gets placed and someone 
+            who doesn't is not talent — it's consistency. Show up every day, put in the work, and 
+            trust the process. Your time will come."
+          </div>
+
+          <div class="key-point">
+            <strong>🎯 The 4-Hour Rule:</strong> "Dedicate 4 hours daily to focused preparation. 
+            Not scrolling through tutorials. Not watching others code. Actually solving problems, 
+            building projects, and practicing interviews. 4 real hours beats 10 distracted hours."
+          </div>
+
+          <div class="key-point">
+            <strong>🎯 On Using AI:</strong> "We should utilize AI, not be afraid of it. Use it as a 
+            tool to learn faster, but don't let it become a substitute for your own thinking. 
+            The interview room won't have ChatGPT — your brain is the only tool allowed."
+          </div>
+
+          <div class="tip-box">
+            <strong>🌟 Final Thought:</strong> You are reading this page, which means you care about 
+            your career. That's already more than most people do. Now convert that care into action. 
+            Close this tab, open your code editor, and start solving a problem. Right now. 
+            Your future self will thank you.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           PAGE NAVIGATION — Previous Only (Last Page)
+           ============================================================ -->
+      <div class="page-nav">
+        <a href="dsa.html" class="prev">
+          <span class="nav-direction">← Previous</span>
+          <span class="nav-title">Data Structures &amp; Algorithms</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">☕ <span class="gradient-text">JavaRevise</span> — TAP Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings &amp; Collections</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+      <p>&copy; 2025 JavaRevise — Built for revision purposes. TAP Academy Notes.</p>
+    </div>
+  </footer>
+
+  <script src="typewriter.js"></script>
+</body>
+</html>

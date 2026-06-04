@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Java Fundamentals revision notes — variables, data types, operators, loops, arrays, methods, and more. Master the core building blocks of Java.">
+  <title>Java Fundamentals | JavaRevise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">☕</div>
+        <span class="gradient-text">JavaRevise</span>
+      </a>
+      <input type="checkbox" id="nav-check">
+      <label for="nav-check" class="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html" class="active">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span class="current">Java Basics</span>
+      </nav>
+
+      <!-- PAGE HERO -->
+      <section class="page-hero animate-in">
+        <div class="page-icon">☕</div>
+        <h1 class="gradient-text">Java Fundamentals</h1>
+        <p class="page-description">Master the core building blocks of Java — variables, data types, operators, control flow, arrays, and methods. These fundamentals form the foundation upon which every Java application is built.</p>
+      </section>
+
+      <!-- QUICK NAV -->
+      <nav class="quick-nav animate-in animate-in-delay-1">
+        <span class="quick-nav-title">On this page</span>
+        <a href="#first-program">Your First Java Program</a>
+        <a href="#variables">Variables &amp; Data Types</a>
+        <a href="#operators">Operators</a>
+        <a href="#io">Input &amp; Output</a>
+        <a href="#conditionals">Conditional Statements</a>
+        <a href="#loops">Loops</a>
+        <a href="#arrays">Arrays</a>
+        <a href="#methods">Methods</a>
+      </nav>
+
+      <!-- ============================== -->
+      <!-- SECTION 1: YOUR FIRST PROGRAM  -->
+      <!-- ============================== -->
+      <section class="section animate-in animate-in-delay-2" id="first-program">
+        <div class="section-header">
+          <h2>📝 Your First Java Program</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Hello World</h3>
+          <p>Every Java journey begins with the classic Hello World program. Java is a <strong>compiled</strong> language — you write <code>.java</code> source files, compile them into <code>.class</code> bytecode with <code>javac</code>, then run them on the JVM with <code>java</code>.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// HelloWorld.java — your first Java program</span>
+<span class="kw">public class</span> <span class="type">HelloWorld</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, World!"</span>);
+    }
+}</pre>
+          </div>
+
+          <h3>Anatomy of the <code>main</code> Method</h3>
+          <p>The <code>main</code> method is the entry point of any Java application. Let's break down each keyword:</p>
+          <ul>
+            <li><code><span class="kw">public</span></code> — Accessible from anywhere; the JVM must be able to call it.</li>
+            <li><code><span class="kw">static</span></code> — Belongs to the class, not an instance; no object creation needed to run.</li>
+            <li><code><span class="kw">void</span></code> — Returns nothing.</li>
+            <li><code><span class="type">String</span>[] args</code> — An array of command-line arguments.</li>
+          </ul>
+
+          <h3>Compilation &amp; Execution Steps</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Terminal</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm"># Step 1: Compile the source file</span>
+$ javac HelloWorld.java
+
+<span class="cm"># Step 2: Run the compiled bytecode</span>
+$ java HelloWorld
+Hello, World!</pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p>The filename <strong>must match</strong> the public class name exactly (including case). <code>HelloWorld.java</code> must contain <code>public class HelloWorld</code>. Java is case-sensitive!</p>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tip</h4>
+            <p>Since Java 11, you can run single-file programs directly: <code>java HelloWorld.java</code> — no separate <code>javac</code> step needed. Great for quick testing!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 2: VARIABLES & TYPES   -->
+      <!-- ============================== -->
+      <section class="section animate-in animate-in-delay-3" id="variables">
+        <div class="section-header">
+          <h2>📦 Variables &amp; Data Types</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>What is a Variable?</h3>
+          <p>A variable is a named container that holds a value in memory. In Java, every variable must be declared with a specific <strong>data type</strong> before use.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Variable declaration and initialization</span>
+<span class="kw">int</span> age = <span class="num">25</span>;
+<span class="kw">double</span> salary = <span class="num">75000.50</span>;
+<span class="kw">char</span> grade = <span class="str">'A'</span>;
+<span class="kw">boolean</span> isActive = <span class="kw">true</span>;
+<span class="type">String</span> name = <span class="str">"Java"</span>;</pre>
+          </div>
+
+          <h3>Primitive Data Types</h3>
+          <p>Java has <strong>8 primitive data types</strong>. They store simple values directly in memory (not references).</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Size</th>
+                  <th>Range</th>
+                  <th>Default</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>byte</code></td>
+                  <td>1 byte</td>
+                  <td>-128 to 127</td>
+                  <td>0</td>
+                  <td><code>byte b = 100;</code></td>
+                </tr>
+                <tr>
+                  <td><code>short</code></td>
+                  <td>2 bytes</td>
+                  <td>-32,768 to 32,767</td>
+                  <td>0</td>
+                  <td><code>short s = 30000;</code></td>
+                </tr>
+                <tr>
+                  <td><code>int</code></td>
+                  <td>4 bytes</td>
+                  <td>-2³¹ to 2³¹ − 1</td>
+                  <td>0</td>
+                  <td><code>int i = 100000;</code></td>
+                </tr>
+                <tr>
+                  <td><code>long</code></td>
+                  <td>8 bytes</td>
+                  <td>-2⁶³ to 2⁶³ − 1</td>
+                  <td>0L</td>
+                  <td><code>long l = 99999L;</code></td>
+                </tr>
+                <tr>
+                  <td><code>float</code></td>
+                  <td>4 bytes</td>
+                  <td>~±3.4 × 10³⁸</td>
+                  <td>0.0f</td>
+                  <td><code>float f = 3.14f;</code></td>
+                </tr>
+                <tr>
+                  <td><code>double</code></td>
+                  <td>8 bytes</td>
+                  <td>~±1.7 × 10³⁰⁸</td>
+                  <td>0.0</td>
+                  <td><code>double d = 3.14159;</code></td>
+                </tr>
+                <tr>
+                  <td><code>char</code></td>
+                  <td>2 bytes</td>
+                  <td>0 to 65,535 (Unicode)</td>
+                  <td>'\u0000'</td>
+                  <td><code>char c = 'A';</code></td>
+                </tr>
+                <tr>
+                  <td><code>boolean</code></td>
+                  <td>~1 bit</td>
+                  <td>true / false</td>
+                  <td>false</td>
+                  <td><code>boolean b = true;</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Type Casting</h3>
+          <p>Type casting converts a value from one data type to another. There are two kinds:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Widening (Implicit) — smaller to larger type, automatic</span>
+<span class="kw">int</span> num = <span class="num">100</span>;
+<span class="kw">double</span> d = num;  <span class="cm">// int → double, no data loss</span>
+
+<span class="cm">// Narrowing (Explicit) — larger to smaller type, manual cast</span>
+<span class="kw">double</span> pi = <span class="num">3.14159</span>;
+<span class="kw">int</span> truncated = (<span class="kw">int</span>) pi;  <span class="cm">// 3 — decimal part is lost!</span>
+
+<span class="cm">// Widening order:</span>
+<span class="cm">// byte → short → int → long → float → double</span></pre>
+          </div>
+
+          <h3>The <code>var</code> Keyword (Java 10+)</h3>
+          <p>The <code>var</code> keyword enables local variable type inference — the compiler deduces the type from the assigned value.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">var</span> message = <span class="str">"Hello"</span>;      <span class="cm">// inferred as String</span>
+<span class="kw">var</span> count = <span class="num">42</span>;              <span class="cm">// inferred as int</span>
+<span class="kw">var</span> prices = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;<span class="type">Double</span>&gt;();  <span class="cm">// inferred as ArrayList&lt;Double&gt;</span>
+
+<span class="cm">// ❌ Cannot use var without initialization:</span>
+<span class="cm">// var x;  — compile error!</span></pre>
+          </div>
+
+          <div class="warning-box">
+            <h4>⚠️ Warning</h4>
+            <p><strong>Narrowing can cause data loss!</strong> Casting <code>double</code> to <code>int</code> truncates the decimal part. Casting a large <code>int</code> to <code>byte</code> causes overflow and wraps around. Always be intentional with explicit casts.</p>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p><code>var</code> can only be used for <strong>local variables</strong> — not for fields, method parameters, or return types. The variable must be initialized on the same line.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 3: OPERATORS           -->
+      <!-- ============================== -->
+      <section class="section animate-in animate-in-delay-4" id="operators">
+        <div class="section-header">
+          <h2>⚙️ Operators</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Complete Operators Reference</h3>
+          <p>Operators are special symbols that perform operations on operands. Java supports a rich set of operators grouped by category.</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Operators</th>
+                  <th>Example</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Arithmetic</strong></td>
+                  <td><code>+ - * / %</code></td>
+                  <td><code>10 % 3 → 1</code></td>
+                  <td>Basic math operations; <code>%</code> returns remainder</td>
+                </tr>
+                <tr>
+                  <td><strong>Relational</strong></td>
+                  <td><code>== != &lt; &gt; &lt;= &gt;=</code></td>
+                  <td><code>5 &gt; 3 → true</code></td>
+                  <td>Compare values, return boolean</td>
+                </tr>
+                <tr>
+                  <td><strong>Logical</strong></td>
+                  <td><code>&amp;&amp; || !</code></td>
+                  <td><code>true &amp;&amp; false → false</code></td>
+                  <td>Combine boolean expressions</td>
+                </tr>
+                <tr>
+                  <td><strong>Bitwise</strong></td>
+                  <td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td>
+                  <td><code>5 &amp; 3 → 1</code></td>
+                  <td>Operate on individual bits</td>
+                </tr>
+                <tr>
+                  <td><strong>Assignment</strong></td>
+                  <td><code>= += -= *= /= %=</code></td>
+                  <td><code>x += 5</code></td>
+                  <td>Assign and update values</td>
+                </tr>
+                <tr>
+                  <td><strong>Ternary</strong></td>
+                  <td><code>? :</code></td>
+                  <td><code>a &gt; b ? a : b</code></td>
+                  <td>Inline conditional (shorthand if-else)</td>
+                </tr>
+                <tr>
+                  <td><strong>Unary</strong></td>
+                  <td><code>++ -- + - !</code></td>
+                  <td><code>i++</code></td>
+                  <td>Operate on a single operand</td>
+                </tr>
+                <tr>
+                  <td><strong>Instanceof</strong></td>
+                  <td><code>instanceof</code></td>
+                  <td><code>obj instanceof String</code></td>
+                  <td>Type checking at runtime</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Arithmetic &amp; Assignment Operators</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span> a = <span class="num">10</span>, b = <span class="num">3</span>;
+
+<span class="type">System</span>.out.<span class="fn">println</span>(a + b);   <span class="cm">// 13  — Addition</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(a - b);   <span class="cm">// 7   — Subtraction</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(a * b);   <span class="cm">// 30  — Multiplication</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(a / b);   <span class="cm">// 3   — Integer division (truncated!)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(a % b);   <span class="cm">// 1   — Modulus (remainder)</span>
+
+<span class="cm">// Compound assignment</span>
+a += <span class="num">5</span>;  <span class="cm">// a = a + 5 → 15</span>
+a -= <span class="num">3</span>;  <span class="cm">// a = a - 3 → 12</span>
+a *= <span class="num">2</span>;  <span class="cm">// a = a * 2 → 24</span></pre>
+          </div>
+
+          <h3>Increment &amp; Decrement: Pre vs Post</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span> x = <span class="num">5</span>;
+
+<span class="cm">// Post-increment: use current value FIRST, then increment</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(x++);  <span class="cm">// prints 5, then x becomes 6</span>
+
+<span class="cm">// Pre-increment: increment FIRST, then use new value</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(++x);  <span class="cm">// x becomes 7, prints 7</span>
+
+<span class="cm">// Same logic applies to -- (decrement)</span></pre>
+          </div>
+
+          <h3>Logical &amp; Ternary Operators</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">boolean</span> a = <span class="kw">true</span>, b = <span class="kw">false</span>;
+
+<span class="type">System</span>.out.<span class="fn">println</span>(a &amp;&amp; b);  <span class="cm">// false — AND: both must be true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(a || b);  <span class="cm">// true  — OR: at least one true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(!a);      <span class="cm">// false — NOT: inverts the value</span>
+
+<span class="cm">// Ternary operator — concise if-else</span>
+<span class="kw">int</span> age = <span class="num">20</span>;
+<span class="type">String</span> status = (age >= <span class="num">18</span>) ? <span class="str">"Adult"</span> : <span class="str">"Minor"</span>;
+<span class="type">System</span>.out.<span class="fn">println</span>(status);  <span class="cm">// "Adult"</span></pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p><strong>Short-circuit evaluation:</strong> <code>&amp;&amp;</code> stops if the left side is <code>false</code>; <code>||</code> stops if the left side is <code>true</code>. The right expression is <em>never evaluated</em>. This is important when the right side has side effects or could throw exceptions.</p>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tip</h4>
+            <p>Integer division in Java truncates the decimal: <code>10 / 3 = 3</code>, not <code>3.33</code>. To get a decimal result, cast one operand to <code>double</code>: <code>(double) 10 / 3 → 3.333...</code></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 4: INPUT & OUTPUT      -->
+      <!-- ============================== -->
+      <section class="section animate-in animate-in-delay-5" id="io">
+        <div class="section-header">
+          <h2>🖥️ Input &amp; Output</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Output: <code>println</code> vs <code>print</code> vs <code>printf</code></h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// println — prints and adds a newline at the end</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello"</span>);
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"World"</span>);
+<span class="cm">// Output:
+// Hello
+// World</span>
+
+<span class="cm">// print — prints WITHOUT a newline</span>
+<span class="type">System</span>.out.<span class="fn">print</span>(<span class="str">"Hello "</span>);
+<span class="type">System</span>.out.<span class="fn">print</span>(<span class="str">"World"</span>);
+<span class="cm">// Output: Hello World</span>
+
+<span class="cm">// printf — formatted output (like C's printf)</span>
+<span class="type">String</span> name = <span class="str">"Alice"</span>;
+<span class="kw">int</span> age = <span class="num">25</span>;
+<span class="kw">double</span> gpa = <span class="num">3.856</span>;
+<span class="type">System</span>.out.<span class="fn">printf</span>(<span class="str">"Name: %s, Age: %d, GPA: %.2f%n"</span>, name, age, gpa);
+<span class="cm">// Output: Name: Alice, Age: 25, GPA: 3.86</span></pre>
+          </div>
+
+          <h3>Input with Scanner</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">import</span> java.util.<span class="type">Scanner</span>;
+
+<span class="kw">public class</span> <span class="type">UserInput</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">Scanner</span> sc = <span class="kw">new</span> <span class="type">Scanner</span>(<span class="type">System</span>.in);
+
+        <span class="type">System</span>.out.<span class="fn">print</span>(<span class="str">"Enter your name: "</span>);
+        <span class="type">String</span> name = sc.<span class="fn">nextLine</span>();     <span class="cm">// reads entire line</span>
+
+        <span class="type">System</span>.out.<span class="fn">print</span>(<span class="str">"Enter your age: "</span>);
+        <span class="kw">int</span> age = sc.<span class="fn">nextInt</span>();          <span class="cm">// reads an integer</span>
+
+        <span class="type">System</span>.out.<span class="fn">print</span>(<span class="str">"Enter your GPA: "</span>);
+        <span class="kw">double</span> gpa = sc.<span class="fn">nextDouble</span>();   <span class="cm">// reads a double</span>
+
+        <span class="type">System</span>.out.<span class="fn">printf</span>(<span class="str">"Hi %s! Age: %d, GPA: %.1f%n"</span>, name, age, gpa);
+        sc.<span class="fn">close</span>();  <span class="cm">// always close the scanner</span>
+    }
+}</pre>
+          </div>
+
+          <div class="warning-box">
+            <h4>⚠️ Warning — The <code>nextLine()</code> Trap</h4>
+            <p>After calling <code>nextInt()</code> or <code>nextDouble()</code>, a leftover newline character (<code>\n</code>) remains in the buffer. A subsequent <code>nextLine()</code> reads this empty newline instead of actual input. <strong>Fix:</strong> Add an extra <code>sc.nextLine();</code> right after <code>nextInt()</code> to consume the trailing newline.</p>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tip — printf Format Specifiers</h4>
+            <p><code>%s</code> = String, <code>%d</code> = integer, <code>%f</code> = floating-point, <code>%.2f</code> = 2 decimal places, <code>%n</code> = platform-independent newline. Use <code>%10d</code> for right-aligned padding of 10 characters.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 5: CONDITIONALS        -->
+      <!-- ============================== -->
+      <section class="section animate-in animate-in-delay-6" id="conditionals">
+        <div class="section-header">
+          <h2>🔀 Conditional Statements</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>if, if-else, else-if Ladder</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span> marks = <span class="num">78</span>;
+
+<span class="cm">// Simple if</span>
+<span class="kw">if</span> (marks >= <span class="num">90</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: A+"</span>);
+}
+
+<span class="cm">// if-else</span>
+<span class="kw">if</span> (marks >= <span class="num">50</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Passed"</span>);
+} <span class="kw">else</span> {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Failed"</span>);
+}
+
+<span class="cm">// else-if ladder</span>
+<span class="kw">if</span> (marks >= <span class="num">90</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: A+"</span>);
+} <span class="kw">else if</span> (marks >= <span class="num">80</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: A"</span>);
+} <span class="kw">else if</span> (marks >= <span class="num">70</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: B"</span>);
+} <span class="kw">else if</span> (marks >= <span class="num">60</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: C"</span>);
+} <span class="kw">else</span> {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: F"</span>);
+}
+<span class="cm">// Output: Grade: B</span></pre>
+          </div>
+
+          <h3>Nested if</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span> age = <span class="num">20</span>;
+<span class="kw">boolean</span> hasLicense = <span class="kw">true</span>;
+
+<span class="kw">if</span> (age >= <span class="num">18</span>) {
+    <span class="kw">if</span> (hasLicense) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"You can drive!"</span>);
+    } <span class="kw">else</span> {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Get a license first."</span>);
+    }
+} <span class="kw">else</span> {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Too young to drive."</span>);
+}</pre>
+          </div>
+
+          <h3>Traditional switch-case</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span> day = <span class="num">3</span>;
+<span class="type">String</span> dayName;
+
+<span class="kw">switch</span> (day) {
+    <span class="kw">case</span> <span class="num">1</span>:  dayName = <span class="str">"Monday"</span>;    <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">2</span>:  dayName = <span class="str">"Tuesday"</span>;   <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">3</span>:  dayName = <span class="str">"Wednesday"</span>; <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">4</span>:  dayName = <span class="str">"Thursday"</span>;  <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">5</span>:  dayName = <span class="str">"Friday"</span>;    <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">6</span>:  dayName = <span class="str">"Saturday"</span>;  <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">7</span>:  dayName = <span class="str">"Sunday"</span>;    <span class="kw">break</span>;
+    <span class="kw">default</span>: dayName = <span class="str">"Invalid"</span>;   <span class="kw">break</span>;
+}
+<span class="type">System</span>.out.<span class="fn">println</span>(dayName);  <span class="cm">// Wednesday</span></pre>
+          </div>
+
+          <h3>Enhanced Switch Expression (Java 14+)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span> day = <span class="num">3</span>;
+
+<span class="type">String</span> dayName = <span class="kw">switch</span> (day) {
+    <span class="kw">case</span> <span class="num">1</span>  <span class="op">-></span> <span class="str">"Monday"</span>;
+    <span class="kw">case</span> <span class="num">2</span>  <span class="op">-></span> <span class="str">"Tuesday"</span>;
+    <span class="kw">case</span> <span class="num">3</span>  <span class="op">-></span> <span class="str">"Wednesday"</span>;
+    <span class="kw">case</span> <span class="num">4</span>  <span class="op">-></span> <span class="str">"Thursday"</span>;
+    <span class="kw">case</span> <span class="num">5</span>  <span class="op">-></span> <span class="str">"Friday"</span>;
+    <span class="kw">case</span> <span class="num">6</span>, <span class="num">7</span> <span class="op">-></span> <span class="str">"Weekend"</span>;    <span class="cm">// multiple labels!</span>
+    <span class="kw">default</span> <span class="op">-></span> <span class="str">"Invalid"</span>;
+};
+
+<span class="type">System</span>.out.<span class="fn">println</span>(dayName);  <span class="cm">// Wednesday</span></pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p>The enhanced switch (<code>-></code>) does <strong>not</strong> fall through — no <code>break</code> needed! It can also be used as an <strong>expression</strong> that returns a value. Use <code>yield</code> for multi-statement blocks inside enhanced switch cases.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 6: LOOPS               -->
+      <!-- ============================== -->
+      <section class="section" id="loops">
+        <div class="section-header">
+          <h2>🔁 Loops</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>for Loop</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Syntax: for (initialization; condition; update)</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+    <span class="type">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
+}
+<span class="cm">// Output: 1 2 3 4 5</span></pre>
+          </div>
+
+          <h3>while Loop</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Checks condition BEFORE each iteration</span>
+<span class="kw">int</span> count = <span class="num">1</span>;
+<span class="kw">while</span> (count &lt;= <span class="num">5</span>) {
+    <span class="type">System</span>.out.<span class="fn">print</span>(count + <span class="str">" "</span>);
+    count++;
+}
+<span class="cm">// Output: 1 2 3 4 5</span></pre>
+          </div>
+
+          <h3>do-while Loop</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Executes body AT LEAST ONCE, then checks condition</span>
+<span class="kw">int</span> num = <span class="num">10</span>;
+<span class="kw">do</span> {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Value: "</span> + num);
+    num++;
+} <span class="kw">while</span> (num &lt; <span class="num">5</span>);
+<span class="cm">// Output: Value: 10  (runs once even though 10 &lt; 5 is false)</span></pre>
+          </div>
+
+          <h3>Enhanced for-each Loop</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span>[] numbers = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>};
+
+<span class="kw">for</span> (<span class="kw">int</span> n : numbers) {
+    <span class="type">System</span>.out.<span class="fn">print</span>(n + <span class="str">" "</span>);
+}
+<span class="cm">// Output: 10 20 30 40 50</span></pre>
+          </div>
+
+          <h3>break &amp; continue</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// break — exits the loop entirely</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">10</span>; i++) {
+    <span class="kw">if</span> (i == <span class="num">5</span>) <span class="kw">break</span>;
+    <span class="type">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
+}
+<span class="cm">// Output: 1 2 3 4</span>
+
+<span class="cm">// continue — skips current iteration, goes to next</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+    <span class="kw">if</span> (i == <span class="num">3</span>) <span class="kw">continue</span>;
+    <span class="type">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
+}
+<span class="cm">// Output: 1 2 4 5</span></pre>
+          </div>
+
+          <h3>Nested Loops — Star Pattern Example</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Right-angled triangle pattern</span>
+<span class="cm">//  *</span>
+<span class="cm">//  * *</span>
+<span class="cm">//  * * *</span>
+<span class="cm">//  * * * *</span>
+<span class="cm">//  * * * * *</span>
+
+<span class="kw">int</span> rows = <span class="num">5</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= rows; i++) {        <span class="cm">// outer: controls rows</span>
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">1</span>; j &lt;= i; j++) {        <span class="cm">// inner: controls columns</span>
+        <span class="type">System</span>.out.<span class="fn">print</span>(<span class="str">"* "</span>);
+    }
+    <span class="type">System</span>.out.<span class="fn">println</span>();  <span class="cm">// move to next line</span>
+}</pre>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tip — Choosing the Right Loop</h4>
+            <ul>
+              <li><strong>for</strong> — when you know the exact number of iterations.</li>
+              <li><strong>while</strong> — when the number of iterations is unknown, depends on a condition.</li>
+              <li><strong>do-while</strong> — when the body must execute at least once (e.g., menu-driven programs).</li>
+              <li><strong>for-each</strong> — when iterating over arrays or collections (no index needed).</li>
+            </ul>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p><code>break</code> exits the <strong>innermost</strong> loop only. To break out of nested loops, use a <strong>labeled break</strong>: <code>outer: for(...) { for(...) { break outer; } }</code></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 7: ARRAYS              -->
+      <!-- ============================== -->
+      <section class="section" id="arrays">
+        <div class="section-header">
+          <h2>📊 Arrays</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>1D Array — Declaration &amp; Initialization</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Method 1: Declare then allocate</span>
+<span class="kw">int</span>[] arr = <span class="kw">new</span> <span class="kw">int</span>[<span class="num">5</span>];  <span class="cm">// [0, 0, 0, 0, 0] — default values</span>
+arr[<span class="num">0</span>] = <span class="num">10</span>;
+arr[<span class="num">1</span>] = <span class="num">20</span>;
+
+<span class="cm">// Method 2: Declare and initialize</span>
+<span class="kw">int</span>[] nums = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>};
+
+<span class="cm">// Method 3: Using new with values</span>
+<span class="kw">int</span>[] scores = <span class="kw">new</span> <span class="kw">int</span>[]{<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">95</span>};
+
+<span class="cm">// Access elements (0-indexed)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(nums[<span class="num">0</span>]);       <span class="cm">// 10</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(nums.length);  <span class="cm">// 5 — length is a property, not a method!</span></pre>
+          </div>
+
+          <h3>Traversing an Array</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span>[] nums = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>};
+
+<span class="cm">// Using for loop</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; nums.length; i++) {
+    <span class="type">System</span>.out.<span class="fn">print</span>(nums[i] + <span class="str">" "</span>);
+}
+
+<span class="cm">// Using enhanced for-each</span>
+<span class="kw">for</span> (<span class="kw">int</span> n : nums) {
+    <span class="type">System</span>.out.<span class="fn">print</span>(n + <span class="str">" "</span>);
+}
+
+<span class="cm">// Using Arrays.toString()</span>
+<span class="kw">import</span> java.util.<span class="type">Arrays</span>;
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="type">Arrays</span>.<span class="fn">toString</span>(nums));
+<span class="cm">// [10, 20, 30, 40, 50]</span></pre>
+          </div>
+
+          <h3>2D Arrays</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// 2D Array — a matrix (array of arrays)</span>
+<span class="kw">int</span>[][] matrix = {
+    {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>},
+    {<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>},
+    {<span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>}
+};
+
+<span class="cm">// Access element at row 1, col 2</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(matrix[<span class="num">1</span>][<span class="num">2</span>]);  <span class="cm">// 6</span>
+
+<span class="cm">// Traverse a 2D array</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; matrix.length; i++) {
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; matrix[i].length; j++) {
+        <span class="type">System</span>.out.<span class="fn">print</span>(matrix[i][j] + <span class="str">" "</span>);
+    }
+    <span class="type">System</span>.out.<span class="fn">println</span>();
+}</pre>
+          </div>
+
+          <h3>Common Array Operations</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">int</span>[] arr = {<span class="num">34</span>, <span class="num">12</span>, <span class="num">56</span>, <span class="num">7</span>, <span class="num">89</span>, <span class="num">23</span>};
+
+<span class="cm">// 1. Find Maximum</span>
+<span class="kw">int</span> max = arr[<span class="num">0</span>];
+<span class="kw">for</span> (<span class="kw">int</span> n : arr) {
+    <span class="kw">if</span> (n &gt; max) max = n;
+}
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Max: "</span> + max);  <span class="cm">// 89</span>
+
+<span class="cm">// 2. Reverse an Array (in-place)</span>
+<span class="kw">int</span> left = <span class="num">0</span>, right = arr.length - <span class="num">1</span>;
+<span class="kw">while</span> (left &lt; right) {
+    <span class="kw">int</span> temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+    left++;
+    right--;
+}
+
+<span class="cm">// 3. Sort an Array</span>
+<span class="type">Arrays</span>.<span class="fn">sort</span>(arr);
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="type">Arrays</span>.<span class="fn">toString</span>(arr));
+<span class="cm">// [7, 12, 23, 34, 56, 89]</span></pre>
+          </div>
+
+          <div class="warning-box">
+            <h4>⚠️ Warning</h4>
+            <p>Accessing an index out of bounds throws <code>ArrayIndexOutOfBoundsException</code>. Always ensure <code>0 &lt;= index &lt; array.length</code>. Remember, valid indices for an array of length 5 are 0 through 4.</p>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p>Arrays in Java have a <strong>fixed size</strong> once created — you cannot add or remove elements. For dynamic sizing, use <code>ArrayList</code>. Also, <code>.length</code> is a <strong>field</strong> (no parentheses), unlike <code>String.length()</code> which is a method.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 8: METHODS             -->
+      <!-- ============================== -->
+      <section class="section" id="methods">
+        <div class="section-header">
+          <h2>🧩 Methods</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Method Declaration</h3>
+          <p>A method is a reusable block of code that performs a specific task. Methods promote code reusability and make programs easier to read and maintain.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="cm">// Method syntax:</span>
+<span class="cm">// accessModifier returnType methodName(parameters) { body }</span>
+
+<span class="kw">public class</span> <span class="type">Calculator</span> {
+
+    <span class="cm">// Method with parameters and return value</span>
+    <span class="kw">public static int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        <span class="kw">return</span> a + b;
+    }
+
+    <span class="cm">// Method with no return value (void)</span>
+    <span class="kw">public static void</span> <span class="fn">greet</span>(<span class="type">String</span> name) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, "</span> + name + <span class="str">"!"</span>);
+    }
+
+    <span class="cm">// Method with no parameters</span>
+    <span class="kw">public static double</span> <span class="fn">getPi</span>() {
+        <span class="kw">return</span> <span class="num">3.14159</span>;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">int</span> sum = <span class="fn">add</span>(<span class="num">10</span>, <span class="num">20</span>);
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Sum: "</span> + sum);  <span class="cm">// Sum: 30</span>
+
+        <span class="fn">greet</span>(<span class="str">"Alice"</span>);  <span class="cm">// Hello, Alice!</span>
+
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Pi: "</span> + <span class="fn">getPi</span>());  <span class="cm">// Pi: 3.14159</span>
+    }
+}</pre>
+          </div>
+
+          <h3>Method Overloading</h3>
+          <p>Method overloading allows multiple methods with the <strong>same name</strong> but <strong>different parameter lists</strong> (different number of parameters, different types, or different order). The return type alone is <em>not</em> enough to distinguish overloaded methods.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">MathUtils</span> {
+
+    <span class="cm">// Overloaded methods — same name, different parameters</span>
+    <span class="kw">static int</span> <span class="fn">multiply</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        <span class="kw">return</span> a * b;
+    }
+
+    <span class="kw">static double</span> <span class="fn">multiply</span>(<span class="kw">double</span> a, <span class="kw">double</span> b) {
+        <span class="kw">return</span> a * b;
+    }
+
+    <span class="kw">static int</span> <span class="fn">multiply</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c) {
+        <span class="kw">return</span> a * b * c;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">multiply</span>(<span class="num">3</span>, <span class="num">4</span>));          <span class="cm">// 12      (int version)</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">multiply</span>(<span class="num">2.5</span>, <span class="num">4.0</span>));      <span class="cm">// 10.0    (double version)</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">multiply</span>(<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>));       <span class="cm">// 24      (three-param version)</span>
+    }
+}</pre>
+          </div>
+
+          <h3>Static vs Instance Methods</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+            <pre>
+<span class="kw">public class</span> <span class="type">Counter</span> {
+    <span class="kw">int</span> count = <span class="num">0</span>;  <span class="cm">// instance variable</span>
+
+    <span class="cm">// Instance method — needs an object to call</span>
+    <span class="kw">void</span> <span class="fn">increment</span>() {
+        count++;
+    }
+
+    <span class="cm">// Static method — called on the class directly</span>
+    <span class="kw">static void</span> <span class="fn">showInfo</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"I am a Counter class"</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// Static method — called without an object</span>
+        <span class="type">Counter</span>.<span class="fn">showInfo</span>();
+
+        <span class="cm">// Instance method — requires an object</span>
+        <span class="type">Counter</span> c = <span class="kw">new</span> <span class="type">Counter</span>();
+        c.<span class="fn">increment</span>();
+        c.<span class="fn">increment</span>();
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Count: "</span> + c.count);  <span class="cm">// Count: 2</span>
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <h4>🔑 Key Point</h4>
+            <p><strong>Static methods</strong> belong to the class and cannot access instance variables directly. <strong>Instance methods</strong> belong to an object and can access both instance and static members. A static method cannot use <code>this</code>.</p>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tip — Method Overloading Rules</h4>
+            <ul>
+              <li>Methods must differ in <strong>parameter list</strong> (number, type, or order).</li>
+              <li>Different <strong>return types alone</strong> do NOT make valid overloading — it causes a compile error.</li>
+              <li>Overloading is resolved at <strong>compile time</strong> (compile-time polymorphism).</li>
+            </ul>
+          </div>
+
+          <div class="tip-box">
+            <h4>💡 Tip — Pass-by-Value in Java</h4>
+            <p>Java is <strong>always pass-by-value</strong>. For primitives, a copy of the value is passed. For objects, a copy of the <em>reference</em> is passed — the method can modify the object's state but cannot reassign the original reference.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- REVISION CHECKLIST             -->
+      <!-- ============================== -->
+      <section class="section">
+        <div class="section-header">
+          <h2>✅ Revision Checklist</h2>
+        </div>
+
+        <div class="content-card">
+          <ul class="checklist">
+            <li>Can you write and compile a Hello World program from scratch?</li>
+            <li>Can you list all 8 primitive data types with their sizes?</li>
+            <li>Do you understand the difference between widening and narrowing casting?</li>
+            <li>Can you explain short-circuit evaluation in logical operators?</li>
+            <li>Do you know the difference between <code>println</code>, <code>print</code>, and <code>printf</code>?</li>
+            <li>Can you handle the <code>nextLine()</code> trap after <code>nextInt()</code>?</li>
+            <li>Can you write an enhanced switch expression?</li>
+            <li>Can you explain when to use for vs while vs do-while?</li>
+            <li>Can you reverse an array in-place using two pointers?</li>
+            <li>Can you explain method overloading with an example?</li>
+            <li>Do you know the difference between static and instance methods?</li>
+            <li>Can you explain Java's pass-by-value mechanism?</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PAGE NAV -->
+      <div class="page-nav">
+        <a href="index.html" class="prev">
+          <span class="nav-direction">← Previous</span>
+          <span class="nav-title">Home</span>
+        </a>
+        <a href="oops.html" class="next">
+          <span class="nav-direction">Next →</span>
+          <span class="nav-title">OOP Concepts</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">☕ <span class="gradient-text">JavaRevise</span> — TAP Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings &amp; Collections</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+      <p>&copy; 2025 JavaRevise — Built for revision purposes. TAP Academy Notes.</p>
+    </div>
+  </footer>
+
+  <script src="typewriter.js"></script>
+</body>
+</html>

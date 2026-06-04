@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Java Exception Handling & File I/O revision — try-catch-finally, checked vs unchecked exceptions, custom exceptions, throw vs throws, File I/O with BufferedReader and BufferedWriter.">
+  <title>Exception Handling & File I/O | JavaRevise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">☕</div>
+        <span class="gradient-text">JavaRevise</span>
+      </a>
+      <input type="checkbox" id="nav-check">
+      <label for="nav-check" class="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings</a></li>
+        <li><a href="exception-handling.html" class="active">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span class="current">Exception Handling &amp; File I/O</span>
+      </nav>
+
+      <!-- PAGE HERO -->
+      <section class="page-hero animate-in">
+        <div class="page-icon">🛡️</div>
+        <h1 class="gradient-text">Exception Handling &amp; File I/O</h1>
+        <p class="page-description">Write robust, fault-tolerant Java code. Learn how to gracefully handle errors, create custom exceptions, and perform file operations — the pillars of production-ready software.</p>
+      </section>
+
+      <!-- QUICK NAV -->
+      <div class="quick-nav animate-in animate-in-delay-1">
+        <span class="quick-nav-title">On this page</span>
+        <a href="#what-are-exceptions">What are Exceptions?</a>
+        <a href="#exception-hierarchy">Exception Hierarchy</a>
+        <a href="#try-catch-finally">try-catch-finally</a>
+        <a href="#throw-vs-throws">throw vs throws</a>
+        <a href="#checked-vs-unchecked">Checked vs Unchecked</a>
+        <a href="#custom-exceptions">Custom Exceptions</a>
+        <a href="#common-exceptions">Common Exceptions</a>
+        <a href="#file-io-basics">File I/O Basics</a>
+        <a href="#try-with-resources">Try-with-Resources</a>
+      </div>
+
+      <!-- ============================================================
+           SECTION 1 — What are Exceptions?
+           ============================================================ -->
+      <section class="section animate-in animate-in-delay-2" id="what-are-exceptions">
+        <div class="section-header">
+          <h2>1. What are Exceptions?</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Error vs Exception</h3>
+          <p>An <strong>exception</strong> is an abnormal event that occurs during the execution of a program and disrupts its normal flow. Java provides a powerful mechanism to handle these runtime anomalies so the program can recover gracefully.</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Error</th>
+                  <th>Exception</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nature</td>
+                  <td>Serious system-level problems</td>
+                  <td>Conditions the program can handle</td>
+                </tr>
+                <tr>
+                  <td>Recovery</td>
+                  <td>Generally <strong>cannot</strong> recover</td>
+                  <td><strong>Can</strong> be caught and recovered from</td>
+                </tr>
+                <tr>
+                  <td>Examples</td>
+                  <td><code>OutOfMemoryError</code>, <code>StackOverflowError</code></td>
+                  <td><code>IOException</code>, <code>NullPointerException</code></td>
+                </tr>
+                <tr>
+                  <td>Caused by</td>
+                  <td>JVM / environment</td>
+                  <td>Application logic / user input</td>
+                </tr>
+                <tr>
+                  <td>Should you catch?</td>
+                  <td>Almost never</td>
+                  <td>Yes — handle gracefully</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Why Exception Handling Matters</h3>
+          <ul>
+            <li><strong>Prevents abrupt termination</strong> — users get meaningful messages instead of stack traces.</li>
+            <li><strong>Separates error handling from main logic</strong> — cleaner, more readable code.</li>
+            <li><strong>Enables resource cleanup</strong> — close files, connections, and streams safely.</li>
+            <li><strong>Facilitates debugging</strong> — stack traces pinpoint exactly where something went wrong.</li>
+            <li><strong>Enforces contract</strong> — checked exceptions force callers to handle possible failures.</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="cm">// Without exception handling — program crashes</span>
+<span class="kw">int</span> result = <span class="num">10</span> / <span class="num">0</span>;  <span class="cm">// ArithmeticException → crash!</span>
+
+<span class="cm">// With exception handling — program continues</span>
+<span class="kw">try</span> {
+    <span class="kw">int</span> result = <span class="num">10</span> / <span class="num">0</span>;
+} <span class="kw">catch</span> (<span class="type">ArithmeticException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Cannot divide by zero!"</span>);
+}
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Program continues normally..."</span>);
+</pre>
+          </div>
+        </div>
+
+        <div class="key-point">
+          <h4>🔑 Key Point</h4>
+          <p>Every exception is an <strong>object</strong> in Java. When an exception occurs, the JVM creates an exception object containing the name, description, and current state of the program (stack trace), then hands it to the runtime system — a process called <strong>"throwing"</strong> an exception.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 2 — Exception Hierarchy
+           ============================================================ -->
+      <section class="section animate-in" id="exception-hierarchy">
+        <div class="section-header">
+          <h2>2. Exception Hierarchy</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>The Throwable Family Tree</h3>
+          <p>All exceptions and errors in Java descend from the <code>Throwable</code> class. Understanding this hierarchy is crucial for writing correct catch blocks.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Hierarchy</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+java.lang.<span class="type">Object</span>
+ └── java.lang.<span class="type">Throwable</span>
+      ├── java.lang.<span class="type">Error</span>  <span class="cm">← serious, don't catch</span>
+      │    ├── <span class="type">OutOfMemoryError</span>
+      │    ├── <span class="type">StackOverflowError</span>
+      │    ├── <span class="type">VirtualMachineError</span>
+      │    └── <span class="type">AssertionError</span>
+      │
+      └── java.lang.<span class="type">Exception</span>  <span class="cm">← recoverable</span>
+           ├── <span class="type">IOException</span>         <span class="cm">← checked</span>
+           ├── <span class="type">SQLException</span>        <span class="cm">← checked</span>
+           ├── <span class="type">ClassNotFoundException</span>  <span class="cm">← checked</span>
+           ├── <span class="type">InterruptedException</span>   <span class="cm">← checked</span>
+           │
+           └── <span class="type">RuntimeException</span>    <span class="cm">← unchecked</span>
+                ├── <span class="type">NullPointerException</span>
+                ├── <span class="type">ArithmeticException</span>
+                ├── <span class="type">ArrayIndexOutOfBoundsException</span>
+                ├── <span class="type">ClassCastException</span>
+                ├── <span class="type">NumberFormatException</span>
+                ├── <span class="type">IllegalArgumentException</span>
+                └── <span class="type">StringIndexOutOfBoundsException</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <h4>💡 Remember</h4>
+          <p><strong>Checked exceptions</strong> = everything under <code>Exception</code> <em>except</em> <code>RuntimeException</code> and its subclasses. <strong>Unchecked exceptions</strong> = <code>RuntimeException</code> + all its subclasses + <code>Error</code> and its subclasses.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 3 — try-catch-finally
+           ============================================================ -->
+      <section class="section animate-in" id="try-catch-finally">
+        <div class="section-header">
+          <h2>3. try-catch-finally</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Basic Syntax</h3>
+          <p>The <code>try</code> block contains code that might throw an exception. The <code>catch</code> block handles the exception. The <code>finally</code> block always runs, whether or not an exception occurred.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">try</span> {
+    <span class="cm">// Code that may throw an exception</span>
+    <span class="kw">int</span>[] arr = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+    <span class="type">System</span>.out.<span class="fn">println</span>(arr[<span class="num">5</span>]);  <span class="cm">// ArrayIndexOutOfBoundsException</span>
+
+} <span class="kw">catch</span> (<span class="type">ArrayIndexOutOfBoundsException</span> e) {
+    <span class="cm">// Handle the exception</span>
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Index out of bounds: "</span> + e.<span class="fn">getMessage</span>());
+
+} <span class="kw">finally</span> {
+    <span class="cm">// Always executes — cleanup code goes here</span>
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Finally block executed."</span>);
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Multiple Catch Blocks</h3>
+          <p>You can have multiple <code>catch</code> blocks to handle different exception types. Order them from <strong>most specific to most general</strong> — the compiler enforces this.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">try</span> {
+    <span class="type">String</span> str = <span class="kw">null</span>;
+    <span class="type">System</span>.out.<span class="fn">println</span>(str.<span class="fn">length</span>());
+    <span class="kw">int</span> num = <span class="type">Integer</span>.<span class="fn">parseInt</span>(<span class="str">"abc"</span>);
+
+} <span class="kw">catch</span> (<span class="type">NullPointerException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Null reference: "</span> + e.<span class="fn">getMessage</span>());
+
+} <span class="kw">catch</span> (<span class="type">NumberFormatException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Invalid number: "</span> + e.<span class="fn">getMessage</span>());
+
+} <span class="kw">catch</span> (<span class="type">Exception</span> e) {
+    <span class="cm">// General catch — always last</span>
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Something went wrong: "</span> + e.<span class="fn">getMessage</span>());
+}
+</pre>
+          </div>
+
+          <div class="warning-box">
+            <h4>⚠️ Warning</h4>
+            <p>Placing a parent exception class (like <code>Exception</code>) <strong>before</strong> a child class (like <code>IOException</code>) causes a <strong>compile-time error</strong>. Always catch specific exceptions first!</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Multi-Catch (Java 7+)</h3>
+          <p>Combine multiple exception types in a single catch block using the pipe <code>|</code> operator when the handling logic is the same.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">try</span> {
+    <span class="cm">// risky code</span>
+    <span class="kw">int</span> result = <span class="num">10</span> / <span class="num">0</span>;
+} <span class="kw">catch</span> (<span class="type">ArithmeticException</span> | <span class="type">NullPointerException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Exception caught: "</span> + e.<span class="fn">getMessage</span>());
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>The finally Block</h3>
+          <p>The <code>finally</code> block <strong>always executes</strong> regardless of whether an exception was thrown or caught. Use it for cleanup — closing files, database connections, or releasing resources.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="type">FileReader</span> reader = <span class="kw">null</span>;
+<span class="kw">try</span> {
+    reader = <span class="kw">new</span> <span class="type">FileReader</span>(<span class="str">"data.txt"</span>);
+    <span class="cm">// read file...</span>
+} <span class="kw">catch</span> (<span class="type">FileNotFoundException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"File not found!"</span>);
+} <span class="kw">finally</span> {
+    <span class="kw">if</span> (reader != <span class="kw">null</span>) {
+        <span class="kw">try</span> {
+            reader.<span class="fn">close</span>();  <span class="cm">// cleanup</span>
+        } <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+            e.<span class="fn">printStackTrace</span>();
+        }
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="key-point">
+          <h4>🔑 Key Point</h4>
+          <p>The <code>finally</code> block will <strong>not</strong> execute only in two rare cases: (1) if <code>System.exit()</code> is called, or (2) if the JVM crashes. In every other scenario — including when a <code>return</code> statement is in the try or catch — <code>finally</code> still runs.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 4 — throw vs throws
+           ============================================================ -->
+      <section class="section animate-in" id="throw-vs-throws">
+        <div class="section-header">
+          <h2>4. throw vs throws</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>The <code>throw</code> Keyword</h3>
+          <p>Use <code>throw</code> to <strong>explicitly throw</strong> an exception from your code. You create an exception object and hand it to the JVM.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">validateAge</span>(<span class="kw">int</span> age) {
+    <span class="kw">if</span> (age < <span class="num">18</span>) {
+        <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">"Age must be 18 or above. Got: "</span> + age);
+    }
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Access granted."</span>);
+}
+
+<span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+    <span class="kw">try</span> {
+        <span class="fn">validateAge</span>(<span class="num">15</span>);  <span class="cm">// throws IllegalArgumentException</span>
+    } <span class="kw">catch</span> (<span class="type">IllegalArgumentException</span> e) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: "</span> + e.<span class="fn">getMessage</span>());
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>The <code>throws</code> Keyword</h3>
+          <p>Use <code>throws</code> in the <strong>method signature</strong> to declare that a method <em>might</em> throw a checked exception. This forces the caller to handle it.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="type">FileDemo</span> {
+
+    <span class="cm">// Method declares it may throw IOException</span>
+    <span class="kw">public static</span> <span class="type">String</span> <span class="fn">readFirstLine</span>(<span class="type">String</span> path) <span class="kw">throws</span> <span class="type">IOException</span> {
+        <span class="type">BufferedReader</span> br = <span class="kw">new</span> <span class="type">BufferedReader</span>(<span class="kw">new</span> <span class="type">FileReader</span>(path));
+        <span class="type">String</span> line = br.<span class="fn">readLine</span>();
+        br.<span class="fn">close</span>();
+        <span class="kw">return</span> line;
+    }
+
+    <span class="kw">public static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">try</span> {
+            <span class="type">String</span> line = <span class="fn">readFirstLine</span>(<span class="str">"notes.txt"</span>);
+            <span class="type">System</span>.out.<span class="fn">println</span>(line);
+        } <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Could not read file: "</span> + e.<span class="fn">getMessage</span>());
+        }
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>throw vs throws — Comparison</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th><code>throw</code></th>
+                  <th><code>throws</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Purpose</td>
+                  <td>Actually throw an exception</td>
+                  <td>Declare that a method may throw</td>
+                </tr>
+                <tr>
+                  <td>Location</td>
+                  <td>Inside a method body</td>
+                  <td>In the method signature</td>
+                </tr>
+                <tr>
+                  <td>Followed by</td>
+                  <td>An exception <strong>instance</strong></td>
+                  <td>Exception <strong>class name(s)</strong></td>
+                </tr>
+                <tr>
+                  <td>Count</td>
+                  <td>Can throw one exception at a time</td>
+                  <td>Can declare multiple (comma-separated)</td>
+                </tr>
+                <tr>
+                  <td>Syntax</td>
+                  <td><code>throw new IOException("msg");</code></td>
+                  <td><code>void read() throws IOException, SQLException</code></td>
+                </tr>
+                <tr>
+                  <td>Required for</td>
+                  <td>Explicit exception throwing</td>
+                  <td>Checked exceptions only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <h4>💡 Tip</h4>
+          <p>You do <strong>not</strong> need <code>throws</code> for unchecked exceptions (<code>RuntimeException</code> subclasses). The compiler doesn't force callers to handle them — though documenting them in Javadoc is good practice.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 5 — Checked vs Unchecked Exceptions
+           ============================================================ -->
+      <section class="section animate-in" id="checked-vs-unchecked">
+        <div class="section-header">
+          <h2>5. Checked vs Unchecked Exceptions</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Checked Exceptions (Compile-time)</h3>
+          <p>The compiler <strong>verifies</strong> that these are either caught or declared with <code>throws</code>. They represent <em>foreseeable</em> conditions outside the program's control.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">import</span> java.io.<span class="type">FileReader</span>;
+<span class="kw">import</span> java.io.<span class="type">IOException</span>;
+
+<span class="kw">public class</span> <span class="type">CheckedDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">try</span> {
+            <span class="type">FileReader</span> fr = <span class="kw">new</span> <span class="type">FileReader</span>(<span class="str">"missing.txt"</span>);
+            <span class="cm">// FileNotFoundException is a checked exception</span>
+            <span class="cm">// Must be caught or declared with throws</span>
+        } <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Checked exception: "</span> + e.<span class="fn">getMessage</span>());
+        }
+    }
+}
+</pre>
+          </div>
+
+          <p><strong>Common checked exceptions:</strong></p>
+          <ul>
+            <li><code>IOException</code> — file / stream operations</li>
+            <li><code>SQLException</code> — database operations</li>
+            <li><code>ClassNotFoundException</code> — reflection</li>
+            <li><code>InterruptedException</code> — threading</li>
+            <li><code>FileNotFoundException</code> — file not found</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>Unchecked Exceptions (Runtime)</h3>
+          <p>These are <strong>not verified at compile time</strong>. They usually indicate programming bugs — null references, bad array access, type mismatches.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">public class</span> <span class="type">UncheckedDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// These compile fine but crash at runtime</span>
+
+        <span class="type">String</span> s = <span class="kw">null</span>;
+        s.<span class="fn">length</span>();     <span class="cm">// NullPointerException</span>
+
+        <span class="kw">int</span>[] arr = <span class="kw">new</span> <span class="kw">int</span>[<span class="num">3</span>];
+        arr[<span class="num">10</span>] = <span class="num">5</span>;    <span class="cm">// ArrayIndexOutOfBoundsException</span>
+
+        <span class="kw">int</span> x = <span class="num">10</span> / <span class="num">0</span>; <span class="cm">// ArithmeticException</span>
+    }
+}
+</pre>
+          </div>
+
+          <p><strong>Common unchecked exceptions:</strong></p>
+          <ul>
+            <li><code>NullPointerException</code> — accessing members of a null reference</li>
+            <li><code>ArrayIndexOutOfBoundsException</code> — invalid array index</li>
+            <li><code>ArithmeticException</code> — division by zero</li>
+            <li><code>NumberFormatException</code> — invalid string-to-number conversion</li>
+            <li><code>ClassCastException</code> — invalid type casting</li>
+            <li><code>IllegalArgumentException</code> — invalid method arguments</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>Comparison Table</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Checked Exceptions</th>
+                  <th>Unchecked Exceptions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Verified at</td>
+                  <td>Compile time</td>
+                  <td>Runtime only</td>
+                </tr>
+                <tr>
+                  <td>Must handle?</td>
+                  <td>Yes — catch or declare with <code>throws</code></td>
+                  <td>No — optional to catch</td>
+                </tr>
+                <tr>
+                  <td>Superclass</td>
+                  <td><code>Exception</code> (excluding RuntimeException)</td>
+                  <td><code>RuntimeException</code></td>
+                </tr>
+                <tr>
+                  <td>Cause</td>
+                  <td>External factors (I/O, network, DB)</td>
+                  <td>Programming bugs</td>
+                </tr>
+                <tr>
+                  <td>Best practice</td>
+                  <td>Handle or propagate thoughtfully</td>
+                  <td>Fix the code to prevent them</td>
+                </tr>
+                <tr>
+                  <td>Examples</td>
+                  <td><code>IOException</code>, <code>SQLException</code></td>
+                  <td><code>NullPointerException</code>, <code>ArithmeticException</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="key-point">
+          <h4>🔑 Key Point</h4>
+          <p>If your method throws a <strong>checked exception</strong>, the compiler will not allow the code to compile unless the caller either catches it or adds <code>throws</code> to its own signature. This is Java's way of enforcing fault-aware design.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 6 — Custom Exceptions
+           ============================================================ -->
+      <section class="section animate-in" id="custom-exceptions">
+        <div class="section-header">
+          <h2>6. Custom Exceptions</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Why Create Custom Exceptions?</h3>
+          <ul>
+            <li>Represent <strong>domain-specific</strong> error conditions (e.g., <code>InsufficientFundsException</code>).</li>
+            <li>Carry <strong>additional data</strong> beyond just a message (e.g., the deficit amount).</li>
+            <li>Improve code <strong>readability</strong> — the exception name tells you exactly what went wrong.</li>
+            <li>Enable fine-grained catching — callers can distinguish between different failure modes.</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>Custom Checked Exception</h3>
+          <p>Extend <code>Exception</code> to create a checked exception that callers <strong>must</strong> handle.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="cm">// Custom checked exception</span>
+<span class="kw">public class</span> <span class="type">InsufficientFundsException</span> <span class="kw">extends</span> <span class="type">Exception</span> {
+    <span class="kw">private double</span> deficit;
+
+    <span class="kw">public</span> <span class="fn">InsufficientFundsException</span>(<span class="kw">double</span> deficit) {
+        <span class="kw">super</span>(<span class="str">"Insufficient funds. Deficit: $"</span> + deficit);
+        <span class="kw">this</span>.deficit = deficit;
+    }
+
+    <span class="kw">public double</span> <span class="fn">getDeficit</span>() {
+        <span class="kw">return</span> deficit;
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Using the Custom Exception</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">public class</span> <span class="type">BankAccount</span> {
+    <span class="kw">private double</span> balance;
+
+    <span class="kw">public</span> <span class="fn">BankAccount</span>(<span class="kw">double</span> balance) {
+        <span class="kw">this</span>.balance = balance;
+    }
+
+    <span class="kw">public void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amount) <span class="kw">throws</span> <span class="type">InsufficientFundsException</span> {
+        <span class="kw">if</span> (amount > balance) {
+            <span class="kw">throw new</span> <span class="type">InsufficientFundsException</span>(amount - balance);
+        }
+        balance -= amount;
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Withdrawal successful. Balance: $"</span> + balance);
+    }
+}
+
+<span class="cm">// Usage</span>
+<span class="kw">public class</span> <span class="type">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">BankAccount</span> acc = <span class="kw">new</span> <span class="type">BankAccount</span>(<span class="num">500.0</span>);
+        <span class="kw">try</span> {
+            acc.<span class="fn">withdraw</span>(<span class="num">800.0</span>);
+        } <span class="kw">catch</span> (<span class="type">InsufficientFundsException</span> e) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(e.<span class="fn">getMessage</span>());
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"You need $"</span> + e.<span class="fn">getDeficit</span>() + <span class="str">" more."</span>);
+        }
+    }
+}
+<span class="cm">// Output:</span>
+<span class="cm">// Insufficient funds. Deficit: $300.0</span>
+<span class="cm">// You need $300.0 more.</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Custom Unchecked Exception</h3>
+          <p>Extend <code>RuntimeException</code> when the exception indicates a <strong>programming error</strong> that callers shouldn't be forced to handle.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">public class</span> <span class="type">InvalidAgeException</span> <span class="kw">extends</span> <span class="type">RuntimeException</span> {
+
+    <span class="kw">public</span> <span class="fn">InvalidAgeException</span>(<span class="type">String</span> message) {
+        <span class="kw">super</span>(message);
+    }
+}
+
+<span class="cm">// Usage — no try-catch required (but recommended)</span>
+<span class="kw">public static void</span> <span class="fn">register</span>(<span class="type">String</span> name, <span class="kw">int</span> age) {
+    <span class="kw">if</span> (age < <span class="num">0</span> || age > <span class="num">150</span>) {
+        <span class="kw">throw new</span> <span class="type">InvalidAgeException</span>(<span class="str">"Invalid age: "</span> + age);
+    }
+    <span class="type">System</span>.out.<span class="fn">println</span>(name + <span class="str">" registered successfully!"</span>);
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <h4>💡 Best Practice</h4>
+          <p>Choose <code>extends Exception</code> when the caller <strong>can and should</strong> recover from the condition. Choose <code>extends RuntimeException</code> when the condition indicates a bug that should be fixed in code rather than caught.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 7 — Common Exceptions
+           ============================================================ -->
+      <section class="section animate-in" id="common-exceptions">
+        <div class="section-header">
+          <h2>7. Common Exceptions in Java</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>NullPointerException</h3>
+          <p><strong>Cause:</strong> Accessing a method or field on a <code>null</code> reference.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="type">String</span> name = <span class="kw">null</span>;
+<span class="type">System</span>.out.<span class="fn">println</span>(name.<span class="fn">length</span>());  <span class="cm">// ❌ NullPointerException</span>
+
+<span class="cm">// ✅ Prevention: null check</span>
+<span class="kw">if</span> (name != <span class="kw">null</span>) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(name.<span class="fn">length</span>());
+}
+
+<span class="cm">// ✅ Better: use Optional (Java 8+)</span>
+<span class="type">Optional</span>&lt;<span class="type">String</span>&gt; opt = <span class="type">Optional</span>.<span class="fn">ofNullable</span>(name);
+opt.<span class="fn">ifPresent</span>(n -> <span class="type">System</span>.out.<span class="fn">println</span>(n.<span class="fn">length</span>()));
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>ArrayIndexOutOfBoundsException</h3>
+          <p><strong>Cause:</strong> Accessing an array with an index that is negative or &ge; array length.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">int</span>[] nums = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>};
+<span class="type">System</span>.out.<span class="fn">println</span>(nums[<span class="num">3</span>]);  <span class="cm">// ❌ Index 3 — only 0,1,2 exist</span>
+
+<span class="cm">// ✅ Prevention: bounds check</span>
+<span class="kw">int</span> index = <span class="num">3</span>;
+<span class="kw">if</span> (index >= <span class="num">0</span> &amp;&amp; index &lt; nums.length) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(nums[index]);
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>ClassCastException</h3>
+          <p><strong>Cause:</strong> Casting an object to an incompatible type.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="type">Object</span> obj = <span class="str">"Hello"</span>;
+<span class="type">Integer</span> num = (<span class="type">Integer</span>) obj;  <span class="cm">// ❌ ClassCastException</span>
+
+<span class="cm">// ✅ Prevention: instanceof check</span>
+<span class="kw">if</span> (obj <span class="kw">instanceof</span> <span class="type">Integer</span>) {
+    <span class="type">Integer</span> num2 = (<span class="type">Integer</span>) obj;
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>NumberFormatException</h3>
+          <p><strong>Cause:</strong> Converting a non-numeric string to a number.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="type">String</span> input = <span class="str">"12abc"</span>;
+<span class="kw">int</span> value = <span class="type">Integer</span>.<span class="fn">parseInt</span>(input);  <span class="cm">// ❌ NumberFormatException</span>
+
+<span class="cm">// ✅ Prevention: try-catch or regex validation</span>
+<span class="kw">try</span> {
+    <span class="kw">int</span> value2 = <span class="type">Integer</span>.<span class="fn">parseInt</span>(input);
+} <span class="kw">catch</span> (<span class="type">NumberFormatException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"'"</span> + input + <span class="str">"' is not a valid number."</span>);
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>StackOverflowError</h3>
+          <p><strong>Cause:</strong> Infinite or excessively deep recursion exhausting the call stack.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="cm">// ❌ Infinite recursion → StackOverflowError</span>
+<span class="kw">public static void</span> <span class="fn">infinite</span>() {
+    <span class="fn">infinite</span>();  <span class="cm">// calls itself forever</span>
+}
+
+<span class="cm">// ✅ Prevention: always have a base case</span>
+<span class="kw">public static int</span> <span class="fn">factorial</span>(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n <= <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;        <span class="cm">// base case!</span>
+    <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="num">1</span>);  <span class="cm">// recursive case</span>
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <h4>⚠️ Warning</h4>
+          <p><code>StackOverflowError</code> is an <strong>Error</strong>, not an <strong>Exception</strong>. You should not try to catch it — instead, fix the recursive logic. Always ensure your recursive methods have a well-defined <strong>base case</strong>.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 8 — File I/O Basics
+           ============================================================ -->
+      <section class="section animate-in" id="file-io-basics">
+        <div class="section-header">
+          <h2>8. File I/O Basics</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>Java I/O Classes Overview</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>FileReader</code></td>
+                  <td>Character Input</td>
+                  <td>Read characters from a file</td>
+                </tr>
+                <tr>
+                  <td><code>FileWriter</code></td>
+                  <td>Character Output</td>
+                  <td>Write characters to a file</td>
+                </tr>
+                <tr>
+                  <td><code>BufferedReader</code></td>
+                  <td>Buffered Input</td>
+                  <td>Efficient reading with buffering + <code>readLine()</code></td>
+                </tr>
+                <tr>
+                  <td><code>BufferedWriter</code></td>
+                  <td>Buffered Output</td>
+                  <td>Efficient writing with buffering + <code>newLine()</code></td>
+                </tr>
+                <tr>
+                  <td><code>FileInputStream</code></td>
+                  <td>Byte Input</td>
+                  <td>Read raw bytes (images, binary files)</td>
+                </tr>
+                <tr>
+                  <td><code>FileOutputStream</code></td>
+                  <td>Byte Output</td>
+                  <td>Write raw bytes</td>
+                </tr>
+                <tr>
+                  <td><code>PrintWriter</code></td>
+                  <td>Formatted Output</td>
+                  <td>Print formatted text to files</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Writing to a File</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="type">WriteFileDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">try</span> {
+            <span class="type">BufferedWriter</span> writer = <span class="kw">new</span> <span class="type">BufferedWriter</span>(
+                <span class="kw">new</span> <span class="type">FileWriter</span>(<span class="str">"output.txt"</span>)
+            );
+
+            writer.<span class="fn">write</span>(<span class="str">"Hello, Java File I/O!"</span>);
+            writer.<span class="fn">newLine</span>();  <span class="cm">// platform-independent line break</span>
+            writer.<span class="fn">write</span>(<span class="str">"Second line of text."</span>);
+            writer.<span class="fn">newLine</span>();
+            writer.<span class="fn">write</span>(<span class="str">"Third line of text."</span>);
+
+            writer.<span class="fn">close</span>();
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"File written successfully!"</span>);
+
+        } <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Error writing file: "</span> + e.<span class="fn">getMessage</span>());
+        }
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Reading from a File</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="type">ReadFileDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">try</span> {
+            <span class="type">BufferedReader</span> reader = <span class="kw">new</span> <span class="type">BufferedReader</span>(
+                <span class="kw">new</span> <span class="type">FileReader</span>(<span class="str">"output.txt"</span>)
+            );
+
+            <span class="type">String</span> line;
+            <span class="kw">while</span> ((line = reader.<span class="fn">readLine</span>()) != <span class="kw">null</span>) {
+                <span class="type">System</span>.out.<span class="fn">println</span>(line);
+            }
+
+            reader.<span class="fn">close</span>();
+
+        } <span class="kw">catch</span> (<span class="type">FileNotFoundException</span> e) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"File not found: "</span> + e.<span class="fn">getMessage</span>());
+        } <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Error reading file: "</span> + e.<span class="fn">getMessage</span>());
+        }
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Appending to a File</h3>
+          <p>Pass <code>true</code> as the second argument to <code>FileWriter</code> to append instead of overwrite.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">try</span> {
+    <span class="type">BufferedWriter</span> writer = <span class="kw">new</span> <span class="type">BufferedWriter</span>(
+        <span class="kw">new</span> <span class="type">FileWriter</span>(<span class="str">"output.txt"</span>, <span class="kw">true</span>)  <span class="cm">// true = append mode</span>
+    );
+    writer.<span class="fn">newLine</span>();
+    writer.<span class="fn">write</span>(<span class="str">"This line is appended!"</span>);
+    writer.<span class="fn">close</span>();
+} <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+    e.<span class="fn">printStackTrace</span>();
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <h4>💡 Tip</h4>
+          <p>Always use <strong>BufferedReader / BufferedWriter</strong> instead of raw FileReader / FileWriter. Buffering reduces the number of disk I/O operations, making reads and writes significantly faster — especially with large files.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 9 — Try-with-Resources
+           ============================================================ -->
+      <section class="section animate-in" id="try-with-resources">
+        <div class="section-header">
+          <h2>9. Try-with-Resources (Java 7+)</h2>
+        </div>
+
+        <div class="content-card">
+          <h3>The Problem with Manual Cleanup</h3>
+          <p>Before Java 7, you had to close resources manually in <code>finally</code> blocks. This was verbose, error-prone, and could even suppress the original exception.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java — Old Way ❌</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="type">BufferedReader</span> br = <span class="kw">null</span>;
+<span class="kw">try</span> {
+    br = <span class="kw">new</span> <span class="type">BufferedReader</span>(<span class="kw">new</span> <span class="type">FileReader</span>(<span class="str">"data.txt"</span>));
+    <span class="type">String</span> line = br.<span class="fn">readLine</span>();
+    <span class="type">System</span>.out.<span class="fn">println</span>(line);
+} <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+    e.<span class="fn">printStackTrace</span>();
+} <span class="kw">finally</span> {
+    <span class="kw">if</span> (br != <span class="kw">null</span>) {
+        <span class="kw">try</span> {
+            br.<span class="fn">close</span>();  <span class="cm">// nested try-catch — ugly!</span>
+        } <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+            e.<span class="fn">printStackTrace</span>();
+        }
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>The AutoCloseable Interface</h3>
+          <p>Any class that implements <code>AutoCloseable</code> (or its parent <code>Closeable</code>) can be used with try-with-resources. The JVM automatically calls <code>close()</code> when the try block exits.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">public interface</span> <span class="type">AutoCloseable</span> {
+    <span class="kw">void</span> <span class="fn">close</span>() <span class="kw">throws</span> <span class="type">Exception</span>;
+}
+
+<span class="cm">// Classes that implement AutoCloseable:</span>
+<span class="cm">// BufferedReader, BufferedWriter, FileReader, FileWriter,</span>
+<span class="cm">// InputStream, OutputStream, Connection, Statement, etc.</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Try-with-Resources Syntax</h3>
+          <p>Declare your resource in parentheses after <code>try</code>. The resource is automatically closed — no <code>finally</code> block needed!</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java — Modern Way ✅</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">try</span> (<span class="type">BufferedReader</span> br = <span class="kw">new</span> <span class="type">BufferedReader</span>(<span class="kw">new</span> <span class="type">FileReader</span>(<span class="str">"data.txt"</span>))) {
+    <span class="type">String</span> line;
+    <span class="kw">while</span> ((line = br.<span class="fn">readLine</span>()) != <span class="kw">null</span>) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(line);
+    }
+} <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: "</span> + e.<span class="fn">getMessage</span>());
+}
+<span class="cm">// br.close() is called automatically — even if an exception occurs!</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Multiple Resources</h3>
+          <p>Declare multiple resources separated by semicolons. They are closed in <strong>reverse order</strong> of declaration.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="cm">// Copy file contents using try-with-resources</span>
+<span class="kw">try</span> (
+    <span class="type">BufferedReader</span> reader = <span class="kw">new</span> <span class="type">BufferedReader</span>(<span class="kw">new</span> <span class="type">FileReader</span>(<span class="str">"source.txt"</span>));
+    <span class="type">BufferedWriter</span> writer = <span class="kw">new</span> <span class="type">BufferedWriter</span>(<span class="kw">new</span> <span class="type">FileWriter</span>(<span class="str">"dest.txt"</span>))
+) {
+    <span class="type">String</span> line;
+    <span class="kw">while</span> ((line = reader.<span class="fn">readLine</span>()) != <span class="kw">null</span>) {
+        writer.<span class="fn">write</span>(line);
+        writer.<span class="fn">newLine</span>();
+    }
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"File copied successfully!"</span>);
+} <span class="kw">catch</span> (<span class="type">IOException</span> e) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: "</span> + e.<span class="fn">getMessage</span>());
+}
+<span class="cm">// Both writer and reader are auto-closed (writer first, then reader)</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Custom AutoCloseable Class</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <span class="dots"><span></span><span></span><span></span></span>
+            </div>
+<pre>
+<span class="kw">public class</span> <span class="type">DatabaseConnection</span> <span class="kw">implements</span> <span class="type">AutoCloseable</span> {
+    <span class="kw">private</span> <span class="type">String</span> url;
+
+    <span class="kw">public</span> <span class="fn">DatabaseConnection</span>(<span class="type">String</span> url) {
+        <span class="kw">this</span>.url = url;
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Connected to "</span> + url);
+    }
+
+    <span class="kw">public void</span> <span class="fn">query</span>(<span class="type">String</span> sql) {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Executing: "</span> + sql);
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">close</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Connection to "</span> + url + <span class="str">" closed."</span>);
+    }
+}
+
+<span class="cm">// Usage</span>
+<span class="kw">try</span> (<span class="type">DatabaseConnection</span> db = <span class="kw">new</span> <span class="type">DatabaseConnection</span>(<span class="str">"jdbc:mysql://localhost/mydb"</span>)) {
+    db.<span class="fn">query</span>(<span class="str">"SELECT * FROM users"</span>);
+}
+<span class="cm">// Output:</span>
+<span class="cm">// Connected to jdbc:mysql://localhost/mydb</span>
+<span class="cm">// Executing: SELECT * FROM users</span>
+<span class="cm">// Connection to jdbc:mysql://localhost/mydb closed.</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="key-point">
+          <h4>🔑 Key Point</h4>
+          <p><strong>Advantages of try-with-resources over try-finally:</strong></p>
+          <ul>
+            <li>Cleaner, less verbose code</li>
+            <li>No risk of forgetting to close a resource</li>
+            <li>Handles <strong>suppressed exceptions</strong> properly — if both the try block and <code>close()</code> throw, the close exception is suppressed (accessible via <code>getSuppressed()</code>), preserving the original</li>
+            <li>Resources are closed in reverse order of declaration</li>
+          </ul>
+        </div>
+
+        <div class="tip-box">
+          <h4>💡 Interview Tip</h4>
+          <p>When asked "How do you ensure resources are properly closed in Java?", always lead with <strong>try-with-resources</strong>. Mention that the class must implement <code>AutoCloseable</code>, and that it was introduced in Java 7 as a replacement for verbose try-finally patterns.</p>
+        </div>
+      </section>
+
+      <!-- ============ PAGE NAV ============ -->
+      <div class="page-nav animate-in">
+        <a href="strings-collections.html" class="prev">
+          <span class="nav-direction">← Previous</span>
+          <span class="nav-title">Strings &amp; Collections</span>
+        </a>
+        <a href="dsa.html" class="next">
+          <span class="nav-direction">Next →</span>
+          <span class="nav-title">DSA</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">☕ <span class="gradient-text">JavaRevise</span> — TAP Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings &amp; Collections</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+      <p>&copy; 2025 JavaRevise — Built for revision purposes. TAP Academy Notes.</p>
+    </div>
+  </footer>
+
+  <script src="typewriter.js"></script>
+</body>
+</html>

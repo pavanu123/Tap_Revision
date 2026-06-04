@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Java Strings and Collections revision — String methods, StringBuilder, StringBuffer, ArrayList, LinkedList, HashMap, HashSet, TreeSet, Comparable, Comparator with code examples.">
+  <title>Strings &amp; Collections | JavaRevise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">☕</div>
+        <span class="gradient-text">JavaRevise</span>
+      </a>
+      <input type="checkbox" id="nav-check">
+      <label for="nav-check" class="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html" class="active">Strings</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="separator">›</span>
+        <span class="current">Strings &amp; Collections</span>
+      </div>
+
+      <!-- Page Hero -->
+      <section class="page-hero animate-in animate-in-delay-1">
+        <div class="page-icon">📝</div>
+        <h1>Strings &amp; <span class="gradient-text">Collections</span></h1>
+        <p class="page-description">Master text manipulation with Java Strings and organize your data efficiently using the powerful Collections Framework — Lists, Sets, Maps, and more.</p>
+      </section>
+
+      <!-- Quick Nav -->
+      <nav class="quick-nav animate-in animate-in-delay-2">
+        <div class="quick-nav-title">📌 Quick Navigation</div>
+        <a href="#string-basics">String Basics</a>
+        <a href="#string-methods">String Methods</a>
+        <a href="#stringbuilder-buffer">StringBuilder &amp; StringBuffer</a>
+        <a href="#string-problems">String Problems</a>
+        <a href="#collections-overview">Collections Overview</a>
+        <a href="#arraylist">ArrayList</a>
+        <a href="#linkedlist">LinkedList</a>
+        <a href="#hashmap">HashMap</a>
+        <a href="#hashset-treeset">HashSet &amp; TreeSet</a>
+        <a href="#comparable-comparator">Comparable vs Comparator</a>
+      </nav>
+
+      <!-- ============================== -->
+      <!-- SECTION 1: STRING BASICS       -->
+      <!-- ============================== -->
+      <section id="string-basics" class="content-section animate-in animate-in-delay-3">
+        <h2><span class="icon">🔤</span> String Basics</h2>
+
+        <div class="content-card">
+          <h3>What is a String?</h3>
+          <p>A <code>String</code> in Java is an <strong>object</strong> that represents a sequence of characters. It is one of the most used classes in Java and is part of the <code>java.lang</code> package. Strings are <strong>immutable</strong> — once created, their value cannot be changed.</p>
+
+          <h4>Two Ways to Create Strings</h4>
+          <p>Java provides two primary ways to create String objects, and they behave differently in memory:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="cm">// 1. String Literal — stored in String Pool</span>
+<span class="type">String</span> s1 = <span class="str">"Hello"</span>;
+<span class="type">String</span> s2 = <span class="str">"Hello"</span>;
+<span class="type">System</span>.out.<span class="fn">println</span>(s1 == s2);  <span class="cm">// true — same reference in pool</span>
+
+<span class="cm">// 2. Using new keyword — stored in Heap (outside pool)</span>
+<span class="type">String</span> s3 = <span class="kw">new</span> <span class="type">String</span>(<span class="str">"Hello"</span>);
+<span class="type">System</span>.out.<span class="fn">println</span>(s1 == s3);   <span class="cm">// false — different objects</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(s1.<span class="fn">equals</span>(s3)); <span class="cm">// true — same content</span>
+</pre>
+          </div>
+
+          <div class="key-point">
+            <strong>🔑 Key Point:</strong> Always use <code>.equals()</code> to compare String content, not <code>==</code>. The <code>==</code> operator compares references (memory addresses), while <code>.equals()</code> compares actual character content.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>String Pool (String Intern Pool)</h3>
+          <p>Java maintains a special memory area called the <strong>String Pool</strong> (or String Constant Pool) inside the Heap memory. When you create a String literal, Java first checks the pool:</p>
+          <ul>
+            <li>If the same value <strong>already exists</strong> in the pool, it returns a reference to that existing object (no new object is created)</li>
+            <li>If the value <strong>does not exist</strong>, a new String object is created in the pool</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">String</span> a = <span class="str">"Java"</span>;  <span class="cm">// Creates "Java" in pool</span>
+<span class="type">String</span> b = <span class="str">"Java"</span>;  <span class="cm">// Reuses the same "Java" from pool</span>
+<span class="type">String</span> c = <span class="kw">new</span> <span class="type">String</span>(<span class="str">"Java"</span>);  <span class="cm">// New object in heap</span>
+
+<span class="type">System</span>.out.<span class="fn">println</span>(a == b);  <span class="cm">// true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(a == c);  <span class="cm">// false</span>
+
+<span class="cm">// intern() moves heap String into pool</span>
+<span class="type">String</span> d = c.<span class="fn">intern</span>();
+<span class="type">System</span>.out.<span class="fn">println</span>(a == d);  <span class="cm">// true — now same pool reference</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Why Are Strings Immutable?</h3>
+          <p>Strings in Java are immutable for several critical reasons:</p>
+          <ul>
+            <li><strong>String Pool Optimization:</strong> Multiple variables can share the same String in the pool without risk of one modifying it and breaking others</li>
+            <li><strong>Thread Safety:</strong> Immutable objects are inherently thread-safe — no synchronization needed</li>
+            <li><strong>Security:</strong> Strings are used for class loading, network connections, file paths, and database URLs — immutability prevents manipulation</li>
+            <li><strong>Hashing:</strong> Since the value never changes, the hashcode can be cached, making Strings efficient as HashMap keys</li>
+            <li><strong>Class Loading:</strong> Strings are used to load classes; mutable strings could lead to loading wrong or malicious classes</li>
+          </ul>
+
+          <div class="warning-box">
+            <strong>⚠️ Warning:</strong> Every time you "modify" a String (e.g., <code>concat()</code>, <code>+</code> operator), a <strong>new String object</strong> is created. The original remains unchanged. For heavy string manipulation, use <code>StringBuilder</code> instead.
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">String</span> original = <span class="str">"Hello"</span>;
+<span class="type">String</span> modified = original.<span class="fn">concat</span>(<span class="str">" World"</span>);
+
+<span class="type">System</span>.out.<span class="fn">println</span>(original);  <span class="cm">// "Hello" — unchanged!</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(modified);  <span class="cm">// "Hello World" — new object</span>
+</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 2: STRING METHODS      -->
+      <!-- ============================== -->
+      <section id="string-methods" class="content-section animate-in">
+        <h2><span class="icon">⚙️</span> String Methods</h2>
+
+        <div class="content-card">
+          <h3>Important String Methods Reference</h3>
+          <p>Here is a comprehensive table of the most commonly used String methods in Java:</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Return Type</th>
+                  <th>Description</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>length()</code></td>
+                  <td><code>int</code></td>
+                  <td>Returns the number of characters</td>
+                  <td><code>"Hello".length()</code> → <code>5</code></td>
+                </tr>
+                <tr>
+                  <td><code>charAt(int)</code></td>
+                  <td><code>char</code></td>
+                  <td>Returns character at given index</td>
+                  <td><code>"Java".charAt(0)</code> → <code>'J'</code></td>
+                </tr>
+                <tr>
+                  <td><code>substring(int)</code></td>
+                  <td><code>String</code></td>
+                  <td>Returns substring from index to end</td>
+                  <td><code>"Hello".substring(2)</code> → <code>"llo"</code></td>
+                </tr>
+                <tr>
+                  <td><code>substring(int, int)</code></td>
+                  <td><code>String</code></td>
+                  <td>Returns substring from start to end (exclusive)</td>
+                  <td><code>"Hello".substring(1,4)</code> → <code>"ell"</code></td>
+                </tr>
+                <tr>
+                  <td><code>indexOf(String)</code></td>
+                  <td><code>int</code></td>
+                  <td>Returns first occurrence index, or -1</td>
+                  <td><code>"Java".indexOf("av")</code> → <code>1</code></td>
+                </tr>
+                <tr>
+                  <td><code>contains(CharSequence)</code></td>
+                  <td><code>boolean</code></td>
+                  <td>Checks if string contains the sequence</td>
+                  <td><code>"Hello".contains("ell")</code> → <code>true</code></td>
+                </tr>
+                <tr>
+                  <td><code>equals(Object)</code></td>
+                  <td><code>boolean</code></td>
+                  <td>Compares content (case-sensitive)</td>
+                  <td><code>"Hi".equals("hi")</code> → <code>false</code></td>
+                </tr>
+                <tr>
+                  <td><code>equalsIgnoreCase(String)</code></td>
+                  <td><code>boolean</code></td>
+                  <td>Compares content (case-insensitive)</td>
+                  <td><code>"Hi".equalsIgnoreCase("hi")</code> → <code>true</code></td>
+                </tr>
+                <tr>
+                  <td><code>toLowerCase()</code></td>
+                  <td><code>String</code></td>
+                  <td>Converts all characters to lower case</td>
+                  <td><code>"JAVA".toLowerCase()</code> → <code>"java"</code></td>
+                </tr>
+                <tr>
+                  <td><code>toUpperCase()</code></td>
+                  <td><code>String</code></td>
+                  <td>Converts all characters to upper case</td>
+                  <td><code>"java".toUpperCase()</code> → <code>"JAVA"</code></td>
+                </tr>
+                <tr>
+                  <td><code>trim()</code></td>
+                  <td><code>String</code></td>
+                  <td>Removes leading and trailing whitespace</td>
+                  <td><code>"  Hi  ".trim()</code> → <code>"Hi"</code></td>
+                </tr>
+                <tr>
+                  <td><code>replace(char, char)</code></td>
+                  <td><code>String</code></td>
+                  <td>Replaces all occurrences of a character</td>
+                  <td><code>"Java".replace('a','o')</code> → <code>"Jovo"</code></td>
+                </tr>
+                <tr>
+                  <td><code>split(String)</code></td>
+                  <td><code>String[]</code></td>
+                  <td>Splits the string by the given regex</td>
+                  <td><code>"a,b,c".split(",")</code> → <code>["a","b","c"]</code></td>
+                </tr>
+                <tr>
+                  <td><code>toCharArray()</code></td>
+                  <td><code>char[]</code></td>
+                  <td>Converts string to a character array</td>
+                  <td><code>"Hi".toCharArray()</code> → <code>['H','i']</code></td>
+                </tr>
+                <tr>
+                  <td><code>valueOf(int)</code></td>
+                  <td><code>String</code></td>
+                  <td>Converts primitive/object to String</td>
+                  <td><code>String.valueOf(42)</code> → <code>"42"</code></td>
+                </tr>
+                <tr>
+                  <td><code>compareTo(String)</code></td>
+                  <td><code>int</code></td>
+                  <td>Lexicographic comparison (0 if equal)</td>
+                  <td><code>"A".compareTo("B")</code> → <code>-1</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> Remember that all these methods return a <strong>new String</strong> — they do NOT modify the original string (because Strings are immutable). Always assign the result to a variable!
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>String Methods in Action</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">public class</span> <span class="type">StringMethodsDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">String</span> str = <span class="str">"  Hello, Java World!  "</span>;
+
+        <span class="cm">// Basic info</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(str.<span class="fn">length</span>());          <span class="cm">// 22</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(str.<span class="fn">trim</span>());            <span class="cm">// "Hello, Java World!"</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(str.<span class="fn">trim</span>().<span class="fn">charAt</span>(<span class="num">0</span>)); <span class="cm">// 'H'</span>
+
+        <span class="cm">// Searching</span>
+        <span class="type">String</span> s = str.<span class="fn">trim</span>();
+        <span class="type">System</span>.out.<span class="fn">println</span>(s.<span class="fn">indexOf</span>(<span class="str">"Java"</span>));     <span class="cm">// 7</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(s.<span class="fn">contains</span>(<span class="str">"World"</span>));   <span class="cm">// true</span>
+
+        <span class="cm">// Extracting</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(s.<span class="fn">substring</span>(<span class="num">7</span>, <span class="num">11</span>));    <span class="cm">// "Java"</span>
+
+        <span class="cm">// Transforming</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(s.<span class="fn">toUpperCase</span>());       <span class="cm">// "HELLO, JAVA WORLD!"</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(s.<span class="fn">replace</span>(<span class="str">"Java"</span>, <span class="str">"Python"</span>)); <span class="cm">// "Hello, Python World!"</span>
+
+        <span class="cm">// Splitting</span>
+        <span class="type">String</span> csv = <span class="str">"apple,banana,cherry"</span>;
+        <span class="type">String</span>[] fruits = csv.<span class="fn">split</span>(<span class="str">","</span>);
+        <span class="kw">for</span> (<span class="type">String</span> fruit : fruits) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(fruit);
+        }
+        <span class="cm">// apple</span>
+        <span class="cm">// banana</span>
+        <span class="cm">// cherry</span>
+    }
+}
+</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- SECTION 3: STRINGBUILDER & STRINGBUFFER   -->
+      <!-- ========================================= -->
+      <section id="stringbuilder-buffer" class="content-section animate-in">
+        <h2><span class="icon">🔧</span> StringBuilder &amp; StringBuffer</h2>
+
+        <div class="content-card">
+          <h3>Why Mutable Strings?</h3>
+          <p>Since Strings are immutable, every modification creates a new object. For scenarios with heavy string manipulation (e.g., building SQL queries, looping concatenation), this leads to poor performance. <code>StringBuilder</code> and <code>StringBuffer</code> solve this by providing <strong>mutable</strong> sequences of characters.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="cm">// ❌ Bad — creates many intermediate String objects</span>
+<span class="type">String</span> result = <span class="str">""</span>;
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; <span class="num">1000</span>; i++) {
+    result += i;  <span class="cm">// New String object each iteration!</span>
+}
+
+<span class="cm">// ✅ Good — uses a single mutable buffer</span>
+<span class="type">StringBuilder</span> sb = <span class="kw">new</span> <span class="type">StringBuilder</span>();
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; <span class="num">1000</span>; i++) {
+    sb.<span class="fn">append</span>(i);  <span class="cm">// Modifies same object</span>
+}
+<span class="type">String</span> result2 = sb.<span class="fn">toString</span>();
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>StringBuilder Methods</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">StringBuilder</span> sb = <span class="kw">new</span> <span class="type">StringBuilder</span>(<span class="str">"Hello"</span>);
+
+<span class="cm">// append — adds to end</span>
+sb.<span class="fn">append</span>(<span class="str">" World"</span>);        <span class="cm">// "Hello World"</span>
+sb.<span class="fn">append</span>(<span class="num">2025</span>);            <span class="cm">// "Hello World2025"</span>
+
+<span class="cm">// insert — adds at index</span>
+sb.<span class="fn">insert</span>(<span class="num">5</span>, <span class="str">","</span>);           <span class="cm">// "Hello, World2025"</span>
+
+<span class="cm">// delete — removes range [start, end)</span>
+sb.<span class="fn">delete</span>(<span class="num">12</span>, <span class="num">16</span>);          <span class="cm">// "Hello, World"</span>
+
+<span class="cm">// deleteCharAt — removes single char</span>
+sb.<span class="fn">deleteCharAt</span>(<span class="num">5</span>);          <span class="cm">// "Hello World"</span>
+
+<span class="cm">// replace — replaces range</span>
+sb.<span class="fn">replace</span>(<span class="num">6</span>, <span class="num">11</span>, <span class="str">"Java"</span>); <span class="cm">// "Hello Java"</span>
+
+<span class="cm">// reverse</span>
+sb.<span class="fn">reverse</span>();                <span class="cm">// "avaJ olleH"</span>
+
+<span class="cm">// toString — convert back to String</span>
+<span class="type">String</span> finalStr = sb.<span class="fn">toString</span>();
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>String vs StringBuilder vs StringBuffer</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>String</th>
+                  <th>StringBuilder</th>
+                  <th>StringBuffer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mutability</strong></td>
+                  <td>Immutable</td>
+                  <td>Mutable</td>
+                  <td>Mutable</td>
+                </tr>
+                <tr>
+                  <td><strong>Thread Safety</strong></td>
+                  <td>Yes (immutable)</td>
+                  <td>No</td>
+                  <td>Yes (synchronized)</td>
+                </tr>
+                <tr>
+                  <td><strong>Performance</strong></td>
+                  <td>Slow (many objects)</td>
+                  <td>Fast</td>
+                  <td>Slower (sync overhead)</td>
+                </tr>
+                <tr>
+                  <td><strong>Storage</strong></td>
+                  <td>String Pool + Heap</td>
+                  <td>Heap only</td>
+                  <td>Heap only</td>
+                </tr>
+                <tr>
+                  <td><strong>Use When</strong></td>
+                  <td>Few modifications</td>
+                  <td>Single-threaded work</td>
+                  <td>Multi-threaded work</td>
+                </tr>
+                <tr>
+                  <td><strong>Since Java</strong></td>
+                  <td>1.0</td>
+                  <td>1.5</td>
+                  <td>1.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="key-point">
+            <strong>🔑 Interview Rule:</strong> Use <code>StringBuilder</code> for single-threaded string manipulation (most common). Use <code>StringBuffer</code> only when thread safety is explicitly required. Prefer plain <code>String</code> for constants and simple assignments.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 4: STRING PROBLEMS     -->
+      <!-- ============================== -->
+      <section id="string-problems" class="content-section animate-in">
+        <h2><span class="icon">🧩</span> String Problems</h2>
+
+        <div class="content-card">
+          <h3>1. Reverse a String</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="cm">// Method 1: Using StringBuilder</span>
+<span class="kw">public static</span> <span class="type">String</span> <span class="fn">reverseString</span>(<span class="type">String</span> str) {
+    <span class="kw">return new</span> <span class="type">StringBuilder</span>(str).<span class="fn">reverse</span>().<span class="fn">toString</span>();
+}
+
+<span class="cm">// Method 2: Using char array (manual)</span>
+<span class="kw">public static</span> <span class="type">String</span> <span class="fn">reverseManual</span>(<span class="type">String</span> str) {
+    <span class="type">char</span>[] chars = str.<span class="fn">toCharArray</span>();
+    <span class="type">int</span> left = <span class="num">0</span>, right = chars.length - <span class="num">1</span>;
+    <span class="kw">while</span> (left &lt; right) {
+        <span class="type">char</span> temp = chars[left];
+        chars[left] = chars[right];
+        chars[right] = temp;
+        left++;
+        right--;
+    }
+    <span class="kw">return new</span> <span class="type">String</span>(chars);
+}
+
+<span class="cm">// Usage</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">reverseString</span>(<span class="str">"Hello"</span>)); <span class="cm">// "olleH"</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>2. Check Palindrome</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">public static</span> <span class="type">boolean</span> <span class="fn">isPalindrome</span>(<span class="type">String</span> str) {
+    str = str.<span class="fn">toLowerCase</span>().<span class="fn">replaceAll</span>(<span class="str">"[^a-z0-9]"</span>, <span class="str">""</span>);
+    <span class="type">int</span> left = <span class="num">0</span>, right = str.<span class="fn">length</span>() - <span class="num">1</span>;
+    <span class="kw">while</span> (left &lt; right) {
+        <span class="kw">if</span> (str.<span class="fn">charAt</span>(left) != str.<span class="fn">charAt</span>(right)) {
+            <span class="kw">return false</span>;
+        }
+        left++;
+        right--;
+    }
+    <span class="kw">return true</span>;
+}
+
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">isPalindrome</span>(<span class="str">"madam"</span>));      <span class="cm">// true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">isPalindrome</span>(<span class="str">"A man a plan a canal Panama"</span>)); <span class="cm">// true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">isPalindrome</span>(<span class="str">"hello"</span>));      <span class="cm">// false</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>3. Count Vowels</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">public static</span> <span class="type">int</span> <span class="fn">countVowels</span>(<span class="type">String</span> str) {
+    <span class="type">int</span> count = <span class="num">0</span>;
+    <span class="type">String</span> vowels = <span class="str">"aeiouAEIOU"</span>;
+    <span class="kw">for</span> (<span class="type">char</span> c : str.<span class="fn">toCharArray</span>()) {
+        <span class="kw">if</span> (vowels.<span class="fn">indexOf</span>(c) != -<span class="num">1</span>) {
+            count++;
+        }
+    }
+    <span class="kw">return</span> count;
+}
+
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">countVowels</span>(<span class="str">"Hello World"</span>)); <span class="cm">// 3</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">countVowels</span>(<span class="str">"Java Programming"</span>)); <span class="cm">// 5</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>4. Anagram Check</h3>
+          <p>Two strings are <strong>anagrams</strong> if they contain the same characters in a different order.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">Arrays</span>;
+
+<span class="kw">public static</span> <span class="type">boolean</span> <span class="fn">isAnagram</span>(<span class="type">String</span> s1, <span class="type">String</span> s2) {
+    <span class="cm">// Remove spaces and convert to lowercase</span>
+    s1 = s1.<span class="fn">replaceAll</span>(<span class="str">"\\s"</span>, <span class="str">""</span>).<span class="fn">toLowerCase</span>();
+    s2 = s2.<span class="fn">replaceAll</span>(<span class="str">"\\s"</span>, <span class="str">""</span>).<span class="fn">toLowerCase</span>();
+
+    <span class="kw">if</span> (s1.<span class="fn">length</span>() != s2.<span class="fn">length</span>()) <span class="kw">return false</span>;
+
+    <span class="type">char</span>[] arr1 = s1.<span class="fn">toCharArray</span>();
+    <span class="type">char</span>[] arr2 = s2.<span class="fn">toCharArray</span>();
+    <span class="type">Arrays</span>.<span class="fn">sort</span>(arr1);
+    <span class="type">Arrays</span>.<span class="fn">sort</span>(arr2);
+
+    <span class="kw">return</span> <span class="type">Arrays</span>.<span class="fn">equals</span>(arr1, arr2);
+}
+
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">isAnagram</span>(<span class="str">"listen"</span>, <span class="str">"silent"</span>)); <span class="cm">// true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">isAnagram</span>(<span class="str">"hello"</span>, <span class="str">"world"</span>));   <span class="cm">// false</span>
+</pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> An alternate approach uses a frequency array of size 26 (for each letter). Increment for one string, decrement for the other — if all values are 0 at the end, they're anagrams. This runs in O(n) time.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- SECTION 5: COLLECTIONS FRAMEWORK OVERVIEW    -->
+      <!-- ============================================ -->
+      <section id="collections-overview" class="content-section animate-in">
+        <h2><span class="icon">🏗️</span> Collections Framework Overview</h2>
+
+        <div class="content-card">
+          <h3>What is the Collections Framework?</h3>
+          <p>The Java Collections Framework (JCF) is a unified architecture for representing and manipulating collections of objects. It provides interfaces, implementations, and algorithms to work with groups of data efficiently.</p>
+
+          <h4>Collection Hierarchy (Simplified)</h4>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Hierarchy</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+                      Iterable (interface)
+                          │
+                      Collection (interface)
+                 ┌────────┼────────────┐
+                 │        │            │
+              List      Set          Queue
+            (interface) (interface)  (interface)
+              │          │            │
+    ┌─────────┤    ┌─────┤       ┌────┤
+    │         │    │     │       │    │
+ ArrayList  LinkedList  HashSet  TreeSet  PriorityQueue
+    │                    │
+ Vector               LinkedHashSet
+    │
+  Stack
+
+            Map (interface) — NOT part of Collection
+              │
+    ┌─────────┼─────────┐
+    │         │         │
+ HashMap  TreeMap  LinkedHashMap
+    │
+ Hashtable
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>List vs Set vs Map — When to Use Which?</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>List</th>
+                  <th>Set</th>
+                  <th>Map</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Duplicates</strong></td>
+                  <td>Allowed</td>
+                  <td>Not allowed</td>
+                  <td>Keys unique, values can duplicate</td>
+                </tr>
+                <tr>
+                  <td><strong>Order</strong></td>
+                  <td>Insertion order maintained</td>
+                  <td>Depends on implementation</td>
+                  <td>Depends on implementation</td>
+                </tr>
+                <tr>
+                  <td><strong>Index Access</strong></td>
+                  <td>Yes (by index)</td>
+                  <td>No</td>
+                  <td>By key</td>
+                </tr>
+                <tr>
+                  <td><strong>Null Elements</strong></td>
+                  <td>Yes</td>
+                  <td>One null (HashSet)</td>
+                  <td>One null key (HashMap)</td>
+                </tr>
+                <tr>
+                  <td><strong>Common Use</strong></td>
+                  <td>Ordered lists, sequences</td>
+                  <td>Unique items, membership</td>
+                  <td>Key-value lookups, caching</td>
+                </tr>
+                <tr>
+                  <td><strong>Implementations</strong></td>
+                  <td><code>ArrayList</code>, <code>LinkedList</code></td>
+                  <td><code>HashSet</code>, <code>TreeSet</code></td>
+                  <td><code>HashMap</code>, <code>TreeMap</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="key-point">
+            <strong>🔑 Key Point:</strong> <code>Map</code> does NOT extend the <code>Collection</code> interface. It is a separate hierarchy because it deals with key-value pairs, not individual elements.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 6: ARRAYLIST           -->
+      <!-- ============================== -->
+      <section id="arraylist" class="content-section animate-in">
+        <h2><span class="icon">📋</span> ArrayList</h2>
+
+        <div class="content-card">
+          <h3>What is ArrayList?</h3>
+          <p><code>ArrayList</code> is a <strong>resizable array</strong> implementation of the <code>List</code> interface. It stores elements in a dynamically expanding array, maintaining insertion order and allowing duplicates and null values.</p>
+
+          <h4>Key Characteristics</h4>
+          <ul>
+            <li>Backed by a dynamic array (default capacity: 10)</li>
+            <li>Fast <strong>random access</strong> — O(1) for <code>get()</code> and <code>set()</code></li>
+            <li>Slow <strong>insertion/deletion</strong> in the middle — O(n) due to element shifting</li>
+            <li>Not synchronized (not thread-safe)</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">ArrayList</span>;
+<span class="kw">import</span> java.util.<span class="type">Collections</span>;
+
+<span class="kw">public class</span> <span class="type">ArrayListDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+
+        <span class="cm">// Declaration & initialization</span>
+        <span class="type">ArrayList</span>&lt;<span class="type">String</span>&gt; fruits = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;();
+
+        <span class="cm">// add — appends element</span>
+        fruits.<span class="fn">add</span>(<span class="str">"Apple"</span>);
+        fruits.<span class="fn">add</span>(<span class="str">"Banana"</span>);
+        fruits.<span class="fn">add</span>(<span class="str">"Cherry"</span>);
+        fruits.<span class="fn">add</span>(<span class="str">"Banana"</span>);  <span class="cm">// duplicates allowed</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(fruits); <span class="cm">// [Apple, Banana, Cherry, Banana]</span>
+
+        <span class="cm">// add at index</span>
+        fruits.<span class="fn">add</span>(<span class="num">1</span>, <span class="str">"Mango"</span>);
+        <span class="type">System</span>.out.<span class="fn">println</span>(fruits); <span class="cm">// [Apple, Mango, Banana, Cherry, Banana]</span>
+
+        <span class="cm">// get — access by index</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(fruits.<span class="fn">get</span>(<span class="num">0</span>)); <span class="cm">// Apple</span>
+
+        <span class="cm">// set — update element at index</span>
+        fruits.<span class="fn">set</span>(<span class="num">2</span>, <span class="str">"Blueberry"</span>);
+        <span class="type">System</span>.out.<span class="fn">println</span>(fruits.<span class="fn">get</span>(<span class="num">2</span>)); <span class="cm">// Blueberry</span>
+
+        <span class="cm">// remove — by index or by object</span>
+        fruits.<span class="fn">remove</span>(<span class="num">4</span>);            <span class="cm">// removes "Banana" at index 4</span>
+        fruits.<span class="fn">remove</span>(<span class="str">"Mango"</span>);      <span class="cm">// removes first "Mango"</span>
+
+        <span class="cm">// size</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Size: "</span> + fruits.<span class="fn">size</span>()); <span class="cm">// 3</span>
+
+        <span class="cm">// contains</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(fruits.<span class="fn">contains</span>(<span class="str">"Apple"</span>)); <span class="cm">// true</span>
+
+        <span class="cm">// isEmpty</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(fruits.<span class="fn">isEmpty</span>()); <span class="cm">// false</span>
+    }
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Iterating Over ArrayList</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">ArrayList</span>&lt;<span class="type">String</span>&gt; names = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;();
+names.<span class="fn">add</span>(<span class="str">"Alice"</span>);
+names.<span class="fn">add</span>(<span class="str">"Bob"</span>);
+names.<span class="fn">add</span>(<span class="str">"Charlie"</span>);
+
+<span class="cm">// 1. for-each loop (most common)</span>
+<span class="kw">for</span> (<span class="type">String</span> name : names) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(name);
+}
+
+<span class="cm">// 2. Traditional for loop</span>
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; names.<span class="fn">size</span>(); i++) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(names.<span class="fn">get</span>(i));
+}
+
+<span class="cm">// 3. Iterator</span>
+<span class="type">Iterator</span>&lt;<span class="type">String</span>&gt; it = names.<span class="fn">iterator</span>();
+<span class="kw">while</span> (it.<span class="fn">hasNext</span>()) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(it.<span class="fn">next</span>());
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Sorting an ArrayList</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">ArrayList</span>&lt;<span class="type">Integer</span>&gt; numbers = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;();
+numbers.<span class="fn">add</span>(<span class="num">42</span>);
+numbers.<span class="fn">add</span>(<span class="num">15</span>);
+numbers.<span class="fn">add</span>(<span class="num">8</span>);
+numbers.<span class="fn">add</span>(<span class="num">23</span>);
+numbers.<span class="fn">add</span>(<span class="num">4</span>);
+
+<span class="cm">// Sort ascending (natural order)</span>
+<span class="type">Collections</span>.<span class="fn">sort</span>(numbers);
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers); <span class="cm">// [4, 8, 15, 23, 42]</span>
+
+<span class="cm">// Sort descending</span>
+<span class="type">Collections</span>.<span class="fn">sort</span>(numbers, <span class="type">Collections</span>.<span class="fn">reverseOrder</span>());
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers); <span class="cm">// [42, 23, 15, 8, 4]</span>
+
+<span class="cm">// Sort strings alphabetically</span>
+<span class="type">ArrayList</span>&lt;<span class="type">String</span>&gt; words = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;();
+words.<span class="fn">add</span>(<span class="str">"Banana"</span>);
+words.<span class="fn">add</span>(<span class="str">"Apple"</span>);
+words.<span class="fn">add</span>(<span class="str">"Cherry"</span>);
+<span class="type">Collections</span>.<span class="fn">sort</span>(words);
+<span class="type">System</span>.out.<span class="fn">println</span>(words); <span class="cm">// [Apple, Banana, Cherry]</span>
+</pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> <code>Collections.sort()</code> uses TimSort algorithm internally, which has O(n log n) time complexity. For custom object sorting, implement <code>Comparable</code> or pass a <code>Comparator</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 7: LINKEDLIST          -->
+      <!-- ============================== -->
+      <section id="linkedlist" class="content-section animate-in">
+        <h2><span class="icon">🔗</span> LinkedList</h2>
+
+        <div class="content-card">
+          <h3>What is LinkedList?</h3>
+          <p><code>LinkedList</code> is a <strong>doubly-linked list</strong> implementation of both the <code>List</code> and <code>Deque</code> interfaces. Each element (node) contains the data, a reference to the next node, and a reference to the previous node.</p>
+
+          <h4>Key Characteristics</h4>
+          <ul>
+            <li>Fast <strong>insertion/deletion</strong> at both ends — O(1)</li>
+            <li>Slow <strong>random access</strong> — O(n), must traverse from head or tail</li>
+            <li>Implements <code>Deque</code>, so can be used as a Queue or Stack</li>
+            <li>Uses more memory than ArrayList (each node stores two extra references)</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">LinkedList</span>;
+
+<span class="type">LinkedList</span>&lt;<span class="type">String</span>&gt; list = <span class="kw">new</span> <span class="type">LinkedList</span>&lt;&gt;();
+
+<span class="cm">// Standard list operations</span>
+list.<span class="fn">add</span>(<span class="str">"B"</span>);
+list.<span class="fn">add</span>(<span class="str">"C"</span>);
+list.<span class="fn">add</span>(<span class="str">"D"</span>);
+
+<span class="cm">// LinkedList-specific methods</span>
+list.<span class="fn">addFirst</span>(<span class="str">"A"</span>);     <span class="cm">// Adds at the beginning</span>
+list.<span class="fn">addLast</span>(<span class="str">"E"</span>);      <span class="cm">// Adds at the end</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(list); <span class="cm">// [A, B, C, D, E]</span>
+
+<span class="cm">// Peek / Poll (Queue-like operations)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(list.<span class="fn">getFirst</span>()); <span class="cm">// A</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(list.<span class="fn">getLast</span>());  <span class="cm">// E</span>
+
+<span class="cm">// Remove from ends</span>
+list.<span class="fn">removeFirst</span>();  <span class="cm">// removes "A"</span>
+list.<span class="fn">removeLast</span>();   <span class="cm">// removes "E"</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(list); <span class="cm">// [B, C, D]</span>
+
+<span class="cm">// Using as a Queue (FIFO)</span>
+list.<span class="fn">offer</span>(<span class="str">"F"</span>);    <span class="cm">// adds to tail</span>
+<span class="type">String</span> head = list.<span class="fn">poll</span>(); <span class="cm">// removes from head → "B"</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>ArrayList vs LinkedList</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operation</th>
+                  <th>ArrayList</th>
+                  <th>LinkedList</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>get(index)</code></td>
+                  <td>O(1) ✅ Fast</td>
+                  <td>O(n) ❌ Slow</td>
+                </tr>
+                <tr>
+                  <td><code>add(element)</code> at end</td>
+                  <td>O(1) amortized</td>
+                  <td>O(1)</td>
+                </tr>
+                <tr>
+                  <td><code>add(0, element)</code> at start</td>
+                  <td>O(n) ❌ Slow</td>
+                  <td>O(1) ✅ Fast</td>
+                </tr>
+                <tr>
+                  <td><code>remove(index)</code> from middle</td>
+                  <td>O(n) — shift elements</td>
+                  <td>O(n) — find + O(1) remove</td>
+                </tr>
+                <tr>
+                  <td>Memory per element</td>
+                  <td>Low (only data)</td>
+                  <td>High (data + 2 pointers)</td>
+                </tr>
+                <tr>
+                  <td>Best for</td>
+                  <td>Random access, search</td>
+                  <td>Frequent insert/delete at ends</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ When to Choose:</strong> Use <code>ArrayList</code> as your default choice. Switch to <code>LinkedList</code> only when you need frequent insertions/deletions at the head of the list (e.g., implementing a queue). In most real-world scenarios, <code>ArrayList</code> outperforms <code>LinkedList</code> due to CPU cache locality.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 8: HASHMAP             -->
+      <!-- ============================== -->
+      <section id="hashmap" class="content-section animate-in">
+        <h2><span class="icon">🗺️</span> HashMap</h2>
+
+        <div class="content-card">
+          <h3>What is HashMap?</h3>
+          <p><code>HashMap</code> stores data as <strong>key-value pairs</strong>. It uses <strong>hashing</strong> to provide O(1) average-time lookups, insertions, and deletions. Keys must be unique; values can be duplicated.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">HashMap</span>;
+<span class="kw">import</span> java.util.<span class="type">Map</span>;
+
+<span class="type">HashMap</span>&lt;<span class="type">String</span>, <span class="type">Integer</span>&gt; scores = <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;();
+
+<span class="cm">// put — add or update key-value pair</span>
+scores.<span class="fn">put</span>(<span class="str">"Alice"</span>, <span class="num">95</span>);
+scores.<span class="fn">put</span>(<span class="str">"Bob"</span>, <span class="num">87</span>);
+scores.<span class="fn">put</span>(<span class="str">"Charlie"</span>, <span class="num">92</span>);
+scores.<span class="fn">put</span>(<span class="str">"Alice"</span>, <span class="num">98</span>);  <span class="cm">// Updates Alice's score</span>
+
+<span class="cm">// get — retrieve value by key</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(scores.<span class="fn">get</span>(<span class="str">"Alice"</span>));   <span class="cm">// 98</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(scores.<span class="fn">get</span>(<span class="str">"Diana"</span>));   <span class="cm">// null (key not found)</span>
+
+<span class="cm">// getOrDefault — returns default if key not found</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(scores.<span class="fn">getOrDefault</span>(<span class="str">"Diana"</span>, <span class="num">0</span>)); <span class="cm">// 0</span>
+
+<span class="cm">// containsKey / containsValue</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(scores.<span class="fn">containsKey</span>(<span class="str">"Bob"</span>));    <span class="cm">// true</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(scores.<span class="fn">containsValue</span>(<span class="num">87</span>));     <span class="cm">// true</span>
+
+<span class="cm">// remove</span>
+scores.<span class="fn">remove</span>(<span class="str">"Bob"</span>);
+<span class="type">System</span>.out.<span class="fn">println</span>(scores.<span class="fn">size</span>()); <span class="cm">// 2</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Iterating Over HashMap</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">HashMap</span>&lt;<span class="type">String</span>, <span class="type">Integer</span>&gt; ages = <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;();
+ages.<span class="fn">put</span>(<span class="str">"Alice"</span>, <span class="num">25</span>);
+ages.<span class="fn">put</span>(<span class="str">"Bob"</span>, <span class="num">30</span>);
+ages.<span class="fn">put</span>(<span class="str">"Charlie"</span>, <span class="num">28</span>);
+
+<span class="cm">// 1. Using entrySet() — most common & efficient</span>
+<span class="kw">for</span> (<span class="type">Map</span>.<span class="type">Entry</span>&lt;<span class="type">String</span>, <span class="type">Integer</span>&gt; entry : ages.<span class="fn">entrySet</span>()) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(entry.<span class="fn">getKey</span>() + <span class="str">" → "</span> + entry.<span class="fn">getValue</span>());
+}
+
+<span class="cm">// 2. Using keySet()</span>
+<span class="kw">for</span> (<span class="type">String</span> key : ages.<span class="fn">keySet</span>()) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(key + <span class="str">" → "</span> + ages.<span class="fn">get</span>(key));
+}
+
+<span class="cm">// 3. Using values() only</span>
+<span class="kw">for</span> (<span class="type">Integer</span> value : ages.<span class="fn">values</span>()) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(value);
+}
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>How HashMap Works Internally — Collision Handling</h3>
+          <p>HashMap uses an <strong>array of buckets</strong>. Each key's <code>hashCode()</code> determines which bucket it goes into. When two keys hash to the same bucket, a <strong>collision</strong> occurs.</p>
+
+          <h4>Collision Resolution Strategy</h4>
+          <ul>
+            <li><strong>Java 7 and earlier:</strong> Each bucket holds a <strong>linked list</strong> of entries. On collision, the new entry is added to the list.</li>
+            <li><strong>Java 8 and later:</strong> When a bucket's linked list grows beyond <strong>8 entries</strong>, it converts to a <strong>balanced red-black tree</strong> for O(log n) lookup instead of O(n).</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">How Hashing Works</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+Key: "Alice"  →  hashCode(): 63650101  →  bucketIndex: 5
+Key: "Bob"    →  hashCode(): 66965    →  bucketIndex: 13
+Key: "Carol"  →  hashCode(): 65199651 →  bucketIndex: 5  ← COLLISION!
+
+Bucket[5]:  "Alice"=95  →  "Carol"=88  (linked list / tree)
+Bucket[13]: "Bob"=87
+</pre>
+          </div>
+
+          <div class="key-point">
+            <strong>🔑 Key Point:</strong> For HashMap to work correctly, objects used as keys must properly override both <code>hashCode()</code> and <code>equals()</code>. If two objects are <code>equal</code>, they must have the same <code>hashCode</code>.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Practical Example — Character Frequency Counter</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">public static</span> <span class="type">Map</span>&lt;<span class="type">Character</span>, <span class="type">Integer</span>&gt; <span class="fn">charFrequency</span>(<span class="type">String</span> str) {
+    <span class="type">Map</span>&lt;<span class="type">Character</span>, <span class="type">Integer</span>&gt; freq = <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;();
+    <span class="kw">for</span> (<span class="type">char</span> c : str.<span class="fn">toCharArray</span>()) {
+        freq.<span class="fn">put</span>(c, freq.<span class="fn">getOrDefault</span>(c, <span class="num">0</span>) + <span class="num">1</span>);
+    }
+    <span class="kw">return</span> freq;
+}
+
+<span class="cm">// Usage</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="fn">charFrequency</span>(<span class="str">"banana"</span>));
+<span class="cm">// {a=3, b=1, n=2}</span>
+</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- SECTION 9: HASHSET & TREESET   -->
+      <!-- ============================== -->
+      <section id="hashset-treeset" class="content-section animate-in">
+        <h2><span class="icon">🎯</span> HashSet &amp; TreeSet</h2>
+
+        <div class="content-card">
+          <h3>HashSet — No Duplicates</h3>
+          <p><code>HashSet</code> implements the <code>Set</code> interface, which guarantees <strong>no duplicate elements</strong>. It uses a <code>HashMap</code> internally to store elements (elements are stored as keys, with a dummy value).</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">HashSet</span>;
+
+<span class="type">HashSet</span>&lt;<span class="type">String</span>&gt; languages = <span class="kw">new</span> <span class="type">HashSet</span>&lt;&gt;();
+
+<span class="cm">// add — returns true if element was added</span>
+languages.<span class="fn">add</span>(<span class="str">"Java"</span>);       <span class="cm">// true</span>
+languages.<span class="fn">add</span>(<span class="str">"Python"</span>);     <span class="cm">// true</span>
+languages.<span class="fn">add</span>(<span class="str">"JavaScript"</span>); <span class="cm">// true</span>
+languages.<span class="fn">add</span>(<span class="str">"Java"</span>);       <span class="cm">// false — duplicate ignored!</span>
+
+<span class="type">System</span>.out.<span class="fn">println</span>(languages); <span class="cm">// [Java, JavaScript, Python]</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(languages.<span class="fn">size</span>()); <span class="cm">// 3</span>
+
+<span class="cm">// contains — O(1) lookup</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(languages.<span class="fn">contains</span>(<span class="str">"Java"</span>)); <span class="cm">// true</span>
+
+<span class="cm">// remove</span>
+languages.<span class="fn">remove</span>(<span class="str">"Python"</span>);
+<span class="type">System</span>.out.<span class="fn">println</span>(languages); <span class="cm">// [Java, JavaScript]</span>
+
+<span class="cm">// Iterate</span>
+<span class="kw">for</span> (<span class="type">String</span> lang : languages) {
+    <span class="type">System</span>.out.<span class="fn">println</span>(lang);
+}
+</pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> Use <code>HashSet</code> to quickly remove duplicates from a collection:<br>
+            <code>List&lt;Integer&gt; unique = new ArrayList&lt;&gt;(new HashSet&lt;&gt;(listWithDuplicates));</code>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>TreeSet — Sorted &amp; No Duplicates</h3>
+          <p><code>TreeSet</code> is a <code>Set</code> that stores elements in <strong>sorted (ascending) order</strong>. It uses a Red-Black Tree internally. Elements must implement <code>Comparable</code> or you must provide a <code>Comparator</code>.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">TreeSet</span>;
+
+<span class="type">TreeSet</span>&lt;<span class="type">Integer</span>&gt; numbers = <span class="kw">new</span> <span class="type">TreeSet</span>&lt;&gt;();
+numbers.<span class="fn">add</span>(<span class="num">42</span>);
+numbers.<span class="fn">add</span>(<span class="num">15</span>);
+numbers.<span class="fn">add</span>(<span class="num">8</span>);
+numbers.<span class="fn">add</span>(<span class="num">23</span>);
+numbers.<span class="fn">add</span>(<span class="num">42</span>);  <span class="cm">// duplicate — ignored</span>
+
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers);   <span class="cm">// [8, 15, 23, 42] — sorted!</span>
+
+<span class="cm">// Navigation methods</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">first</span>());   <span class="cm">// 8 (smallest)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">last</span>());    <span class="cm">// 42 (largest)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">lower</span>(<span class="num">23</span>));  <span class="cm">// 15 (strictly less than 23)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">higher</span>(<span class="num">23</span>)); <span class="cm">// 42 (strictly greater than 23)</span>
+
+<span class="cm">// subSet, headSet, tailSet</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">subSet</span>(<span class="num">10</span>, <span class="num">40</span>)); <span class="cm">// [15, 23]</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">headSet</span>(<span class="num">23</span>));    <span class="cm">// [8, 15]</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(numbers.<span class="fn">tailSet</span>(<span class="num">23</span>));    <span class="cm">// [23, 42]</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>HashSet vs TreeSet vs LinkedHashSet</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>HashSet</th>
+                  <th>TreeSet</th>
+                  <th>LinkedHashSet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ordering</strong></td>
+                  <td>No guaranteed order</td>
+                  <td>Sorted (natural/comparator)</td>
+                  <td>Insertion order</td>
+                </tr>
+                <tr>
+                  <td><strong>Null</strong></td>
+                  <td>Allows one null</td>
+                  <td>No null (throws NPE)</td>
+                  <td>Allows one null</td>
+                </tr>
+                <tr>
+                  <td><strong>Performance</strong></td>
+                  <td>O(1) — fastest</td>
+                  <td>O(log n)</td>
+                  <td>O(1) — slightly slower than HashSet</td>
+                </tr>
+                <tr>
+                  <td><strong>Internal Structure</strong></td>
+                  <td>HashMap</td>
+                  <td>Red-Black Tree</td>
+                  <td>LinkedHashMap</td>
+                </tr>
+                <tr>
+                  <td><strong>Use When</strong></td>
+                  <td>Fast lookup, no order needed</td>
+                  <td>Need sorted unique elements</td>
+                  <td>Unique + maintain insertion order</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- SECTION 10: COMPARABLE VS COMPARATOR   -->
+      <!-- ====================================== -->
+      <section id="comparable-comparator" class="content-section animate-in">
+        <h2><span class="icon">⚖️</span> Comparable vs Comparator</h2>
+
+        <div class="content-card">
+          <h3>Comparable — Natural Ordering</h3>
+          <p>The <code>Comparable</code> interface defines the <strong>natural ordering</strong> of objects. A class implements <code>Comparable&lt;T&gt;</code> and overrides <code>compareTo()</code> to define how its instances should be sorted by default.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">public class</span> <span class="type">Student</span> <span class="kw">implements</span> <span class="type">Comparable</span>&lt;<span class="type">Student</span>&gt; {
+    <span class="type">String</span> name;
+    <span class="type">int</span> marks;
+
+    <span class="kw">public</span> <span class="fn">Student</span>(<span class="type">String</span> name, <span class="type">int</span> marks) {
+        <span class="kw">this</span>.name = name;
+        <span class="kw">this</span>.marks = marks;
+    }
+
+    <span class="cm">// Natural ordering: by marks (ascending)</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="type">int</span> <span class="fn">compareTo</span>(<span class="type">Student</span> other) {
+        <span class="kw">return this</span>.marks - other.marks;
+        <span class="cm">// Negative → this comes first</span>
+        <span class="cm">// Zero     → equal</span>
+        <span class="cm">// Positive → other comes first</span>
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">toString</span>() {
+        <span class="kw">return</span> name + <span class="str">"("</span> + marks + <span class="str">")"</span>;
+    }
+}
+
+<span class="cm">// Usage</span>
+<span class="type">ArrayList</span>&lt;<span class="type">Student</span>&gt; students = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;();
+students.<span class="fn">add</span>(<span class="kw">new</span> <span class="type">Student</span>(<span class="str">"Alice"</span>, <span class="num">85</span>));
+students.<span class="fn">add</span>(<span class="kw">new</span> <span class="type">Student</span>(<span class="str">"Bob"</span>, <span class="num">92</span>));
+students.<span class="fn">add</span>(<span class="kw">new</span> <span class="type">Student</span>(<span class="str">"Charlie"</span>, <span class="num">78</span>));
+
+<span class="type">Collections</span>.<span class="fn">sort</span>(students);  <span class="cm">// Uses compareTo()</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(students);
+<span class="cm">// [Charlie(78), Alice(85), Bob(92)]</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Comparator — Custom Sorting</h3>
+          <p>The <code>Comparator</code> interface allows you to define <strong>multiple custom sorting strategies</strong> without modifying the original class. You create separate Comparator objects or use lambda expressions.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="kw">import</span> java.util.<span class="type">Comparator</span>;
+
+<span class="cm">// Method 1: Anonymous class</span>
+<span class="type">Comparator</span>&lt;<span class="type">Student</span>&gt; byName = <span class="kw">new</span> <span class="type">Comparator</span>&lt;<span class="type">Student</span>&gt;() {
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="type">int</span> <span class="fn">compare</span>(<span class="type">Student</span> a, <span class="type">Student</span> b) {
+        <span class="kw">return</span> a.name.<span class="fn">compareTo</span>(b.name);
+    }
+};
+
+<span class="cm">// Method 2: Lambda expression (Java 8+) — concise!</span>
+<span class="type">Comparator</span>&lt;<span class="type">Student</span>&gt; byNameLambda = (a, b) <span class="op">-&gt;</span> a.name.<span class="fn">compareTo</span>(b.name);
+
+<span class="cm">// Method 3: Method reference</span>
+<span class="type">Comparator</span>&lt;<span class="type">Student</span>&gt; byMarksDesc = <span class="type">Comparator</span>.<span class="fn">comparingInt</span>(s <span class="op">-&gt;</span> s.marks).<span class="fn">reversed</span>();
+
+<span class="cm">// Using the comparators</span>
+<span class="type">Collections</span>.<span class="fn">sort</span>(students, byNameLambda);
+<span class="type">System</span>.out.<span class="fn">println</span>(students);
+<span class="cm">// [Alice(85), Bob(92), Charlie(78)] — sorted by name</span>
+
+<span class="type">Collections</span>.<span class="fn">sort</span>(students, byMarksDesc);
+<span class="type">System</span>.out.<span class="fn">println</span>(students);
+<span class="cm">// [Bob(92), Alice(85), Charlie(78)] — sorted by marks descending</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Lambda Expressions for Sorting</h3>
+          <p>Lambda expressions make sorting incredibly concise in Java 8+:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+<span class="type">ArrayList</span>&lt;<span class="type">String</span>&gt; names = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;(
+    <span class="type">List</span>.<span class="fn">of</span>(<span class="str">"Charlie"</span>, <span class="str">"Alice"</span>, <span class="str">"Bob"</span>, <span class="str">"Diana"</span>)
+);
+
+<span class="cm">// Sort alphabetically</span>
+names.<span class="fn">sort</span>((a, b) <span class="op">-&gt;</span> a.<span class="fn">compareTo</span>(b));
+
+<span class="cm">// Sort by length</span>
+names.<span class="fn">sort</span>((a, b) <span class="op">-&gt;</span> a.<span class="fn">length</span>() - b.<span class="fn">length</span>());
+
+<span class="cm">// Sort by length descending</span>
+names.<span class="fn">sort</span>((a, b) <span class="op">-&gt;</span> b.<span class="fn">length</span>() - a.<span class="fn">length</span>());
+
+<span class="cm">// Using Comparator utility methods</span>
+names.<span class="fn">sort</span>(<span class="type">Comparator</span>.<span class="fn">naturalOrder</span>());        <span class="cm">// A-Z</span>
+names.<span class="fn">sort</span>(<span class="type">Comparator</span>.<span class="fn">reverseOrder</span>());        <span class="cm">// Z-A</span>
+names.<span class="fn">sort</span>(<span class="type">Comparator</span>.<span class="fn">comparingInt</span>(<span class="type">String</span>::length)); <span class="cm">// by length</span>
+</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Comparable vs Comparator — Summary</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Comparable</th>
+                  <th>Comparator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Package</strong></td>
+                  <td><code>java.lang</code></td>
+                  <td><code>java.util</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Method</strong></td>
+                  <td><code>compareTo(T o)</code></td>
+                  <td><code>compare(T a, T b)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Sorting Logic</strong></td>
+                  <td>Single (natural ordering)</td>
+                  <td>Multiple custom orderings</td>
+                </tr>
+                <tr>
+                  <td><strong>Modifies Class?</strong></td>
+                  <td>Yes (class implements it)</td>
+                  <td>No (separate class/lambda)</td>
+                </tr>
+                <tr>
+                  <td><strong>Usage</strong></td>
+                  <td><code>Collections.sort(list)</code></td>
+                  <td><code>Collections.sort(list, comp)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Lambda Friendly</strong></td>
+                  <td>No</td>
+                  <td>Yes (functional interface)</td>
+                </tr>
+                <tr>
+                  <td><strong>Best For</strong></td>
+                  <td>Default sort order of a class</td>
+                  <td>Flexible, context-specific sorting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="key-point">
+            <strong>🔑 Interview Rule:</strong> Use <code>Comparable</code> when there is a single, obvious natural ordering (e.g., numbers, dates). Use <code>Comparator</code> when you need to sort the same objects in different ways or when you can't modify the class.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- REVISION CHECKLIST             -->
+      <!-- ============================== -->
+      <section class="content-section animate-in">
+        <h2><span class="icon">✅</span> Revision Checklist</h2>
+
+        <div class="content-card">
+          <ul class="checklist">
+            <li>String is immutable — every modification creates a new object</li>
+            <li>String Pool optimizes memory by reusing string literals</li>
+            <li>Use <code>.equals()</code> for content comparison, not <code>==</code></li>
+            <li>Know all 15+ essential String methods and their return types</li>
+            <li>StringBuilder for single-threaded, StringBuffer for multi-threaded</li>
+            <li>Can reverse strings, check palindromes, count vowels, detect anagrams</li>
+            <li>Collection hierarchy: List, Set, Queue interfaces + Map separate</li>
+            <li>ArrayList for random access, LinkedList for frequent inserts at ends</li>
+            <li>HashMap stores key-value pairs with O(1) average lookups</li>
+            <li>HashSet guarantees no duplicates, TreeSet adds sorted order</li>
+            <li>Comparable for natural ordering, Comparator for custom sorting</li>
+            <li>Lambda expressions simplify Comparator usage in Java 8+</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- PAGE NAVIGATION               -->
+      <!-- ============================== -->
+      <div class="page-nav animate-in">
+        <a href="oops.html" class="prev">
+          <span class="nav-direction">← Previous</span>
+          <span class="nav-title">Object-Oriented Programming</span>
+        </a>
+        <a href="exception-handling.html" class="next">
+          <span class="nav-direction">Next →</span>
+          <span class="nav-title">Exception Handling</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">☕ <span class="gradient-text">JavaRevise</span> — TAP Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings &amp; Collections</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+      <p>&copy; 2025 JavaRevise — Built for revision purposes. TAP Academy Notes.</p>
+    </div>
+  </footer>
+
+  <script src="typewriter.js"></script>
+</body>
+</html>

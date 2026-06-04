@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Java Object-Oriented Programming revision — Classes, Objects, Inheritance, Polymorphism, Encapsulation, Abstraction, Constructors, and more. TAP Academy notes.">
+  <title>Object-Oriented Programming | JavaRevise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======== NAVIGATION ======== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">☕</div>
+        <span class="gradient-text">JavaRevise</span>
+      </a>
+      <input type="checkbox" id="nav-check">
+      <label for="nav-check" class="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html" class="active">OOP</a></li>
+        <li><a href="strings-collections.html">Strings</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ======== MAIN CONTENT ======== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb animate-in">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span class="current">Object-Oriented Programming</span>
+      </nav>
+
+      <!-- Page Hero -->
+      <section class="page-hero animate-in">
+        <div class="page-icon">🧱</div>
+        <h1><span class="gradient-text">Object-Oriented Programming</span></h1>
+        <p class="page-description">
+          Master the four pillars of OOP — <strong>Encapsulation</strong>, <strong>Inheritance</strong>,
+          <strong>Polymorphism</strong>, and <strong>Abstraction</strong>. These concepts form the backbone
+          of Java and are essential for writing clean, reusable, and maintainable code.
+        </p>
+      </section>
+
+      <!-- Quick Nav -->
+      <nav class="quick-nav animate-in animate-in-delay-1">
+        <p class="quick-nav-title">📌 On this page</p>
+        <ul>
+          <li><a href="#classes-objects">Classes &amp; Objects</a></li>
+          <li><a href="#constructors">Constructors</a></li>
+          <li><a href="#this-keyword">this Keyword</a></li>
+          <li><a href="#static-keyword">static Keyword</a></li>
+          <li><a href="#encapsulation">Encapsulation</a></li>
+          <li><a href="#inheritance">Inheritance</a></li>
+          <li><a href="#polymorphism">Polymorphism</a></li>
+          <li><a href="#abstraction">Abstraction</a></li>
+          <li><a href="#object-class">Object Class Methods</a></li>
+        </ul>
+      </nav>
+
+
+      <!-- ======================== SECTION 1: CLASSES & OBJECTS ======================== -->
+      <section id="classes-objects" class="content-section animate-in animate-in-delay-2">
+        <h2><span class="icon">📦</span> Classes &amp; Objects</h2>
+
+        <div class="content-card">
+          <h3>What is a Class?</h3>
+          <p>
+            A <strong>class</strong> is a blueprint or template for creating objects. It defines the
+            <em>properties</em> (instance variables) and <em>behaviours</em> (methods) that objects of that
+            type will have. A class itself does not occupy memory for its data — only objects do.
+          </p>
+
+          <h4>Class Syntax</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// Defining a class</span>
+<span class="kw">public class</span> <span class="type">Car</span> {
+    <span class="cm">// Instance variables (state)</span>
+    <span class="type">String</span> brand;
+    <span class="type">String</span> color;
+    <span class="kw">int</span> speed;
+
+    <span class="cm">// Method (behaviour)</span>
+    <span class="kw">public void</span> <span class="fn">accelerate</span>() {
+        speed <span class="op">+=</span> <span class="num">10</span>;
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Speed is now: "</span> <span class="op">+</span> speed);
+    }
+
+    <span class="kw">public void</span> <span class="fn">brake</span>() {
+        speed <span class="op">-=</span> <span class="num">10</span>;
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Speed reduced to: "</span> <span class="op">+</span> speed);
+    }
+}</pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Creating Objects — The <code>new</code> Keyword</h3>
+          <p>
+            An <strong>object</strong> is an instance of a class. You create objects using the
+            <code>new</code> keyword, which allocates memory on the <strong>heap</strong> and returns
+            a reference that is stored on the <strong>stack</strong>.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// Creating objects of Car class</span>
+        <span class="type">Car</span> myCar <span class="op">=</span> <span class="kw">new</span> <span class="type">Car</span>();    <span class="cm">// object created on heap</span>
+        myCar.brand <span class="op">=</span> <span class="str">"Toyota"</span>;
+        myCar.color <span class="op">=</span> <span class="str">"Red"</span>;
+        myCar.<span class="fn">accelerate</span>();          <span class="cm">// Speed is now: 10</span>
+
+        <span class="type">Car</span> anotherCar <span class="op">=</span> <span class="kw">new</span> <span class="type">Car</span>();
+        anotherCar.brand <span class="op">=</span> <span class="str">"Honda"</span>;
+        anotherCar.<span class="fn">accelerate</span>();     <span class="cm">// Speed is now: 10 (separate object)</span>
+    }
+}</pre>
+          </div>
+
+          <h4>Memory Model — Stack vs Heap</h4>
+          <ul>
+            <li><strong>Stack:</strong> Stores local variables, method calls, and <em>references</em> to objects. Each thread has its own stack. LIFO order.</li>
+            <li><strong>Heap:</strong> Stores the actual <em>objects</em> created with <code>new</code>. Shared across all threads. Managed by the Garbage Collector.</li>
+            <li><strong>Reference variable</strong> <code>myCar</code> lives on the stack; the actual <code>Car</code> object lives on the heap.</li>
+          </ul>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> When you assign one reference to another (<code>Car c2 = c1;</code>),
+            both references point to the <em>same</em> object on the heap — no new object is created.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 2: CONSTRUCTORS ======================== -->
+      <section id="constructors" class="content-section animate-in">
+        <h2><span class="icon">🔨</span> Constructors</h2>
+
+        <div class="content-card">
+          <h3>What is a Constructor?</h3>
+          <p>
+            A constructor is a special method that is called automatically when an object is created.
+            It has the <strong>same name as the class</strong> and <strong>no return type</strong> (not even <code>void</code>).
+          </p>
+
+          <h4>Default Constructor</h4>
+          <p>If you don't write any constructor, Java provides a <strong>default no-arg constructor</strong> that initializes fields to their default values (<code>0</code>, <code>null</code>, <code>false</code>).</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Student</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> age;
+
+    <span class="cm">// Default constructor (provided by Java if none written)</span>
+    <span class="kw">public</span> <span class="fn">Student</span>() {
+        name <span class="op">=</span> <span class="str">"Unknown"</span>;
+        age <span class="op">=</span> <span class="num">0</span>;
+    }
+}</pre>
+          </div>
+
+          <h4>Parameterized Constructor</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Student</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> age;
+
+    <span class="cm">// Parameterized constructor</span>
+    <span class="kw">public</span> <span class="fn">Student</span>(<span class="type">String</span> name, <span class="kw">int</span> age) {
+        <span class="kw">this</span>.name <span class="op">=</span> name;   <span class="cm">// 'this' resolves ambiguity</span>
+        <span class="kw">this</span>.age <span class="op">=</span> age;
+    }
+}
+
+<span class="cm">// Usage:</span>
+<span class="type">Student</span> s1 <span class="op">=</span> <span class="kw">new</span> <span class="type">Student</span>(<span class="str">"Alice"</span>, <span class="num">22</span>);</pre>
+          </div>
+
+          <h4>Copy Constructor</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Student</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> age;
+
+    <span class="cm">// Copy constructor — creates a new object from existing one</span>
+    <span class="kw">public</span> <span class="fn">Student</span>(<span class="type">Student</span> other) {
+        <span class="kw">this</span>.name <span class="op">=</span> other.name;
+        <span class="kw">this</span>.age <span class="op">=</span> other.age;
+    }
+}
+
+<span class="type">Student</span> s1 <span class="op">=</span> <span class="kw">new</span> <span class="type">Student</span>(<span class="str">"Bob"</span>, <span class="num">20</span>);
+<span class="type">Student</span> s2 <span class="op">=</span> <span class="kw">new</span> <span class="type">Student</span>(s1);  <span class="cm">// s2 is a copy of s1</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Constructor Overloading &amp; Chaining</h3>
+          <p>
+            You can have <strong>multiple constructors</strong> with different parameter lists (overloading).
+            Use <code>this()</code> to call one constructor from another (chaining) — it must be the
+            <strong>first statement</strong>.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Employee</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> id;
+    <span class="kw">double</span> salary;
+
+    <span class="cm">// Constructor 1: No-arg</span>
+    <span class="kw">public</span> <span class="fn">Employee</span>() {
+        <span class="kw">this</span>(<span class="str">"Unknown"</span>, <span class="num">0</span>, <span class="num">30000.0</span>);  <span class="cm">// chains to Constructor 3</span>
+    }
+
+    <span class="cm">// Constructor 2: Name only</span>
+    <span class="kw">public</span> <span class="fn">Employee</span>(<span class="type">String</span> name) {
+        <span class="kw">this</span>(name, <span class="num">0</span>, <span class="num">30000.0</span>);       <span class="cm">// chains to Constructor 3</span>
+    }
+
+    <span class="cm">// Constructor 3: All fields</span>
+    <span class="kw">public</span> <span class="fn">Employee</span>(<span class="type">String</span> name, <span class="kw">int</span> id, <span class="kw">double</span> salary) {
+        <span class="kw">this</span>.name <span class="op">=</span> name;
+        <span class="kw">this</span>.id <span class="op">=</span> id;
+        <span class="kw">this</span>.salary <span class="op">=</span> salary;
+    }
+}</pre>
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ Warning:</strong> <code>this()</code> must be the <strong>first statement</strong>
+            in a constructor. You cannot use both <code>this()</code> and <code>super()</code> in the
+            same constructor.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 3: this KEYWORD ======================== -->
+      <section id="this-keyword" class="content-section animate-in">
+        <h2><span class="icon">👉</span> The <code>this</code> Keyword</h2>
+
+        <div class="content-card">
+          <h3>Uses of <code>this</code></h3>
+          <p>
+            The <code>this</code> keyword refers to the <strong>current object</strong> — the instance
+            on which the method or constructor was invoked.
+          </p>
+          <ul>
+            <li><strong>Resolve ambiguity</strong> — when parameter names match field names</li>
+            <li><strong>Call another constructor</strong> — <code>this()</code> for constructor chaining</li>
+            <li><strong>Pass current object</strong> — <code>someMethod(this)</code></li>
+            <li><strong>Return current object</strong> — enables method chaining (fluent API)</li>
+          </ul>
+
+          <h4>Returning the Current Object (Fluent API Pattern)</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Builder</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> age;
+
+    <span class="kw">public</span> <span class="type">Builder</span> <span class="fn">setName</span>(<span class="type">String</span> name) {
+        <span class="kw">this</span>.name <span class="op">=</span> name;
+        <span class="kw">return this</span>;        <span class="cm">// returns current object</span>
+    }
+
+    <span class="kw">public</span> <span class="type">Builder</span> <span class="fn">setAge</span>(<span class="kw">int</span> age) {
+        <span class="kw">this</span>.age <span class="op">=</span> age;
+        <span class="kw">return this</span>;        <span class="cm">// returns current object</span>
+    }
+}
+
+<span class="cm">// Fluent usage — method chaining</span>
+<span class="type">Builder</span> b <span class="op">=</span> <span class="kw">new</span> <span class="type">Builder</span>().<span class="fn">setName</span>(<span class="str">"Alice"</span>).<span class="fn">setAge</span>(<span class="num">25</span>);</pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> The fluent API pattern (returning <code>this</code>) is widely used
+            in builder patterns, StringBuilder, and many frameworks like Mockito and Spring.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 4: static KEYWORD ======================== -->
+      <section id="static-keyword" class="content-section animate-in">
+        <h2><span class="icon">⚡</span> The <code>static</code> Keyword</h2>
+
+        <div class="content-card">
+          <h3>Static Variables (Class Variables)</h3>
+          <p>
+            A <code>static</code> variable belongs to the <strong>class</strong>, not to any particular
+            object. All instances share the same copy. It's stored in the <strong>Method Area</strong>
+            (or Metaspace in Java 8+).
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Counter</span> {
+    <span class="kw">static int</span> count <span class="op">=</span> <span class="num">0</span>;   <span class="cm">// shared by all objects</span>
+    <span class="type">String</span> name;
+
+    <span class="kw">public</span> <span class="fn">Counter</span>(<span class="type">String</span> name) {
+        <span class="kw">this</span>.name <span class="op">=</span> name;
+        count<span class="op">++</span>;                <span class="cm">// incremented for every object</span>
+    }
+}
+
+<span class="type">Counter</span> c1 <span class="op">=</span> <span class="kw">new</span> <span class="type">Counter</span>(<span class="str">"A"</span>);   <span class="cm">// count = 1</span>
+<span class="type">Counter</span> c2 <span class="op">=</span> <span class="kw">new</span> <span class="type">Counter</span>(<span class="str">"B"</span>);   <span class="cm">// count = 2</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(<span class="type">Counter</span>.count);  <span class="cm">// 2 — accessed via class name</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Static Methods</h3>
+          <p>
+            A <code>static</code> method belongs to the class and can be called <strong>without creating
+            an object</strong>. It <strong>cannot access</strong> instance variables or <code>this</code>.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">MathUtils</span> {
+    <span class="kw">public static int</span> <span class="fn">square</span>(<span class="kw">int</span> n) {
+        <span class="kw">return</span> n <span class="op">*</span> n;
+    }
+
+    <span class="kw">public static int</span> <span class="fn">max</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        <span class="kw">return</span> (a <span class="op">></span> b) <span class="op">?</span> a <span class="op">:</span> b;
+    }
+}
+
+<span class="cm">// Called directly on the class — no object needed</span>
+<span class="kw">int</span> result <span class="op">=</span> <span class="type">MathUtils</span>.<span class="fn">square</span>(<span class="num">5</span>);   <span class="cm">// 25</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Static Blocks</h3>
+          <p>
+            A <code>static</code> block runs <strong>once</strong> when the class is first loaded into
+            memory, <em>before</em> any object is created or any static method is called. Useful for
+            initializing static variables with complex logic.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Config</span> {
+    <span class="kw">static</span> <span class="type">String</span> dbUrl;
+    <span class="kw">static</span> <span class="type">String</span> dbUser;
+
+    <span class="cm">// Static block — executes once when class is loaded</span>
+    <span class="kw">static</span> {
+        dbUrl <span class="op">=</span> <span class="str">"jdbc:mysql://localhost:3306/mydb"</span>;
+        dbUser <span class="op">=</span> <span class="str">"admin"</span>;
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Config loaded!"</span>);
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <strong>💡 Key Point — When to use <code>static</code>:</strong>
+            <ul>
+              <li>Utility/helper methods that don't depend on object state → <code>static</code> method</li>
+              <li>Constants shared by all instances → <code>static final</code> variable</li>
+              <li>Counting instances or shared resources → <code>static</code> variable</li>
+              <li>One-time initialization → <code>static</code> block</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 5: ENCAPSULATION ======================== -->
+      <section id="encapsulation" class="content-section animate-in">
+        <h2><span class="icon">🔒</span> Encapsulation</h2>
+
+        <div class="content-card">
+          <h3>What is Encapsulation?</h3>
+          <p>
+            Encapsulation is the practice of <strong>bundling data (fields) and methods that operate on
+            that data</strong> into a single unit (class), and <strong>restricting direct access</strong>
+            to the data by making fields <code>private</code>. Access is provided through
+            <code>public</code> getter and setter methods.
+          </p>
+          <p>
+            <strong>Real-world analogy:</strong> Think of a capsule — the medicine is enclosed inside.
+            You don't interact with the medicine directly; you consume the capsule. Similarly, internal
+            data is hidden behind controlled methods.
+          </p>
+
+          <h4>Encapsulation in Code</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">BankAccount</span> {
+    <span class="cm">// Private fields — hidden from outside</span>
+    <span class="kw">private</span> <span class="type">String</span> accountHolder;
+    <span class="kw">private double</span> balance;
+
+    <span class="cm">// Constructor</span>
+    <span class="kw">public</span> <span class="fn">BankAccount</span>(<span class="type">String</span> accountHolder, <span class="kw">double</span> balance) {
+        <span class="kw">this</span>.accountHolder <span class="op">=</span> accountHolder;
+        <span class="kw">this</span>.balance <span class="op">=</span> balance;
+    }
+
+    <span class="cm">// Getter — controlled read access</span>
+    <span class="kw">public double</span> <span class="fn">getBalance</span>() {
+        <span class="kw">return</span> balance;
+    }
+
+    <span class="cm">// Setter — controlled write access with validation</span>
+    <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="kw">double</span> amount) {
+        <span class="kw">if</span> (amount <span class="op">></span> <span class="num">0</span>) {
+            balance <span class="op">+=</span> amount;
+        } <span class="kw">else</span> {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Invalid deposit amount!"</span>);
+        }
+    }
+
+    <span class="kw">public void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amount) {
+        <span class="kw">if</span> (amount <span class="op">></span> <span class="num">0</span> <span class="op">&amp;&amp;</span> amount <span class="op">&lt;=</span> balance) {
+            balance <span class="op">-=</span> amount;
+        } <span class="kw">else</span> {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Insufficient balance or invalid amount!"</span>);
+        }
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <strong>💡 Benefits of Encapsulation:</strong>
+            <ul>
+              <li><strong>Data Hiding</strong> — internal implementation details are hidden</li>
+              <li><strong>Validation</strong> — setters can validate data before modifying fields</li>
+              <li><strong>Flexibility</strong> — internal implementation can change without breaking code</li>
+              <li><strong>Read-only / Write-only</strong> — you can provide only getters or only setters</li>
+              <li><strong>Increased Security</strong> — prevents unauthorized access to sensitive data</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 6: INHERITANCE ======================== -->
+      <section id="inheritance" class="content-section animate-in">
+        <h2><span class="icon">🧬</span> Inheritance</h2>
+
+        <div class="content-card">
+          <h3>What is Inheritance?</h3>
+          <p>
+            Inheritance allows a <strong>child class</strong> (subclass) to acquire the properties and
+            methods of a <strong>parent class</strong> (superclass) using the <code>extends</code>
+            keyword. It promotes <strong>code reusability</strong> and establishes an <strong>IS-A</strong>
+            relationship.
+          </p>
+
+          <h4>Inheritance Hierarchy (Text Diagram)</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Hierarchy</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre>
+              <span class="type">Object</span>             <span class="cm">← Root of all Java classes</span>
+                │
+            <span class="type">Animal</span>              <span class="cm">← Parent class</span>
+           ┌───┴───┐
+        <span class="type">Dog</span>       <span class="type">Cat</span>         <span class="cm">← Single Inheritance</span>
+         │
+    <span class="type">Puppy</span>                    <span class="cm">← Multi-level Inheritance</span>
+
+    <span class="cm">Hierarchical: Animal → Dog, Animal → Cat</span>
+    <span class="cm">Multi-level:  Animal → Dog → Puppy</span>
+    <span class="cm">❌ Multiple Inheritance (via classes) NOT supported in Java</span>
+</pre>
+          </div>
+
+          <h4>Types of Inheritance in Java</h4>
+          <ul>
+            <li><strong>Single Inheritance:</strong> One child extends one parent</li>
+            <li><strong>Multi-level Inheritance:</strong> A → B → C (chain)</li>
+            <li><strong>Hierarchical Inheritance:</strong> Multiple children extend one parent</li>
+            <li><strong>Multiple Inheritance:</strong> NOT supported via classes (use interfaces instead)</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>Basic Inheritance Example</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// Parent class (Superclass)</span>
+<span class="kw">public class</span> <span class="type">Animal</span> {
+    <span class="type">String</span> name;
+
+    <span class="kw">public void</span> <span class="fn">eat</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(name <span class="op">+</span> <span class="str">" is eating."</span>);
+    }
+
+    <span class="kw">public void</span> <span class="fn">sleep</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(name <span class="op">+</span> <span class="str">" is sleeping."</span>);
+    }
+}
+
+<span class="cm">// Child class (Subclass)</span>
+<span class="kw">public class</span> <span class="type">Dog</span> <span class="kw">extends</span> <span class="type">Animal</span> {
+
+    <span class="kw">public void</span> <span class="fn">bark</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(name <span class="op">+</span> <span class="str">" is barking! Woof!"</span>);
+    }
+}
+
+<span class="cm">// Usage</span>
+<span class="type">Dog</span> d <span class="op">=</span> <span class="kw">new</span> <span class="type">Dog</span>();
+d.name <span class="op">=</span> <span class="str">"Buddy"</span>;
+d.<span class="fn">eat</span>();     <span class="cm">// Inherited from Animal</span>
+d.<span class="fn">sleep</span>();   <span class="cm">// Inherited from Animal</span>
+d.<span class="fn">bark</span>();    <span class="cm">// Dog's own method</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>The <code>super</code> Keyword &amp; <code>super()</code></h3>
+          <p>
+            <code>super</code> refers to the <strong>parent class object</strong>. Use it to access parent
+            fields, methods, or constructors.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Animal</span> {
+    <span class="type">String</span> type;
+
+    <span class="kw">public</span> <span class="fn">Animal</span>(<span class="type">String</span> type) {
+        <span class="kw">this</span>.type <span class="op">=</span> type;
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Animal constructor: "</span> <span class="op">+</span> type);
+    }
+
+    <span class="kw">public void</span> <span class="fn">sound</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Some generic sound"</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="type">Cat</span> <span class="kw">extends</span> <span class="type">Animal</span> {
+    <span class="type">String</span> breed;
+
+    <span class="kw">public</span> <span class="fn">Cat</span>(<span class="type">String</span> type, <span class="type">String</span> breed) {
+        <span class="kw">super</span>(type);          <span class="cm">// calls Animal(type) — MUST be first line</span>
+        <span class="kw">this</span>.breed <span class="op">=</span> breed;
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">sound</span>() {
+        <span class="kw">super</span>.<span class="fn">sound</span>();         <span class="cm">// calls parent's sound() first</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Meow! Meow!"</span>);
+    }
+}</pre>
+          </div>
+
+          <div class="key-point">
+            <strong>💡 Key Point:</strong> If the parent class has no no-arg constructor, the child class
+            <strong>must</strong> explicitly call <code>super(args)</code> in its constructor. Otherwise,
+            the compiler will give an error.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Method Overriding &amp; <code>@Override</code></h3>
+          <p>
+            <strong>Method overriding</strong> occurs when a subclass provides its own implementation
+            of a method already defined in the parent class.
+          </p>
+          <ul>
+            <li>Method name, parameters, and return type must be the <strong>same</strong></li>
+            <li>Access modifier cannot be <strong>more restrictive</strong> than the parent</li>
+            <li><code>static</code>, <code>final</code>, and <code>private</code> methods <strong>cannot</strong> be overridden</li>
+            <li>Always use <code>@Override</code> annotation — the compiler will catch mistakes</li>
+          </ul>
+
+          <div class="warning-box">
+            <strong>⚠️ Warning:</strong> <code>@Override</code> is optional but highly recommended.
+            Without it, a typo in the method name will create a <em>new</em> method instead of overriding
+            the parent method — a silent bug!
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 7: POLYMORPHISM ======================== -->
+      <section id="polymorphism" class="content-section animate-in">
+        <h2><span class="icon">🎭</span> Polymorphism</h2>
+
+        <div class="content-card">
+          <h3>Compile-Time Polymorphism (Method Overloading)</h3>
+          <p>
+            <strong>Method overloading</strong> means having multiple methods with the <strong>same name</strong>
+            but <strong>different parameter lists</strong> (different number, types, or order of parameters).
+            Resolved at <strong>compile time</strong>.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Calculator</span> {
+    <span class="cm">// Overloaded add() methods</span>
+    <span class="kw">public int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        <span class="kw">return</span> a <span class="op">+</span> b;
+    }
+
+    <span class="kw">public double</span> <span class="fn">add</span>(<span class="kw">double</span> a, <span class="kw">double</span> b) {
+        <span class="kw">return</span> a <span class="op">+</span> b;
+    }
+
+    <span class="kw">public int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c) {
+        <span class="kw">return</span> a <span class="op">+</span> b <span class="op">+</span> c;
+    }
+}
+
+<span class="type">Calculator</span> calc <span class="op">=</span> <span class="kw">new</span> <span class="type">Calculator</span>();
+calc.<span class="fn">add</span>(<span class="num">2</span>, <span class="num">3</span>);          <span class="cm">// calls int version → 5</span>
+calc.<span class="fn">add</span>(<span class="num">2.5</span>, <span class="num">3.5</span>);      <span class="cm">// calls double version → 6.0</span>
+calc.<span class="fn">add</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>);       <span class="cm">// calls 3-param version → 6</span></pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> Overloading is <strong>NOT</strong> determined by return type alone.
+            Two methods with the same name and same parameters but different return types will cause a
+            <strong>compile error</strong>.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Runtime Polymorphism (Method Overriding)</h3>
+          <p>
+            When a parent reference holds a child object, the <strong>overridden method</strong> in the
+            child class is called at runtime. This is called <strong>dynamic method dispatch</strong>.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">class</span> <span class="type">Shape</span> {
+    <span class="kw">public void</span> <span class="fn">draw</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Drawing a shape"</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="type">Circle</span> <span class="kw">extends</span> <span class="type">Shape</span> {
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">draw</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Drawing a circle ⭕"</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="type">Rectangle</span> <span class="kw">extends</span> <span class="type">Shape</span> {
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">draw</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Drawing a rectangle ▭"</span>);
+    }
+}
+
+<span class="cm">// Runtime polymorphism — parent reference, child object</span>
+<span class="type">Shape</span> s1 <span class="op">=</span> <span class="kw">new</span> <span class="type">Circle</span>();      <span class="cm">// Upcasting</span>
+<span class="type">Shape</span> s2 <span class="op">=</span> <span class="kw">new</span> <span class="type">Rectangle</span>();   <span class="cm">// Upcasting</span>
+
+s1.<span class="fn">draw</span>();  <span class="cm">// "Drawing a circle ⭕"   — decided at runtime</span>
+s2.<span class="fn">draw</span>();  <span class="cm">// "Drawing a rectangle ▭" — decided at runtime</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Upcasting, Downcasting &amp; <code>instanceof</code></h3>
+          <p>
+            <strong>Upcasting</strong> (child → parent) happens automatically. <strong>Downcasting</strong>
+            (parent → child) must be done explicitly and can throw <code>ClassCastException</code> at runtime.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="cm">// Upcasting (implicit) — always safe</span>
+<span class="type">Animal</span> a <span class="op">=</span> <span class="kw">new</span> <span class="type">Dog</span>();          <span class="cm">// Dog IS-A Animal</span>
+
+<span class="cm">// Downcasting (explicit) — use instanceof check first!</span>
+<span class="kw">if</span> (a <span class="kw">instanceof</span> <span class="type">Dog</span>) {
+    <span class="type">Dog</span> d <span class="op">=</span> (<span class="type">Dog</span>) a;             <span class="cm">// Safe downcast</span>
+    d.<span class="fn">bark</span>();
+}
+
+<span class="cm">// Java 16+ pattern matching for instanceof</span>
+<span class="kw">if</span> (a <span class="kw">instanceof</span> <span class="type">Dog</span> d) {      <span class="cm">// auto-cast into variable d</span>
+    d.<span class="fn">bark</span>();
+}</pre>
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ Warning:</strong> Always check with <code>instanceof</code> before downcasting.
+            A wrong downcast like <code>(Cat) dogRef</code> will compile but throw
+            <code>ClassCastException</code> at runtime!
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 8: ABSTRACTION ======================== -->
+      <section id="abstraction" class="content-section animate-in">
+        <h2><span class="icon">🎨</span> Abstraction</h2>
+
+        <div class="content-card">
+          <h3>Abstract Classes</h3>
+          <p>
+            An <code>abstract</code> class <strong>cannot be instantiated</strong>. It can contain both
+            <strong>abstract methods</strong> (no body) and <strong>concrete methods</strong> (with body).
+            Subclasses <em>must</em> implement all abstract methods.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public abstract class</span> <span class="type">Vehicle</span> {
+    <span class="type">String</span> brand;
+
+    <span class="cm">// Abstract method — no body, must be implemented by child</span>
+    <span class="kw">public abstract void</span> <span class="fn">start</span>();
+
+    <span class="cm">// Concrete method — has a body, can be inherited directly</span>
+    <span class="kw">public void</span> <span class="fn">stop</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(brand <span class="op">+</span> <span class="str">" stopped."</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="type">Bike</span> <span class="kw">extends</span> <span class="type">Vehicle</span> {
+    <span class="kw">public</span> <span class="fn">Bike</span>(<span class="type">String</span> brand) {
+        <span class="kw">this</span>.brand <span class="op">=</span> brand;
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">start</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(brand <span class="op">+</span> <span class="str">" kick-started! 🏍️"</span>);
+    }
+}
+
+<span class="cm">// Vehicle v = new Vehicle();  ❌ Cannot instantiate abstract class!</span>
+<span class="type">Vehicle</span> v <span class="op">=</span> <span class="kw">new</span> <span class="type">Bike</span>(<span class="str">"Honda"</span>);
+v.<span class="fn">start</span>();   <span class="cm">// "Honda kick-started! 🏍️"</span>
+v.<span class="fn">stop</span>();    <span class="cm">// "Honda stopped."</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Interfaces</h3>
+          <p>
+            An <code>interface</code> defines a <strong>contract</strong> — a set of abstract methods
+            that implementing classes must provide. Since Java 8, interfaces can also have
+            <code>default</code> and <code>static</code> methods.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public interface</span> <span class="type">Flyable</span> {
+    <span class="cm">// Abstract method (implicitly public abstract)</span>
+    <span class="kw">void</span> <span class="fn">fly</span>();
+
+    <span class="cm">// Default method (Java 8+) — has a body</span>
+    <span class="kw">default void</span> <span class="fn">land</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Landing safely..."</span>);
+    }
+
+    <span class="cm">// Static method (Java 8+)</span>
+    <span class="kw">static void</span> <span class="fn">info</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Flyable interface v1.0"</span>);
+    }
+}
+
+<span class="kw">public interface</span> <span class="type">Swimmable</span> {
+    <span class="kw">void</span> <span class="fn">swim</span>();
+}
+
+<span class="cm">// A class can implement MULTIPLE interfaces</span>
+<span class="kw">public class</span> <span class="type">Duck</span> <span class="kw">implements</span> <span class="type">Flyable</span>, <span class="type">Swimmable</span> {
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">fly</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Duck is flying! 🦆"</span>);
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">swim</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Duck is swimming! 🏊"</span>);
+    }
+}
+
+<span class="type">Duck</span> d <span class="op">=</span> <span class="kw">new</span> <span class="type">Duck</span>();
+d.<span class="fn">fly</span>();    <span class="cm">// "Duck is flying! 🦆"</span>
+d.<span class="fn">swim</span>();   <span class="cm">// "Duck is swimming! 🏊"</span>
+d.<span class="fn">land</span>();   <span class="cm">// "Landing safely..." — default method inherited</span></pre>
+          </div>
+
+          <h4>Functional Interfaces (Java 8+)</h4>
+          <p>
+            An interface with <strong>exactly one abstract method</strong> is a <strong>functional
+            interface</strong>. It can be used with <strong>lambda expressions</strong>.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="ann">@FunctionalInterface</span>
+<span class="kw">public interface</span> <span class="type">Greetable</span> {
+    <span class="kw">void</span> <span class="fn">greet</span>(<span class="type">String</span> name);
+}
+
+<span class="cm">// Using lambda expression</span>
+<span class="type">Greetable</span> g <span class="op">=</span> (name) <span class="op">-></span> <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, "</span> <span class="op">+</span> name <span class="op">+</span> <span class="str">"!"</span>);
+g.<span class="fn">greet</span>(<span class="str">"Alice"</span>);   <span class="cm">// "Hello, Alice!"</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Abstract Class vs Interface — Comparison</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Abstract Class</th>
+                  <th>Interface</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Instantiation</td>
+                  <td>❌ Cannot instantiate</td>
+                  <td>❌ Cannot instantiate</td>
+                </tr>
+                <tr>
+                  <td>Abstract methods</td>
+                  <td>✅ Can have</td>
+                  <td>✅ Can have (all are by default)</td>
+                </tr>
+                <tr>
+                  <td>Concrete methods</td>
+                  <td>✅ Can have</td>
+                  <td>✅ Via <code>default</code> methods (Java 8+)</td>
+                </tr>
+                <tr>
+                  <td>Constructors</td>
+                  <td>✅ Can have</td>
+                  <td>❌ Cannot have</td>
+                </tr>
+                <tr>
+                  <td>Instance variables</td>
+                  <td>✅ Any access modifier</td>
+                  <td>❌ Only <code>public static final</code> (constants)</td>
+                </tr>
+                <tr>
+                  <td>Multiple inheritance</td>
+                  <td>❌ Single class only</td>
+                  <td>✅ A class can implement multiple interfaces</td>
+                </tr>
+                <tr>
+                  <td>Access modifiers</td>
+                  <td>All (public, private, protected, default)</td>
+                  <td>Methods are <code>public</code> by default</td>
+                </tr>
+                <tr>
+                  <td>When to use</td>
+                  <td>Shared state + partial implementation</td>
+                  <td>Define a contract / capability</td>
+                </tr>
+                <tr>
+                  <td>Keyword</td>
+                  <td><code>extends</code></td>
+                  <td><code>implements</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Tip:</strong> Use an <strong>abstract class</strong> when classes share common
+            state/code. Use an <strong>interface</strong> when you want to define a capability (e.g.,
+            <code>Comparable</code>, <code>Serializable</code>). In modern Java, prefer interfaces
+            when possible.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== SECTION 9: OBJECT CLASS METHODS ======================== -->
+      <section id="object-class" class="content-section animate-in">
+        <h2><span class="icon">🏛️</span> Object Class Methods</h2>
+
+        <div class="content-card">
+          <h3>The <code>java.lang.Object</code> Class</h3>
+          <p>
+            Every class in Java <strong>implicitly extends</strong> <code>java.lang.Object</code>.
+            It provides several fundamental methods that you can (and should) override.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h3><code>toString()</code></h3>
+          <p>
+            Returns a string representation of the object. By default, it returns the class name +
+            <code>@</code> + hash code in hex. <strong>Always override</strong> it for meaningful output.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Person</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> age;
+
+    <span class="kw">public</span> <span class="fn">Person</span>(<span class="type">String</span> name, <span class="kw">int</span> age) {
+        <span class="kw">this</span>.name <span class="op">=</span> name;
+        <span class="kw">this</span>.age <span class="op">=</span> age;
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">toString</span>() {
+        <span class="kw">return</span> <span class="str">"Person{name='"</span> <span class="op">+</span> name <span class="op">+</span> <span class="str">"', age="</span> <span class="op">+</span> age <span class="op">+</span> <span class="str">"}"</span>;
+    }
+}
+
+<span class="type">Person</span> p <span class="op">=</span> <span class="kw">new</span> <span class="type">Person</span>(<span class="str">"Alice"</span>, <span class="num">25</span>);
+<span class="type">System</span>.out.<span class="fn">println</span>(p);  <span class="cm">// "Person{name='Alice', age=25}"</span>
+<span class="cm">// Without override: "Person@1b6d3586"</span></pre>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3><code>equals()</code> and <code>hashCode()</code></h3>
+          <p>
+            <code>equals()</code> checks <strong>logical equality</strong> of two objects (by default
+            it checks reference equality, same as <code>==</code>). When you override <code>equals()</code>,
+            you <strong>must also override</strong> <code>hashCode()</code> to maintain the contract:
+            equal objects must have the same hash code.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="lang-label">Java</span>
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+<pre><span class="kw">public class</span> <span class="type">Person</span> {
+    <span class="type">String</span> name;
+    <span class="kw">int</span> age;
+
+    <span class="kw">public</span> <span class="fn">Person</span>(<span class="type">String</span> name, <span class="kw">int</span> age) {
+        <span class="kw">this</span>.name <span class="op">=</span> name;
+        <span class="kw">this</span>.age <span class="op">=</span> age;
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public boolean</span> <span class="fn">equals</span>(<span class="type">Object</span> obj) {
+        <span class="kw">if</span> (<span class="kw">this</span> <span class="op">==</span> obj) <span class="kw">return true</span>;                  <span class="cm">// same reference</span>
+        <span class="kw">if</span> (obj <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> <span class="fn">getClass</span>() <span class="op">!=</span> obj.<span class="fn">getClass</span>()) <span class="kw">return false</span>;
+        <span class="type">Person</span> other <span class="op">=</span> (<span class="type">Person</span>) obj;
+        <span class="kw">return</span> age <span class="op">==</span> other.age <span class="op">&amp;&amp;</span> name.<span class="fn">equals</span>(other.name);
+    }
+
+    <span class="ann">@Override</span>
+    <span class="kw">public int</span> <span class="fn">hashCode</span>() {
+        <span class="kw">int</span> result <span class="op">=</span> name.<span class="fn">hashCode</span>();
+        result <span class="op">=</span> <span class="num">31</span> <span class="op">*</span> result <span class="op">+</span> age;
+        <span class="kw">return</span> result;
+    }
+}
+
+<span class="type">Person</span> p1 <span class="op">=</span> <span class="kw">new</span> <span class="type">Person</span>(<span class="str">"Alice"</span>, <span class="num">25</span>);
+<span class="type">Person</span> p2 <span class="op">=</span> <span class="kw">new</span> <span class="type">Person</span>(<span class="str">"Alice"</span>, <span class="num">25</span>);
+
+<span class="type">System</span>.out.<span class="fn">println</span>(p1 <span class="op">==</span> p2);        <span class="cm">// false (different references)</span>
+<span class="type">System</span>.out.<span class="fn">println</span>(p1.<span class="fn">equals</span>(p2));  <span class="cm">// true  (same logical values)</span></pre>
+          </div>
+
+          <div class="key-point">
+            <strong>💡 The equals-hashCode Contract:</strong>
+            <ul>
+              <li>If <code>a.equals(b)</code> is <code>true</code>, then <code>a.hashCode() == b.hashCode()</code> must be <code>true</code></li>
+              <li>If hash codes differ, <code>equals()</code> must return <code>false</code></li>
+              <li>Equal hash codes do <strong>NOT</strong> guarantee <code>equals()</code> is <code>true</code> (collisions exist)</li>
+              <li>Breaking this contract causes bugs in <code>HashMap</code>, <code>HashSet</code>, etc.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================== OOP SUMMARY CHECKLIST ======================== -->
+      <section class="content-section animate-in">
+        <h2><span class="icon">✅</span> OOP Revision Checklist</h2>
+
+        <div class="content-card">
+          <ul class="checklist">
+            <li>A <strong>class</strong> is a blueprint; an <strong>object</strong> is an instance created with <code>new</code></li>
+            <li>Objects live on the <strong>heap</strong>; references live on the <strong>stack</strong></li>
+            <li>Constructors have the same name as the class, no return type — can be overloaded and chained with <code>this()</code></li>
+            <li><code>this</code> refers to the current object; <code>super</code> refers to the parent object</li>
+            <li><code>static</code> members belong to the class, not individual objects</li>
+            <li><strong>Encapsulation</strong> = private fields + public getters/setters</li>
+            <li><strong>Inheritance</strong> = <code>extends</code> — promotes code reuse (IS-A relationship)</li>
+            <li><strong>Polymorphism</strong> = Overloading (compile-time) + Overriding (runtime)</li>
+            <li><strong>Abstraction</strong> = Abstract classes + Interfaces — hide implementation details</li>
+            <li>Always override <code>toString()</code>, <code>equals()</code>, and <code>hashCode()</code> together</li>
+            <li>Use <code>instanceof</code> before downcasting to avoid <code>ClassCastException</code></li>
+            <li>Java supports multiple inheritance <strong>only</strong> through interfaces, not classes</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- ======================== PAGE NAV ======================== -->
+      <nav class="page-nav animate-in">
+        <a href="java-basics.html" class="prev">
+          <span class="nav-direction">← Previous</span>
+          <span class="nav-title">Java Basics</span>
+        </a>
+        <a href="strings-collections.html" class="next">
+          <span class="nav-direction">Next →</span>
+          <span class="nav-title">Strings &amp; Collections</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">☕ <span class="gradient-text">JavaRevise</span> — TAP Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="java-basics.html">Java Basics</a></li>
+        <li><a href="oops.html">OOP</a></li>
+        <li><a href="strings-collections.html">Strings &amp; Collections</a></li>
+        <li><a href="exception-handling.html">Exceptions</a></li>
+        <li><a href="dsa.html">DSA</a></li>
+        <li><a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+      <p>&copy; 2025 JavaRevise — Built for revision purposes. TAP Academy Notes.</p>
+    </div>
+  </footer>
+
+  <script src="typewriter.js"></script>
+</body>
+</html>
